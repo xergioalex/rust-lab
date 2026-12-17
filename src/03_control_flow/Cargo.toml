@@ -1,0 +1,14 @@
+[package]
+name = "lesson03_control_flow"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+
+[[bin]]
+name = "03_control_flow"
+path = "src/main.rs"

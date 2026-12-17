@@ -1,0 +1,14 @@
+# Rust build artifacts
+target/
+
+# DeepWorkPlan working state (git-ignored by design)
+.dwp/
+
+# Local scratch
+tmp/
+*.log
+
+# Editor noise
+.vscode/
+.idea/
+*.swp

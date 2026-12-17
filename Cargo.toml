@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["src/*", "projects/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Sergio Florez"]
+repository = "https://github.com/xergioalex/rust-lab"
+
+# The whole lab is offline-first and dependency-free on purpose: every lesson
+# is taught with the standard library only. When you graduate to third-party
+# crates, add them per-exercise, not here.
+[workspace.dependencies]
