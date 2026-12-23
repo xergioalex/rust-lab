@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        workspace: [., demos]
+        workspace: [., demos, demos/data/sqlite-in-rust]
     defaults:
       run:
         working-directory: ${{ matrix.workspace }}

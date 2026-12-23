@@ -74,26 +74,31 @@ export async function verifyWing(lab, wing, count) {
   return { slugs, problems };
 }
 
+function cargo(cwd, packages) {
+  return [
+    ['fmt', ...packages, '--check'],
+    ['clippy', '-q', ...packages, '--all-targets', '--', '-D', 'warnings'],
+    ['test', '-q', ...packages],
+  ].flatMap((command) => {
+    const { status } = spawnSync('cargo', command, { cwd, stdio: ['ignore', 'ignore', 'inherit'] });
+    return status === 0 ? [] : [`cargo ${command[0]} failed in ${basename(cwd)}`];
+  });
+}
+
 async function main([wing, count]) {
   if (!wing || !Number(count)) throw new Error('Usage: verify-wing.mjs <wing> <count>');
   const lab = resolve(import.meta.dirname, '../..');
   const { slugs, problems } = await verifyWing(lab, wing, Number(count));
   if (problems.length === 0) {
-    const packages = slugs
-      .filter((slug) => existsSync(resolve(lab, 'demos', wing, slug, 'Cargo.toml')))
-      .flatMap((slug) => ['-p', slug]);
-    for (const command of [
-      ['fmt', ...packages, '--check'],
-      ['clippy', '-q', ...packages, '--all-targets', '--', '-D', 'warnings'],
-      ['test', '-q', ...packages],
-    ]) {
-      if (packages.length === 0) break;
-      const { status } = spawnSync('cargo', command, {
-        cwd: resolve(lab, 'demos'),
-        stdio: ['ignore', 'ignore', 'inherit'],
-      });
-      if (status !== 0) problems.push(`cargo ${command[0]} failed`);
-    }
+    const crates = slugs
+      .map((slug) => ({ slug, folder: resolve(lab, 'demos', wing, slug) }))
+      .filter(({ folder }) => existsSync(resolve(folder, 'Cargo.toml')));
+    // A crate with its own workspace gets the same checks, in its own folder.
+    const alone = ({ folder }) =>
+      /^\[workspace\]/m.test(readFileSync(resolve(folder, 'Cargo.toml'), 'utf8'));
+    const shared = crates.filter((crate) => !alone(crate)).flatMap(({ slug }) => ['-p', slug]);
+    if (shared.length > 0) problems.push(...cargo(resolve(lab, 'demos'), shared));
+    for (const { folder } of crates.filter(alone)) problems.push(...cargo(folder, []));
   }
   for (const problem of problems) console.error(problem);
   if (problems.length > 0) process.exit(1);
