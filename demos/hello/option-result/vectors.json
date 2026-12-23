@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "3 apples at 2.50",
+      "input": "3 apples at 2.50",
+      "output": "ok\n3 × apples\n7.50\nnone"
+    },
+    {
+      "name": "2 coffees at 1.75 # no sugar",
+      "input": "2 coffees at 1.75 # no sugar",
+      "output": "ok\n2 × coffees\n3.50\nno sugar"
+    },
+    {
+      "name": "three apples at 2.50",
+      "input": "three apples at 2.50",
+      "output": "problem\n\"three\" is not a quantity\nBadQuantity(\"three\")"
+    },
+    {
+      "name": "3 apples",
+      "input": "3 apples",
+      "output": "problem\nI need a price: write \"at 2.50\"\nNoPrice"
+    },
+    {
+      "name": "3 at 2",
+      "input": "3 at 2",
+      "output": "problem\nWhat do you want to buy?\nNoProduct"
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "output": "problem\nThe order is empty\nEmpty"
+    },
+    {
+      "name": " 1 pie at free",
+      "input": " 1 pie at free",
+      "output": "problem\n\"free\" is not a price\nBadPrice(\"free\")"
+    }
+  ]
+}

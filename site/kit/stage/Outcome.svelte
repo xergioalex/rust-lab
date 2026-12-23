@@ -1,4 +1,5 @@
 <script lang="ts">
+import type { Snippet } from 'svelte';
 import { Alert } from 'texuli/alert';
 import { Text } from 'texuli/typography';
 import type { Program } from './program.svelte.ts';
@@ -7,8 +8,10 @@ interface Props {
   program: Program;
   size?: 'md' | 'lg' | 'figure';
   mono?: boolean;
+  /** Draws the answer in its own way. */
+  children?: Snippet<[string]>;
 }
-let { program, size = 'lg', mono = false }: Props = $props();
+let { program, size = 'lg', mono = false, children }: Props = $props();
 
 const TITLES = {
   panic: 'The program stopped on purpose',
@@ -27,7 +30,7 @@ const time = $derived(
       {#if program.crash.where}<br /><code>{program.crash.where}</code>{/if}
     </Alert>
   {:else if program.output}
-    <Text {size} {mono} as="p" data-output>{program.text}</Text>
+    {#if children}{@render children(program.text)}{:else}<Text {size} {mono} as="p" data-output>{program.text}</Text>{/if}
     <Text size="xs" tone="muted" aria-hidden="true">Computed in {time}</Text>
   {:else}
     <Text tone="muted">Loading the module…</Text>

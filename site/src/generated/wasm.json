@@ -1,8 +1,38 @@
 {
+  "checked-math": {
+    "bytes": 38031,
+    "gzip": 13846,
+    "sha256": "edfd33dcb05b83cb2bbe67cd75c46400e0eeb6df240992bea5a2ba482c34a0c2",
+    "toolchain": "rustc 1.100.1"
+  },
+  "fizzbuzz-match": {
+    "bytes": 26878,
+    "gzip": 11013,
+    "sha256": "ae2e8e6e00a4f3b0eb4ab60d4a06390ba5f186a4b52ddccb6b4aadf97e6861a5",
+    "toolchain": "rustc 1.100.1"
+  },
+  "generics-traits": {
+    "bytes": 32428,
+    "gzip": 12831,
+    "sha256": "5c2d67a8610cb622fc7d6ec3b083eb6bd4968ef1d27c83f837754b6a170a4f25",
+    "toolchain": "rustc 1.100.1"
+  },
   "hello-rust": {
     "bytes": 25597,
     "gzip": 10270,
     "sha256": "a17f926a4225d476dad3e36348d690a086bbfb78f8e11eb2e2bae8b2d68494cf",
+    "toolchain": "rustc 1.100.1"
+  },
+  "iterators": {
+    "bytes": 25620,
+    "gzip": 10669,
+    "sha256": "4ccc4f26bd616edfbccc34a75b3d12f8201dcb85bc48608238fa0d95afbd570d",
+    "toolchain": "rustc 1.100.1"
+  },
+  "option-result": {
+    "bytes": 85925,
+    "gzip": 41419,
+    "sha256": "10b2fc52eb402678470168481f1bd74754fa8999bfade5f13c44352c1fa9a9c9",
     "toolchain": "rustc 1.100.1"
   },
   "probe": {
@@ -15,6 +45,18 @@
     "bytes": 22291,
     "gzip": 9169,
     "sha256": "755b891e0774518939c2c47ba1eddcbf9fe8da1e2233b2f1962b1c68f6865e1e",
+    "toolchain": "rustc 1.100.1"
+  },
+  "shapes-enums": {
+    "bytes": 73020,
+    "gzip": 35496,
+    "sha256": "8dc2aace886d982b08c4184cbd3cb05965513aa148be4bcaaec99c094a18db22",
+    "toolchain": "rustc 1.100.1"
+  },
+  "utf8-explorer": {
+    "bytes": 66634,
+    "gzip": 26988,
+    "sha256": "633b5c59253696a3ffbc8cf3615bc7d4424d98956d82ce8cac516cb262ab07c1",
     "toolchain": "rustc 1.100.1"
   }
 }

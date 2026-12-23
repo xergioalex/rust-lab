@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "name": "chain 1000 3",
+      "input": "chain 1000 3",
+      "output": "111277611"
+    },
+    {
+      "name": "loop 1000 3",
+      "input": "loop 1000 3",
+      "output": "111277611"
+    },
+    {
+      "name": "chain 10 5",
+      "input": "chain 10 5",
+      "output": "125"
+    },
+    {
+      "name": "loop 0 1",
+      "input": "loop 0 1",
+      "output": "0"
+    },
+    {
+      "name": "loop",
+      "input": "loop",
+      "output": "I need two numbers"
+    }
+  ]
+}

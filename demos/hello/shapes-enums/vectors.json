@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "circle 10",
+      "input": "circle 10",
+      "output": "314.2|M-10 0a10 10 0 1 0 20 0a10 10 0 1 0 -20 0z"
+    },
+    {
+      "name": "rectangle 40 25 / triangle 30 20",
+      "input": "rectangle 40 25\ntriangle 30 20",
+      "output": "1000.0|M-20 -12.5h40v25h-40z\n300.0|M0 -10L15 10H-15z"
+    },
+    {
+      "name": "hexagon 5",
+      "input": "hexagon 5",
+      "output": "?"
+    }
+  ]
+}

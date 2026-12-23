@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "2 + 3",
+      "input": "2 + 3",
+      "output": "checked 5\nwrapping 5\nsaturating 5"
+    },
+    {
+      "name": "200 + 100",
+      "input": "200 + 100",
+      "output": "checked none\nwrapping 44\nsaturating 255"
+    },
+    {
+      "name": "3 - 5",
+      "input": "3 - 5",
+      "output": "checked none\nwrapping 254\nsaturating 0"
+    },
+    {
+      "name": "16 * 16",
+      "input": "16 * 16",
+      "output": "checked none\nwrapping 0\nsaturating 255"
+    },
+    {
+      "name": "2 + 3 plain",
+      "input": "2 + 3 plain",
+      "output": "5"
+    },
+    {
+      "name": "200 + 100 plain",
+      "input": "200 + 100 plain",
+      "crash": true
+    },
+    {
+      "name": "300 + 1",
+      "input": "300 + 1",
+      "output": "problem"
+    }
+  ]
+}

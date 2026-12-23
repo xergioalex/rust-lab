@@ -24,6 +24,12 @@ export class Program {
     if (!this.#busy) void this.#work();
   }
 
+  /** Time of one run, without showing it. */
+  async measure(input: string): Promise<number> {
+    this.#runner ??= new Runner(this.#url());
+    return (await this.#runner.bytes(new TextEncoder().encode(input))).ms;
+  }
+
   close(): void {
     this.#next = undefined;
     this.#runner?.stop();

@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "numbers 5 -3 12 0",
+      "input": "numbers 5 -3 12 0",
+      "output": "5 -3 12 0\n-3 5 12 0\n-3 5 0 12\n-3 0 5 12"
+    },
+    {
+      "name": "words pear fig apple",
+      "input": "words pear fig apple",
+      "output": "pear fig apple\nfig pear apple\nfig apple pear\napple fig pear"
+    },
+    {
+      "name": "cards 9♠ 2♥ 9♣",
+      "input": "cards 9♠ 2♥ 9♣",
+      "output": "9♠ 2♥ 9♣\n2♥ 9♠ 9♣\n2♥ 9♣ 9♠"
+    },
+    {
+      "name": "numbers 1 2 3",
+      "input": "numbers 1 2 3",
+      "output": "1 2 3"
+    }
+  ]
+}

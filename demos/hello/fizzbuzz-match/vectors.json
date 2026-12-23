@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "3 5 15",
+      "input": "3 5 15",
+      "output": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz"
+    },
+    {
+      "name": "2 2 4",
+      "input": "2 2 4",
+      "output": "1\nFizzBuzz\n3\nFizzBuzz"
+    },
+    {
+      "name": "0 5 5",
+      "input": "0 5 5",
+      "output": "1\n2\n3\n4\nBuzz"
+    },
+    {
+      "name": "3 5",
+      "input": "3 5",
+      "output": "I need three numbers"
+    }
+  ]
+}

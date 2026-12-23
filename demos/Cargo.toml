@@ -16,3 +16,7 @@ lto = "fat"
 codegen-units = 1
 panic = "abort"
 strip = true
+
+# This demo shows what the ordinary operators do when they are checked.
+[profile.release.package.checked-math]
+overflow-checks = true
