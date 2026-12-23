@@ -1,0 +1,15 @@
+# Kept out of the workspace: it brings two complete databases with it.
+[workspace]
+
+[package]
+name = "sqlite-in-rust"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+turso = { version = "=0.8.4", default-features = false }
+tokio = { version = "=1.48.0", features = ["macros", "rt"] }
+# The original, in C, to read what the other one wrote.
+rusqlite = { version = "0.37", features = ["bundled"] }

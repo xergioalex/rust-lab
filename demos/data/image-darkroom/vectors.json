@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "small gray jpeg",
+      "input": "120 gray 0 80 jpeg\n",
+      "sha256": "e024a491a2dda95c527eb078171657bd86daeae2c9a18ccf0827876507528c19"
+    },
+    {
+      "name": "sepia png",
+      "input": "120 sepia 20 80 png\n",
+      "sha256": "eecca481638d94ffda7aaf479706f3969ccd0d1f6450ffdc24383cf5c641d8f0"
+    },
+    {
+      "name": "bad order",
+      "input": "hello\n",
+      "sha256": "69f61e2526bcb27a5c7e07f4d4fee519e0c1aed2712097c777b92abb519654fc"
+    }
+  ]
+}

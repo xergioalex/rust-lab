@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "name": "circle",
+      "input": "64\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\"><circle cx=\"5\" cy=\"5\" r=\"4\" fill=\"orange\" stroke=\"black\"/></svg>",
+      "sha256": "f2dd1744e7f277b34e79582d6dde5dec500887eb2128121ac464f540c506f4fb"
+    },
+    {
+      "name": "broken",
+      "input": "64\n<svg",
+      "sha256": "d836afb01218125accb8f87e12e29c5566e0da9395a5363a66c2b9e6576cbc1f"
+    }
+  ]
+}

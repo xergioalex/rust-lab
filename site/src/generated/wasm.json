@@ -17,6 +17,12 @@
     "sha256": "136bfbc3bca3943a8c4a57e292308f574b726932dcbec6c7f77a3a1ed4495e0b",
     "toolchain": "rustc 1.100.1"
   },
+  "compression-arena": {
+    "bytes": 1339249,
+    "gzip": 552219,
+    "sha256": "34fea9ae7b527a00cf79c73d636b2859f4bf2c39d4430311030c1769c1468b40",
+    "toolchain": "rustc 1.100.1"
+  },
   "csv-explorer": {
     "bytes": 127488,
     "gzip": 54634,
@@ -63,6 +69,12 @@
     "bytes": 25597,
     "gzip": 10270,
     "sha256": "a17f926a4225d476dad3e36348d690a086bbfb78f8e11eb2e2bae8b2d68494cf",
+    "toolchain": "rustc 1.100.1"
+  },
+  "image-darkroom": {
+    "bytes": 1080774,
+    "gzip": 363592,
+    "sha256": "ac8d15aef037d98be4403e3e7aa101fa46a1f79ea7aebb48d0cf97855bd35a19",
     "toolchain": "rustc 1.100.1"
   },
   "iterators": {
@@ -143,10 +155,22 @@
     "sha256": "0f6f4ee0e46c12fec7cd499da406b3499ca15345922e71605934edd9faabd54b",
     "toolchain": "rustc 1.100.1"
   },
+  "sketches": {
+    "bytes": 66104,
+    "gzip": 33072,
+    "sha256": "4169f7438da37d2f45d57c884130a964a900e557c1e3fedee243ab7eb63cf0b7",
+    "toolchain": "rustc 1.100.1"
+  },
   "smart-pointers": {
     "bytes": 26856,
     "gzip": 10882,
     "sha256": "65f1ab5d1a6757f90cede21e74bc9fa2147d0de8c2d597502b7c91e51fea0775",
+    "toolchain": "rustc 1.100.1"
+  },
+  "svg-raster": {
+    "bytes": 1193919,
+    "gzip": 415251,
+    "sha256": "6e2d15991f3c092ecb4b56da9320bea31a906677268f6c812bb29364041a56d2",
     "toolchain": "rustc 1.100.1"
   },
   "trait-objects": {
