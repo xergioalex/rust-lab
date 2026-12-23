@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "three mistakes",
+      "input": "let a = 1;\nif (a == 'ñ') debugger;\nfunction f() { const b = 2; }",
+      "output": "2\t5\teqeqeq\t`==` converts types before it compares. Use `===`\n2\t15\tno-debugger\tA `debugger` stops the page of every visitor\n3\t22\tno-unused-vars\tNobody uses `b`"
+    },
+    {
+      "name": "broken",
+      "input": "let = = 3;",
+      "output": "1\t7\tsyntax\tUnexpected token"
+    },
+    {
+      "name": "clean",
+      "input": "export const ok = true;",
+      "output": ""
+    }
+  ]
+}

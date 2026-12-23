@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "fashion",
+      "input": "fashion unknown some learning dynamic moving",
+      "output": "no\nWanting to learn Rust is a great reason to write something new, and a bad one to replace something that works."
+    },
+    {
+      "name": "the rare yes",
+      "input": "slow computing independent fluent collected quiet",
+      "output": "yes\nIt hurts, you know why, the tests do not depend on the language and the team knows Rust. Few projects can say that."
+    },
+    {
+      "name": "nonsense",
+      "input": "hello",
+      "output": "error\nThe calculator did not understand the answers."
+    }
+  ]
+}

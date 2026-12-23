@@ -9,7 +9,7 @@ if ! docker image inspect "$image" >/dev/null 2>&1; then
   docker build -q -t "$image" -f "$root/toolchain/Containerfile" "$root/toolchain" >&2
 fi
 if [ "${LAB_EXTRA:-0}" = 1 ]; then
-  image="rust-lab-toolchain:1.100.1-extra"
+  image="rust-lab-toolchain:1.100.1-extra2"
   if ! docker image inspect "$image" >/dev/null 2>&1; then
     docker build -q -t "$image" -f "$root/toolchain/Containerfile.extra" "$root/toolchain" >&2
   fi

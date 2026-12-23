@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "name": "honest",
+      "input": "simple 5 hello",
+      "output": "hello"
+    },
+    {
+      "name": "a lie, careful",
+      "input": "careful 60 hello",
+      "output": "I do not have that many letters."
+    }
+  ]
+}

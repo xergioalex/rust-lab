@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        workspace: [., demos, demos/data/sqlite-in-rust]
+        workspace: [., demos, demos/data/sqlite-in-rust, demos/fever/js-linter, demos/fever/css-compiler, demos/fever/python-linter]
     defaults:
       run:
         working-directory: ${{ matrix.workspace }}

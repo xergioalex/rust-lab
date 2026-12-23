@@ -1,0 +1,32 @@
+# Its own workspace: Ruff pins versions that the other demos do not share.
+[workspace]
+
+[package]
+name = "python-linter"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+labkit = { path = "../../labkit" }
+ruff_diagnostics = "=0.0.25"
+ruff_linter = "=0.17.8"
+ruff_python_ast = "=0.0.25"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = "=0.4.4"
+
+[patch.crates-io]
+web-time = { path = "no-clock" }
+
+# The same as the other demos.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

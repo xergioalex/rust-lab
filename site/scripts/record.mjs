@@ -41,18 +41,22 @@ async function run(folder, step, extra = false) {
 
 async function recordDemo(name, check) {
   const folder = `demos/${name}`;
-  const { steps, extra } = JSON.parse(readFileSync(resolve(lab, folder, 'record.json'), 'utf8'));
-  // Every step has its own container, so they can run together.
-  const results = await Promise.all(
-    steps.map(async (step) => {
-      const result = await run(folder, step, extra);
-      const problem = surprise(step, result);
-      if (problem) throw new Error(`${name}: ${problem}\n${result.output}`);
-      console.log(`ok ${name} ${step.id}: ${step.expect}`);
-      const source = step.file && readFileSync(resolve(lab, folder, step.file), 'utf8');
-      return { ...step, source, ...result };
-    }),
+  const { steps, extra, alone } = JSON.parse(
+    readFileSync(resolve(lab, folder, 'record.json'), 'utf8'),
   );
+  const play = async (step) => {
+    const result = await run(folder, step, extra);
+    const problem = surprise(step, result);
+    if (problem) throw new Error(`${name}: ${problem}\n${result.output}`);
+    console.log(`ok ${name} ${step.id}: ${step.expect}`);
+    const source = step.file && readFileSync(resolve(lab, folder, step.file), 'utf8');
+    return { ...step, source, ...result };
+  };
+  // Every step has its own container, so they can run together. A step that
+  // measures time needs the computer for itself.
+  const results = [];
+  if (alone) for (const step of steps) results.push(await play(step));
+  else results.push(...(await Promise.all(steps.map(play))));
   if (check) return;
   const toolchain = (await run('demos', { command: 'rustc --version' })).output;
   const target = resolve(site, 'recordings', `${name}.json`);

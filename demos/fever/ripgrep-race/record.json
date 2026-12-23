@@ -1,0 +1,48 @@
+{
+  "extra": true,
+  "alone": true,
+  "steps": [
+    {
+      "id": "versions",
+      "title": "The tools",
+      "file": "src/mini.rs",
+      "command": "grep --version | head -1; rg --version | head -1; hyperfine --version; rustc --version; grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ //'; echo \"$(nproc) threads\"",
+      "expect": "accepted"
+    },
+    {
+      "id": "word",
+      "title": "A word",
+      "file": "src/race.sh",
+      "command": "bash src/race.sh word",
+      "expect": "accepted"
+    },
+    {
+      "id": "fair",
+      "title": "The same rules",
+      "file": "src/race.sh",
+      "command": "bash src/race.sh fair",
+      "expect": "accepted"
+    },
+    {
+      "id": "pattern",
+      "title": "A pattern",
+      "file": "src/race.sh",
+      "command": "bash src/race.sh pattern",
+      "expect": "accepted"
+    },
+    {
+      "id": "one-file",
+      "title": "One large file",
+      "file": "src/race.sh",
+      "command": "bash src/race.sh one-file",
+      "expect": "accepted"
+    },
+    {
+      "id": "small",
+      "title": "One small file",
+      "file": "src/race.sh",
+      "command": "bash src/race.sh small",
+      "expect": "accepted"
+    }
+  ]
+}

@@ -30,10 +30,19 @@ export function describe(bytes, toolchain) {
 export function findDemos(root = lab) {
   const live = globSync('demos/*/*/Cargo.toml', { cwd: root })
     .map((file) => dirname(file).split('/').slice(1))
-    .filter(([wing, slug]) =>
-      readFileSync(resolve(root, 'demos', wing, slug, 'Cargo.toml'), 'utf8').includes('cdylib'),
-    )
-    .map(([wing, slug]) => ({ wing, slug, out: `public/wasm/${wing}/${slug}.wasm` }));
+    .map(([wing, slug]) => ({
+      wing,
+      slug,
+      cargo: readFileSync(resolve(root, 'demos', wing, slug, 'Cargo.toml'), 'utf8'),
+    }))
+    .filter(({ cargo }) => cargo.includes('cdylib'))
+    .map(({ wing, slug, cargo }) => ({
+      wing,
+      slug,
+      out: `public/wasm/${wing}/${slug}.wasm`,
+      // Some have their own workspace, because of the versions they need.
+      alone: /^\[workspace\]/m.test(cargo),
+    }));
   const probes = ['probe', 'probe-world'].map((slug) => ({
     wing: 'labkit',
     slug,
@@ -52,8 +61,28 @@ export function select(demos, names) {
     : demos.filter((d) => names.includes(d.wing) || names.includes(d.slug));
 }
 
-function inContainer(...command) {
+/** Demos that compare with C keep it next to the Rust, in one file. */
+function buildC({ wing, slug }) {
+  const folder = `demos/${wing}/${slug}`;
+  const [source] = globSync('*.c', { cwd: resolve(lab, folder) });
+  if (!source) return undefined;
+  const flags = '--target=wasm32 -O2 -nostdlib -fno-builtin -Wall -Wextra -Werror';
+  const command = `clang ${flags} -Wl,--no-entry -Wl,--strip-all ${source} -o /tmp/c.wasm && base64 /tmp/c.wasm`;
+  const text = execFileSync(resolve(lab, 'toolchain/run'), ['bash', '-c', command], {
+    env: { ...process.env, LAB_DIR: folder, LAB_EXTRA: '1' },
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'inherit'],
+  });
+  return {
+    bytes: Buffer.from(text, 'base64'),
+    out: `public/wasm/${wing}/${slug}-c.wasm`,
+    toolchain: 'clang 19.1.7',
+  };
+}
+
+function inContainer(folder, ...command) {
   return execFileSync(resolve(lab, 'toolchain/run'), command, {
+    env: { ...process.env, LAB_DIR: folder },
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'inherit'],
   });
@@ -65,15 +94,28 @@ function main(args) {
     findDemos(),
     args.filter((arg) => !arg.startsWith('--')),
   );
-  const toolchain = inContainer('rustc', '--version').trim().split(' ').slice(0, 2).join(' ');
-  const packages = demos.flatMap((d) => ['-p', d.slug]);
-  inContainer('cargo', 'build', '-q', '--locked', '--release', '--target', TARGET, ...packages);
+  const toolchain = inContainer('demos', 'rustc', '--version')
+    .trim()
+    .split(' ')
+    .slice(0, 2)
+    .join(' ');
+  const build = ['cargo', 'build', '-q', '--locked', '--release', '--target', TARGET];
+  const shared = demos.filter((d) => !d.alone).flatMap((d) => ['-p', d.slug]);
+  if (shared.length > 0) inContainer('demos', ...build, ...shared);
+  for (const { wing, slug } of demos.filter((d) => d.alone)) {
+    inContainer(`demos/${wing}/${slug}`, ...build);
+  }
 
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
   let old = 0;
-  for (const { wing, slug, out } of demos) {
+  const modules = demos.flatMap(({ wing, slug, out }) => {
     const file = `${slug.replaceAll('-', '_')}.wasm`;
     const bytes = readFileSync(resolve(lab, '.cache/target', TARGET, 'release', file));
+    const c = buildC({ wing, slug });
+    const rust = { wing, slug, out, bytes, toolchain };
+    return c ? [rust, { wing, slug: `${slug}-c`, ...c }] : [rust];
+  });
+  for (const { wing, slug, out, bytes, toolchain } of modules) {
     const imports = WebAssembly.Module.imports(new WebAssembly.Module(bytes));
     if (imports.length > 0) throw new Error(`${slug} asks the browser for ${imports[0].name}`);
     const info = describe(bytes, toolchain);

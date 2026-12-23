@@ -1,0 +1,28 @@
+# Its own workspace: it needs the setting in .cargo/config.toml, and the other
+# demos do not.
+[workspace]
+
+[package]
+name = "css-compiler"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+labkit = { path = "../../labkit" }
+lightningcss = { version = "=1.0.0-alpha.72", default-features = false }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = "=0.3.4"
+
+# The same as the other demos.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,8 @@
+# Takes the place of `web-time`, which asks the browser for the hour. The demo
+# does not need it, and a module of this lab does not ask for anything.
+[package]
+name = "web-time"
+version = "1.1.0"
+edition = "2024"
+license = "MIT"
+publish = false

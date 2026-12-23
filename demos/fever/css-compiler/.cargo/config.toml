@@ -1,0 +1,4 @@
+# A library inside Lightning CSS asks for random numbers, and WebAssembly has
+# none. This says that we answer (see src/luck.rs).
+[target.wasm32-unknown-unknown]
+rustflags = ['--cfg', 'getrandom_backend="custom"']

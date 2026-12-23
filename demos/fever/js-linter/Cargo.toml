@@ -1,0 +1,30 @@
+# Its own workspace: Oxc asks for versions that the other demos do not share.
+[workspace]
+
+[package]
+name = "js-linter"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+labkit = { path = "../../labkit" }
+oxc_allocator = "=0.164.0"
+oxc_ast = "=0.164.0"
+oxc_ast_visit = "=0.164.0"
+oxc_diagnostics = "=0.164.0"
+oxc_parser = "=0.164.0"
+oxc_semantic = "=0.164.0"
+oxc_span = "=0.164.0"
+
+# The same as the other demos.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "doubts since 2025",
+      "input": "doubts\n2025 2026\n",
+      "output": "2025\t3\tdoubts\tTypeScript chooses Go\tIts new compiler does not go to Rust. The team wanted to stay close to its own code, and a garbage collector was not a problem.\thttps://github.com/microsoft/typescript-go/discussions/411\n2025\t9\tdoubts\tThe long wait\tIn a survey of the project, 45% of those who left Rust name the long compile times as a reason.\thttps://blog.rust-lang.org/2025/09/10/rust-compiler-performance-survey-2025-results\n2025\t12\tdoubts\tWindows is not being rewritten\tA message about replacing every line of C and C++ goes around the world. It was the goal of a research team, and not a plan for Windows.\thttps://www.infoworld.com/article/4111553/microsoft-is-not-rewriting-windows-in-rust.html\n2025\t12\tdoubts\tWhy is uv fast?\tAn analysis says that Rust explains only a part. Modern standards, less old baggage and parallel downloads weigh more.\thttps://nesbitt.io/2025/12/26/how-uv-got-so-fast\n2026\t7\tdoubts\tThe creator of Zig answers\tThe creator of Zig rejects that the language was the problem of Bun, and criticizes a result that nobody reviewed line by line.\thttps://www.theregister.com/devops/2026/07/14/zig-creator-calls-buns-claude-rust-rewrite-unreviewed-slop/5270743"
+    },
+    {
+      "name": "a search",
+      "input": "origin,tools\n2006 2026\nelevator",
+      "output": "2006\t0\torigin\tA broken elevator\tThe software of an elevator crashes, and Graydon Hoare climbs to a 21st floor on foot. At home, Hoare starts a language where that kind of mistake is harder.\thttps://www.technologyreview.com/2023/02/14/1067869/rust-worlds-fastest-growing-programming-language/"
+    },
+    {
+      "name": "nothing",
+      "input": "safety\n2006 2008\n",
+      "output": ""
+    }
+  ]
+}

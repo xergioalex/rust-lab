@@ -29,6 +29,12 @@
     "sha256": "34fea9ae7b527a00cf79c73d636b2859f4bf2c39d4430311030c1769c1468b40",
     "toolchain": "rustc 1.100.1"
   },
+  "css-compiler": {
+    "bytes": 4202517,
+    "gzip": 881803,
+    "sha256": "3327a84e5776da98f567a56cd81474f1305a85331d3087d91742369e94a1f4b6",
+    "toolchain": "rustc 1.100.1"
+  },
   "csv-explorer": {
     "bytes": 127488,
     "gzip": 54634,
@@ -47,6 +53,12 @@
     "sha256": "506e2c71fab2ff8301d3eeb8a5f3d746d29141f06df71eceb696ed09f75c3070",
     "toolchain": "rustc 1.100.1"
   },
+  "duel": {
+    "bytes": 66733,
+    "gzip": 26795,
+    "sha256": "9fd5eb0d96c798415dfb867a6f49dd87dd91e62c0777b2da79aabcf0d98d30a9",
+    "toolchain": "rustc 1.100.1"
+  },
   "elevator-model": {
     "bytes": 48349,
     "gzip": 19725,
@@ -57,6 +69,12 @@
     "bytes": 29384,
     "gzip": 12040,
     "sha256": "c3a4b6fb7a263d049937150abb8d4300117dd2a59fbce071894f892f9b571591",
+    "toolchain": "rustc 1.100.1"
+  },
+  "fever-map": {
+    "bytes": 68276,
+    "gzip": 29312,
+    "sha256": "eddc2f030e1607a34f9abceb3af7915108a4233cfc31d14b3b8026d222c0a8d5",
     "toolchain": "rustc 1.100.1"
   },
   "fizzbuzz-match": {
@@ -107,6 +125,12 @@
     "sha256": "4ccc4f26bd616edfbccc34a75b3d12f8201dcb85bc48608238fa0d95afbd570d",
     "toolchain": "rustc 1.100.1"
   },
+  "js-linter": {
+    "bytes": 1441180,
+    "gzip": 435748,
+    "sha256": "e0f5ccd27adbc9fdee56d72d081ef4776a4dd2362c3ce301d4e7ba0cd271758e",
+    "toolchain": "rustc 1.100.1"
+  },
   "json-tree": {
     "bytes": 134091,
     "gzip": 56722,
@@ -130,6 +154,18 @@
     "gzip": 103079,
     "sha256": "fd37c9e3fe8b49a08f77d5e833523cc0039c0f34cd86136c9cf4d444a7499eb5",
     "toolchain": "rustc 1.100.1"
+  },
+  "memory-crime-scene": {
+    "bytes": 34349,
+    "gzip": 14558,
+    "sha256": "33244ec48c266abfe68ec8ed787ccb9b59f277ba4b203caf7113b4aa7a62a7ad",
+    "toolchain": "rustc 1.100.1"
+  },
+  "memory-crime-scene-c": {
+    "bytes": 588,
+    "gzip": 372,
+    "sha256": "d6968fe5738ac623f1476ba1b0e706c5a327295ff85a5417996a5cf919f049f1",
+    "toolchain": "clang 19.1.7"
   },
   "moves": {
     "bytes": 27474,
@@ -161,6 +197,12 @@
     "sha256": "755b891e0774518939c2c47ba1eddcbf9fe8da1e2233b2f1962b1c68f6865e1e",
     "toolchain": "rustc 1.100.1"
   },
+  "python-linter": {
+    "bytes": 8246084,
+    "gzip": 2768097,
+    "sha256": "822975f9459638dc31ae4b1fd5b717baa1abeeea6bc543480e1ee891f3fe667c",
+    "toolchain": "rustc 1.100.1"
+  },
   "ray-tracer": {
     "bytes": 35510,
     "gzip": 14837,
@@ -183,6 +225,12 @@
     "bytes": 1055732,
     "gzip": 339809,
     "sha256": "12fb2d10ed584e466d95e56a1a6b6727cc4af0eed0598fd222c4865bb24ef2b3",
+    "toolchain": "rustc 1.100.1"
+  },
+  "rewrite-calculator": {
+    "bytes": 28125,
+    "gzip": 11848,
+    "sha256": "650809ef4042bad4873276cd74799155958535e0b90ac273b8ddd5a0d35f8c54",
     "toolchain": "rustc 1.100.1"
   },
   "river-crossing": {

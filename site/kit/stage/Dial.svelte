@@ -7,12 +7,14 @@ interface Props {
   min: number;
   max: number;
   step?: number;
+  /** Without separators: a year is not a quantity. */
+  plain?: boolean;
 }
-let { label, value = $bindable(), min, max, step = 1 }: Props = $props();
+let { label, value = $bindable(), min, max, step = 1, plain = false }: Props = $props();
 </script>
 
 <div>
-<Slider {label} {min} {max} {step} {value} showValue onValueChange={(next) => { value = Number(next); }} />
+<Slider {label} {min} {max} {step} {value} showValue formatValue={plain ? String : undefined} onValueChange={(next) => { value = Number(next); }} />
 </div>
 
 <style>
