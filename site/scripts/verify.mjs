@@ -23,6 +23,15 @@ results.push(
   ...(await Promise.all([
     tool('lint', 'biome', 'check', '--error-on-warnings'),
     tool('types', 'astro', 'check'),
+    tool(
+      'svelte types',
+      'svelte-check',
+      '--tsconfig',
+      './tsconfig.json',
+      '--fail-on-warnings',
+      '--output',
+      'human',
+    ),
     run('design systems', 'node', 'kit/scripts/brand.mjs', '--check'),
     run('texuli', 'node', 'scripts/check-texuli.mjs'),
     tool('unit tests', 'vitest', 'run'),

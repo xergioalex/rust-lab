@@ -55,7 +55,6 @@ const here = (path: string) => (Astro.url.pathname.startsWith(path) ? 'page' : u
         <a class="name" href="/"><slot name="mark" /><strong>{brand.name}</strong></a>
         <nav aria-label="Main">
           <Button variant="ghost" size="sm" href="/demos/" aria-current={here('/demos/')}>Demos</Button>
-          <Button variant="ghost" size="sm" href="/learn/" aria-current={here('/learn/')}>Learn</Button>
           <Button variant="ghost" size="sm" href={brand.repository}>GitHub</Button>
         </nav>
         <AppearanceSwitcher client:idle namespace={brand.namespace} size="sm" />

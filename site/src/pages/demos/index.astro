@@ -1,0 +1,29 @@
+---
+import Base from '@kit/layouts/Base.astro';
+import { address, byWing } from '@kit/registry.ts';
+import Catalogue from '@kit/stage/Catalogue.svelte';
+import { Heading, Text } from 'texuli/typography';
+import { brand } from '@/brand.ts';
+
+const wings = byWing.map(({ slug, title, idea, demos }) => ({
+  slug,
+  title,
+  idea,
+  demos: demos.map((d) => ({
+    slug: d.slug,
+    href: address(d),
+    title: d.title,
+    idea: d.idea,
+    kind: d.kind,
+  })),
+}));
+const description = `Every experiment of ${brand.name}, by theme. Each one runs real ${brand.language} code or shows what the real tools answered.`;
+---
+
+<Base title="All the demos" description={description}>
+  <div class="lab-wrap lab-page">
+    <Heading level={1} size="3xl">All the demos</Heading>
+    <Text tone="muted">{description}</Text>
+    <Catalogue client:idle wings={wings} />
+  </div>
+</Base>

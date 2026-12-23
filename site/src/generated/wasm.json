@@ -1,4 +1,10 @@
 {
+  "hello-rust": {
+    "bytes": 25597,
+    "gzip": 10270,
+    "sha256": "a17f926a4225d476dad3e36348d690a086bbfb78f8e11eb2e2bae8b2d68494cf",
+    "toolchain": "rustc 1.100.1"
+  },
   "probe": {
     "bytes": 25548,
     "gzip": 10207,

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["labkit", "probe", "probe-world"]
+members = ["labkit", "probe", "probe-world", "hello/*"]
 
 [workspace.package]
 version = "0.1.0"

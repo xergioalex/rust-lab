@@ -3,6 +3,13 @@
 version = 4
 
 [[package]]
+name = "hello-rust"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
 name = "labkit"
 version = "0.1.0"
 

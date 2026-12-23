@@ -11,7 +11,8 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${port}`, screenshot: 'only-on-failure' },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
   webServer: {
-    command: `pnpm exec astro preview --port ${port}`,
+    // `--ignore-lock` keeps the server in the foreground, also when an agent runs the tests.
+    command: `pnpm exec astro preview --port ${port} --ignore-lock`,
     port,
     reuseExistingServer: false,
   },

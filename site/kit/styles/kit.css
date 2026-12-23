@@ -64,3 +64,36 @@ main {
   line-height: 1.65;
   tab-size: 4;
 }
+
+.lab-page {
+  padding-block: 2rem;
+}
+
+.prose {
+  max-inline-size: 65ch;
+}
+
+.prose :is(h2, h3) {
+  margin-block: 2rem 0.5rem;
+  line-height: 1.25;
+}
+
+.prose .challenge h2 {
+  margin-block-start: 0;
+}
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--tx-shape-radius-sm);
+  background: var(--tx-muted);
+  font-family: var(--tx-type-code-family);
+  font-size: 0.9em;
+}
+
+.lab-page > h1 {
+  margin-block: 0.5rem 0.75rem;
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+}

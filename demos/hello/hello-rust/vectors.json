@@ -1,0 +1,9 @@
+{
+  "cases": [
+    { "name": "plain", "input": "Ana", "output": "Hello, Ana! You are 3 letters long and weigh 3 bytes." },
+    { "name": "accent", "input": "José", "output": "Hello, José! You are 4 letters long and weigh 5 bytes." },
+    { "name": "crab", "input": "🦀", "output": "Hello, 🦀! You are 1 letter long and weigh 4 bytes." },
+    { "name": "empty", "input": "", "output": "Hello, whoever you are!" },
+    { "name": "too long", "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "crash": true }
+  ]
+}
