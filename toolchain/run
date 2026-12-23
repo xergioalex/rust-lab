@@ -1,11 +1,18 @@
 #!/usr/bin/env bash
 # Runs a command inside the pinned container, as the current user, with only
 # this repository mounted. No network, unless LAB_NET=1 (to fetch crates).
+# LAB_EXTRA=1 uses the image that also has g++ and Miri.
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 image="rust-lab-toolchain:1.100.1"
 if ! docker image inspect "$image" >/dev/null 2>&1; then
   docker build -q -t "$image" -f "$root/toolchain/Containerfile" "$root/toolchain" >&2
+fi
+if [ "${LAB_EXTRA:-0}" = 1 ]; then
+  image="rust-lab-toolchain:1.100.1-extra"
+  if ! docker image inspect "$image" >/dev/null 2>&1; then
+    docker build -q -t "$image" -f "$root/toolchain/Containerfile.extra" "$root/toolchain" >&2
+  fi
 fi
 mkdir -p "$root/.cache"
 net=none; [ "${LAB_NET:-0}" = 1 ] && net=bridge

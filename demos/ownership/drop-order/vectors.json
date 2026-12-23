@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "plain",
+      "input": "plain",
+      "output": "on kitchen\non hall\non bedroom\noff bedroom\noff hall\noff kitchen"
+    },
+    {
+      "name": "early",
+      "input": "early",
+      "output": "on kitchen\non hall\noff kitchen\non bedroom\noff bedroom\noff hall"
+    },
+    {
+      "name": "block",
+      "input": "block",
+      "output": "on kitchen\non hall\noff hall\non bedroom\noff bedroom\noff kitchen"
+    },
+    {
+      "name": "return",
+      "input": "return",
+      "output": "on kitchen\noff kitchen"
+    }
+  ]
+}

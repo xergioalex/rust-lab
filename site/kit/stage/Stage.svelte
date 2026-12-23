@@ -4,16 +4,17 @@ import { Alert } from 'texuli/alert';
 import { Button } from 'texuli/button';
 import { Kbd } from 'texuli/kbd-code';
 import { Text } from 'texuli/typography';
-import type { DemoProps } from './types.ts';
+import type { DemoProps, Recording } from './types.ts';
 
 interface Props {
   path: string;
   title: string;
   wasm: string;
+  recording?: Recording;
   previous?: string;
   next?: string;
 }
-let { path, title, wasm, previous, next }: Props = $props();
+let { path, title, wasm, recording, previous, next }: Props = $props();
 
 const demos = import.meta.glob<{ default: Component<DemoProps> }>('/src/demos/*/*/Demo.svelte');
 let Demo = $state.raw<Component<DemoProps> | undefined>();
@@ -76,7 +77,7 @@ function shortcut(event: KeyboardEvent) {
     {#if problem}
       <Alert tone="warning" title="The demo is not running">{problem}</Alert>
     {:else if Demo}
-      {#key round}<Demo {wasm} {still} />{/key}
+      {#key round}<Demo {wasm} {still} {recording} />{/key}
     {:else}
       <Text tone="muted">Preparing the demo…</Text>
     {/if}

@@ -1,0 +1,34 @@
+{
+  "extra": true,
+  "steps": [
+    {
+      "id": "closed",
+      "title": "Without the word",
+      "file": "src/closed.rs",
+      "command": "rustc --edition 2024 --color never src/closed.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0133"
+    },
+    {
+      "id": "open",
+      "title": "With the word, and care",
+      "file": "src/open.rs",
+      "command": "rustc --edition 2024 --color never src/open.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted"
+    },
+    {
+      "id": "far",
+      "title": "With the word, and a lie",
+      "file": "src/too_far.rs",
+      "command": "rustc --edition 2024 --color never src/too_far.rs -o /tmp/demo && /tmp/demo > /dev/null && echo \"It compiled, ran and printed a number that is not ours\"",
+      "expect": "accepted"
+    },
+    {
+      "id": "miri",
+      "title": "Miri checks the promise",
+      "file": "src/too_far.rs",
+      "command": "rustup run nightly-2026-12-18 miri --sysroot /opt/miri --edition 2024 --color never src/too_far.rs",
+      "expect": "refused"
+    }
+  ]
+}

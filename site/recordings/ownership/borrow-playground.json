@@ -1,0 +1,70 @@
+{
+  "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "date": "2026-12-23",
+  "steps": [
+    {
+      "id": "original",
+      "title": "Look, then change",
+      "file": "src/original.rs",
+      "command": "rustc --edition 2024 --color never src/original.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted",
+      "source": "fn main() {\n    let mut playlist = vec![\"Despacito\", \"Bohemian Rhapsody\"];\n    let first = &playlist[0];\n    println!(\"Now playing: {first}\");\n    playlist.push(\"La camisa negra\");\n    println!(\"{} songs\", playlist.len());\n}\n",
+      "exit": 0,
+      "output": "Now playing: Despacito\n3 songs"
+    },
+    {
+      "id": "late",
+      "title": "Change, then look",
+      "file": "src/use_after_push.rs",
+      "command": "rustc --edition 2024 --color never src/use_after_push.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0502",
+      "source": "fn main() {\n    let mut playlist = vec![\"Despacito\", \"Bohemian Rhapsody\"];\n    let first = &playlist[0];\n    playlist.push(\"La camisa negra\");\n    println!(\"Now playing: {first}\");\n    println!(\"{} songs\", playlist.len());\n}\n",
+      "exit": 1,
+      "output": "error[E0502]: cannot borrow `playlist` as mutable because it is also borrowed as immutable\n --> src/use_after_push.rs:4:5\n  |\n3 |     let first = &playlist[0];\n  |                  -------- immutable borrow occurs here\n4 |     playlist.push(\"La camisa negra\");\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"Now playing: {first}\");\n  |                             ----- immutable borrow later used here\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0502`."
+    },
+    {
+      "id": "two",
+      "title": "Two people edit at once",
+      "file": "src/two_editors.rs",
+      "command": "rustc --edition 2024 --color never src/two_editors.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0499",
+      "source": "fn main() {\n    let mut playlist = vec![\"Despacito\", \"Bohemian Rhapsody\"];\n    let ana = &mut playlist;\n    let luis = &mut playlist;\n    ana.push(\"La camisa negra\");\n    luis.clear();\n}\n",
+      "exit": 1,
+      "output": "error[E0499]: cannot borrow `playlist` as mutable more than once at a time\n --> src/two_editors.rs:4:16\n  |\n3 |     let ana = &mut playlist;\n  |               ------------- first mutable borrow occurs here\n4 |     let luis = &mut playlist;\n  |                ^^^^^^^^^^^^^ second mutable borrow occurs here\n5 |     ana.push(\"La camisa negra\");\n  |     --- first borrow later used here\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0499`."
+    },
+    {
+      "id": "given",
+      "title": "Give the list away",
+      "file": "src/given_away.rs",
+      "command": "rustc --edition 2024 --color never src/given_away.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0382",
+      "source": "fn play(songs: Vec<&str>) {\n    println!(\"Playing {} songs\", songs.len());\n}\n\nfn main() {\n    let playlist = vec![\"Despacito\", \"Bohemian Rhapsody\"];\n    play(playlist);\n    println!(\"{} songs left\", playlist.len());\n}\n",
+      "exit": 1,
+      "output": "error[E0382]: borrow of moved value: `playlist`\n --> src/given_away.rs:8:31\n  |\n6 |     let playlist = vec![\"Despacito\", \"Bohemian Rhapsody\"];\n  |         -------- move occurs because `playlist` has type `Vec<&str>`, which does not implement the `Copy` trait\n7 |     play(playlist);\n  |          -------- value moved here\n8 |     println!(\"{} songs left\", playlist.len());\n  |                               ^^^^^^^^ value borrowed here after move\n  |\nnote: consider changing this parameter type in function `play` to borrow instead if owning the value isn't necessary\n --> src/given_away.rs:1:16\n  |\n1 | fn play(songs: Vec<&str>) {\n  |    ----        ^^^^^^^^^ this parameter takes ownership of the value\n  |    |\n  |    in this function\nhelp: consider cloning the value if the performance cost is acceptable\n  |\n7 |     play(playlist.clone());\n  |                  ++++++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0382`."
+    },
+    {
+      "id": "lent",
+      "title": "Lend the list",
+      "file": "src/lent.rs",
+      "command": "rustc --edition 2024 --color never src/lent.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted",
+      "source": "fn play(songs: &[&str]) {\n    println!(\"Playing {} songs\", songs.len());\n}\n\nfn main() {\n    let playlist = vec![\"Despacito\", \"Bohemian Rhapsody\"];\n    play(&playlist);\n    println!(\"{} songs left\", playlist.len());\n}\n",
+      "exit": 0,
+      "output": "Playing 2 songs\n2 songs left"
+    },
+    {
+      "id": "fixed",
+      "title": "Change a fixed list",
+      "file": "src/not_mut.rs",
+      "command": "rustc --edition 2024 --color never src/not_mut.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0596",
+      "source": "fn main() {\n    let playlist = vec![\"Despacito\", \"Bohemian Rhapsody\"];\n    playlist.push(\"La camisa negra\");\n    println!(\"{} songs\", playlist.len());\n}\n",
+      "exit": 1,
+      "output": "error[E0596]: cannot borrow `playlist` as mutable, as it is not declared as mutable\n --> src/not_mut.rs:3:5\n  |\n3 |     playlist.push(\"La camisa negra\");\n  |     ^^^^^^^^ cannot borrow as mutable\n  |\nhelp: consider changing this to be mutable\n  |\n2 |     let mut playlist = vec![\"Despacito\", \"Bohemian Rhapsody\"];\n  |         +++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0596`."
+    }
+  ]
+}

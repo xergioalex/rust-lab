@@ -1,0 +1,47 @@
+{
+  "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "date": "2026-12-23",
+  "steps": [
+    {
+      "id": "cpp",
+      "title": "C++ compiles it",
+      "file": "src/loop.cpp",
+      "command": "g++ -std=c++20 -Wall -Wextra src/loop.cpp -o /tmp/loop && echo \"compiled, with no warnings\"",
+      "expect": "accepted",
+      "source": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> numbers = {1, 2, 3};\n    for (int n : numbers) {\n        if (n == 1) numbers.push_back(4);\n        std::cout << n << \"\\n\";\n    }\n}\n",
+      "exit": 0,
+      "output": "compiled, with no warnings"
+    },
+    {
+      "id": "asan",
+      "title": "What it really does",
+      "file": "src/loop.cpp",
+      "command": "g++ -std=c++20 -g -fsanitize=address src/loop.cpp -o /tmp/loop && /tmp/loop 2>&1 | grep -v \"^    #[0-9]* .*libc\" | head -24; exit ${PIPESTATUS[0]}",
+      "expect": "refused",
+      "source": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> numbers = {1, 2, 3};\n    for (int n : numbers) {\n        if (n == 1) numbers.push_back(4);\n        std::cout << n << \"\\n\";\n    }\n}\n",
+      "exit": 1,
+      "output": "=================================================================\n==12==ERROR: AddressSanitizer: heap-use-after-free on address 0x502000000014 at pc 0x555b489f647e bp 0x7fff64ef5d60 sp 0x7fff64ef5d58\nREAD of size 4 at 0x502000000014 thread T0\n    #0 0x555b489f647d in main src/loop.cpp:6\n    #3 0x555b489f61d0 in _start (/tmp/loop+0x21d0) (BuildId: 701010294bfc5b0421da22d403fcc70f5c350336)\n\n0x502000000014 is located 4 bytes inside of 12-byte region [0x502000000010,0x50200000001c)\nfreed by thread T0 here:\n    #0 0x7ffaa7d64678 in operator delete(void*, unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:164\n    #1 0x555b489f8ada in std::__new_allocator<int>::deallocate(int*, unsigned long) /usr/include/c++/14/bits/new_allocator.h:172\n    #2 0x555b489f8074 in std::allocator<int>::deallocate(int*, unsigned long) /usr/include/c++/14/bits/allocator.h:208\n    #3 0x555b489f8074 in std::allocator_traits<std::allocator<int> >::deallocate(std::allocator<int>&, int*, unsigned long) /usr/include/c++/14/bits/alloc_traits.h:550\n    #4 0x555b489f8074 in std::vector<int, std::allocator<int> >::_M_realloc_append<int>(int&&)::_Guard::~_Guard() /usr/include/c++/14/bits/vector.tcc:616\n    #5 0x555b489f8420 in void std::vector<int, std::allocator<int> >::_M_realloc_append<int>(int&&) /usr/include/c++/14/bits/vector.tcc:688\n    #6 0x555b489f7985 in int& std::vector<int, std::allocator<int> >::emplace_back<int>(int&&) /usr/include/c++/14/bits/vector.tcc:123\n    #7 0x555b489f76d3 in std::vector<int, std::allocator<int> >::push_back(int&&) /usr/include/c++/14/bits/stl_vector.h:1301\n    #8 0x555b489f64f4 in main src/loop.cpp:7\n\npreviously allocated by thread T0 here:\n    #0 0x7ffaa7d63778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95\n    #1 0x555b489f73cd in std::__new_allocator<int>::allocate(unsigned long, void const*) /usr/include/c++/14/bits/new_allocator.h:151\n    #2 0x555b489f7168 in std::allocator<int>::allocate(unsigned long) /usr/include/c++/14/bits/allocator.h:196\n    #3 0x555b489f7168 in std::allocator_traits<std::allocator<int> >::allocate(std::allocator<int>&, unsigned long) /usr/include/c++/14/bits/alloc_traits.h:515\n    #4 0x555b489f7168 in std::_Vector_base<int, std::allocator<int> >::_M_allocate(unsigned long) /usr/include/c++/14/bits/stl_vector.h:380"
+    },
+    {
+      "id": "rust",
+      "title": "Rust refuses it",
+      "file": "src/refused.rs",
+      "command": "rustc --edition 2024 --color never src/refused.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0502",
+      "source": "fn main() {\n    let mut numbers = vec![1, 2, 3];\n    for n in &numbers {\n        if *n == 1 {\n            numbers.push(4);\n        }\n        println!(\"{n}\");\n    }\n}\n",
+      "exit": 1,
+      "output": "error[E0502]: cannot borrow `numbers` as mutable because it is also borrowed as immutable\n --> src/refused.rs:5:13\n  |\n3 |       for n in &numbers {\n  |       -        --------\n  |       |        |\n  |       |        immutable borrow occurs here\n  |  _____|        immutable borrow later used here\n  | |\n4 | |         if *n == 1 {\n5 | |             numbers.push(4);\n  | |             ^^^^^^^^^^^^^^^ mutable borrow occurs here\n... |\n8 | |     }\n  | |_____- this for loop borrows `numbers` immutably, preventing mutation within its body\n  |\n  = help: consider using an index-based loop instead, or collecting modifications into a separate collection\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0502`."
+    },
+    {
+      "id": "fixed",
+      "title": "Rust, after listening",
+      "file": "src/fixed.rs",
+      "command": "rustc --edition 2024 --color never src/fixed.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted",
+      "source": "fn main() {\n    let mut numbers = vec![1, 2, 3];\n    let mut waiting = Vec::new();\n    for n in &numbers {\n        if *n == 1 {\n            waiting.push(4);\n        }\n        println!(\"{n}\");\n    }\n    numbers.append(&mut waiting);\n    println!(\"{numbers:?}\");\n}\n",
+      "exit": 0,
+      "output": "1\n2\n3\n[1, 2, 3, 4]"
+    }
+  ]
+}

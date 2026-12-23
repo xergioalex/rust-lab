@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "weak 3",
+      "input": "weak 3",
+      "output": "4\n0\nfreed"
+    },
+    {
+      "name": "strong 3",
+      "input": "strong 3",
+      "output": "4\n3\nleak"
+    },
+    {
+      "name": "strong 0",
+      "input": "strong 0",
+      "output": "1\n0\nfreed"
+    }
+  ]
+}

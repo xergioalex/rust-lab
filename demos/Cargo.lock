@@ -10,6 +10,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "drop-order"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
 name = "fizzbuzz-match"
 version = "0.1.0"
 dependencies = [
@@ -42,6 +49,20 @@ name = "labkit"
 version = "0.1.0"
 
 [[package]]
+name = "longer-view"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
+name = "moves"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
 name = "option-result"
 version = "0.1.0"
 dependencies = [
@@ -64,6 +85,13 @@ dependencies = [
 
 [[package]]
 name = "shapes-enums"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
+name = "smart-pointers"
 version = "0.1.0"
 dependencies = [
  "labkit",

@@ -7,7 +7,8 @@
  * The steps live in demos/<wing>/<slug>/record.json. Each one says whether it
  * should work or be refused; a surprise stops the recording.
  */
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
@@ -27,41 +28,43 @@ export function surprise(step, { exit, output }) {
   return undefined;
 }
 
-function run(folder, step) {
-  const start = performance.now();
-  const result = spawnSync(resolve(lab, 'toolchain/run'), ['bash', '-c', step.command], {
-    encoding: 'utf8',
-    env: { ...process.env, LAB_DIR: folder },
+async function run(folder, step, extra = false) {
+  const child = spawn(resolve(lab, 'toolchain/run'), ['bash', '-c', step.command], {
+    env: { ...process.env, LAB_DIR: folder, LAB_EXTRA: extra ? '1' : '0' },
   });
-  if (result.error) throw result.error;
-  return {
-    exit: result.status,
-    output: `${result.stdout}${result.stderr}`.trimEnd(),
-    ms: Math.round(performance.now() - start),
-  };
+  const chunks = [];
+  child.stdout.on('data', (data) => chunks.push(data));
+  child.stderr.on('data', (data) => chunks.push(data));
+  const [exit] = await once(child, 'close');
+  return { exit, output: Buffer.concat(chunks).toString().trimEnd() };
 }
 
-function main(args) {
-  const check = args.includes('--check');
-  const names = args.filter((arg) => !arg.startsWith('--'));
-  if (names.length === 0) throw new Error('Say which demo: <wing>/<slug>');
-  for (const name of names) {
-    const folder = `demos/${name}`;
-    const { steps } = JSON.parse(readFileSync(resolve(lab, folder, 'record.json'), 'utf8'));
-    const results = steps.map((step) => {
-      const result = run(folder, step);
+async function recordDemo(name, check) {
+  const folder = `demos/${name}`;
+  const { steps, extra } = JSON.parse(readFileSync(resolve(lab, folder, 'record.json'), 'utf8'));
+  // Every step has its own container, so they can run together.
+  const results = await Promise.all(
+    steps.map(async (step) => {
+      const result = await run(folder, step, extra);
       const problem = surprise(step, result);
       if (problem) throw new Error(`${name}: ${problem}\n${result.output}`);
       console.log(`ok ${name} ${step.id}: ${step.expect}`);
-      return { ...step, ...result };
-    });
-    if (check) continue;
-    const toolchain = run('demos', { command: 'rustc --version' }).output;
-    const target = resolve(site, 'recordings', `${name}.json`);
-    mkdirSync(dirname(target), { recursive: true });
-    const date = new Date().toISOString().slice(0, 10);
-    writeFileSync(target, `${JSON.stringify({ toolchain, date, steps: results }, null, 2)}\n`);
-  }
+      const source = step.file && readFileSync(resolve(lab, folder, step.file), 'utf8');
+      return { ...step, source, ...result };
+    }),
+  );
+  if (check) return;
+  const toolchain = (await run('demos', { command: 'rustc --version' })).output;
+  const target = resolve(site, 'recordings', `${name}.json`);
+  mkdirSync(dirname(target), { recursive: true });
+  const date = new Date().toISOString().slice(0, 10);
+  writeFileSync(target, `${JSON.stringify({ toolchain, date, steps: results }, null, 2)}\n`);
 }
 
-if (process.argv[1] === import.meta.filename) main(process.argv.slice(2));
+async function main(args) {
+  const names = args.filter((arg) => !arg.startsWith('--'));
+  if (names.length === 0) throw new Error('Say which demo: <wing>/<slug>');
+  for (const name of names) await recordDemo(name, args.includes('--check'));
+}
+
+if (process.argv[1] === import.meta.filename) await main(process.argv.slice(2));

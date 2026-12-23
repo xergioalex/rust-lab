@@ -10,8 +10,18 @@ const PRIVATE_IMPORT = /['"](?:texuli|@texuli\/[a-z]+)\/(?:src|dist)\//;
 const CONTROL = /<(button|input|select|textarea|dialog|progress|meter)[\s>]/;
 const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|oklch|lab|lch)a?\(/i;
 
+/** Every token that Texuli and the brand define. */
+export const definedTokens = () =>
+  new Set(
+    globSync([
+      'src/styles/generated/brand.css',
+      'node_modules/@texuli/{tokens,astro}/dist/**/*.css',
+      'node_modules/texuli/dist/**/*.css',
+    ]).flatMap((name) => readFileSync(name, 'utf8').match(/--tx-[\w-]+(?=\s*:)/g) ?? []),
+  );
+
 /** Returns the problems of one file as `line: reason`. */
-export function inspect(name, text) {
+export function inspect(name, text, tokens) {
   const problems = [];
   const lines = text.split('\n');
   let inStyle = name.endsWith('.css');
@@ -25,14 +35,19 @@ export function inspect(name, text) {
     const control = !inScript && !inStyle && /\.(svelte|astro)$/.test(name) && line.match(CONTROL);
     if (control) report(`has a hand-made <${control[1]}>; use the Texuli component`);
     if (inStyle && COLOR.test(line)) report('has a loose color; use a Texuli token');
+    for (const [, token] of tokens ? line.matchAll(/var\((--tx-[\w-]+)\)/g) : []) {
+      if (!tokens.has(token)) report(`uses ${token}, which does not exist`);
+    }
     if (/<\/style>/.test(line)) inStyle = false;
     if (/<\/script>/.test(line)) inScript = false;
   });
   return problems;
 }
 
-const read = (pattern) =>
-  globSync(pattern).flatMap((name) => inspect(name, readFileSync(name, 'utf8')));
+const read = (pattern) => {
+  const tokens = definedTokens();
+  return globSync(pattern).flatMap((name) => inspect(name, readFileSync(name, 'utf8'), tokens));
+};
 
 if (
   process.argv[1] === new URL(import.meta.url).pathname ||

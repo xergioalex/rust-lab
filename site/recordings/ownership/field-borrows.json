@@ -1,0 +1,48 @@
+{
+  "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "date": "2026-12-23",
+  "steps": [
+    {
+      "id": "fields",
+      "title": "Read a field, change its neighbor",
+      "file": "src/two_fields.rs",
+      "command": "rustc --edition 2024 --color never src/two_fields.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted",
+      "source": "struct Player {\n    name: String,\n    score: u32,\n}\n\nfn main() {\n    let mut player = Player { name: \"Ana\".into(), score: 0 };\n    let name = &player.name;\n    player.score += 10;\n    println!(\"{name} has {} points\", player.score);\n}\n",
+      "exit": 0,
+      "output": "Ana has 10 points"
+    },
+    {
+      "id": "method",
+      "title": "The same, through a method",
+      "file": "src/through_method.rs",
+      "command": "rustc --edition 2024 --color never src/through_method.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0506",
+      "source": "struct Player {\n    name: String,\n    score: u32,\n}\n\nimpl Player {\n    fn name(&self) -> &str {\n        &self.name\n    }\n}\n\nfn main() {\n    let mut player = Player { name: \"Ana\".into(), score: 0 };\n    let name = player.name();\n    player.score += 10;\n    println!(\"{name} has {} points\", player.score);\n}\n",
+      "exit": 1,
+      "output": "error[E0506]: cannot assign to `player.score` because it is borrowed\n  --> src/through_method.rs:15:5\n   |\n14 |     let name = player.name();\n   |                ------ `player.score` is borrowed here\n15 |     player.score += 10;\n   |     ^^^^^^^^^^^^^^^^^^ `player.score` is assigned to here but it was already borrowed\n16 |     println!(\"{name} has {} points\", player.score);\n   |                ---- borrow later used here\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0506`."
+    },
+    {
+      "id": "seats",
+      "title": "Two seats of one row",
+      "file": "src/two_seats.rs",
+      "command": "rustc --edition 2024 --color never src/two_seats.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0499",
+      "source": "fn main() {\n    let mut seats = [1, 2, 3, 4];\n    let left = &mut seats[0];\n    let right = &mut seats[3];\n    std::mem::swap(left, right);\n    println!(\"{seats:?}\");\n}\n",
+      "exit": 1,
+      "output": "error[E0499]: cannot borrow `seats[_]` as mutable more than once at a time\n --> src/two_seats.rs:4:17\n  |\n3 |     let left = &mut seats[0];\n  |                ------------- first mutable borrow occurs here\n4 |     let right = &mut seats[3];\n  |                 ^^^^^^^^^^^^^ second mutable borrow occurs here\n5 |     std::mem::swap(left, right);\n  |                    ---- first borrow later used here\n  |\n  = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0499`."
+    },
+    {
+      "id": "split",
+      "title": "Split the row first",
+      "file": "src/split_seats.rs",
+      "command": "rustc --edition 2024 --color never src/split_seats.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted",
+      "source": "fn main() {\n    let mut seats = [1, 2, 3, 4];\n    let (left, right) = seats.split_at_mut(2);\n    std::mem::swap(&mut left[0], &mut right[1]);\n    println!(\"{seats:?}\");\n}\n",
+      "exit": 0,
+      "output": "[4, 2, 3, 1]"
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import Source from '../components/Source.astro';
 import Base from '../layouts/Base.astro';
 import { address, moduleInfo, neighbors } from '../registry.ts';
 import Stage from '../stage/Stage.svelte';
+import type { Recording } from '../stage/types.ts';
 import type { DemoMeta } from '../types.ts';
 
 interface Props {
@@ -37,7 +38,10 @@ const [code, tests] = existsSync(file)
   : [undefined, undefined];
 
 const recorded = resolve(process.cwd(), 'recordings', `${id}.json`);
-const recording = existsSync(recorded) ? JSON.parse(readFileSync(recorded, 'utf8')) : undefined;
+const recording: Recording | undefined = existsSync(recorded)
+  ? JSON.parse(readFileSync(recorded, 'utf8'))
+  : undefined;
+const files = [...new Map(recording?.steps.map((step) => [step.file, step])).values()];
 const twin = (twins as Record<string, { href: string; title: string }>)[demo.slug];
 const kilobytes = info && (info.gzip / 1000).toFixed(0);
 const provenance = live
@@ -67,6 +71,7 @@ const jsonLd = {
       path={`/src/demos/${id}/Demo.svelte`}
       title={demo.title}
       wasm={wasm}
+      recording={recording}
       previous={previous && address(previous)}
       next={next && address(next)}
     />
@@ -99,6 +104,20 @@ const jsonLd = {
               This is the file that runs above. <Link href={`${brand.repository}/tree/main/demos/${id}`}>See it on GitHub</Link>
             </Text>
             <Source code={code} lang="rust" label={`Source code of ${demo.title}`} />
+          </>
+        )}
+        {recording && (
+          <>
+            <Heading level={2}>The programs</Heading>
+            <Text size="sm" tone="muted">
+              The real files that were compiled. <Link href={`${brand.repository}/tree/main/demos/${id}`}>See them on GitHub</Link>
+            </Text>
+            {files.map(({ file, source }) => (
+              <details>
+                <summary><code>{file}</code></summary>
+                <Source code={source} lang={file.endsWith('.cpp') ? 'cpp' : 'rust'} label={file} />
+              </details>
+            ))}
           </>
         )}
         {tests && (

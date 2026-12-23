@@ -13,3 +13,10 @@ test('names the line and the reason', () => {
     'bad.svelte:2: has a hand-made <input>; use the Texuli component',
   ]);
 });
+
+test('catches a token that nobody defines', () => {
+  const css = 'p { color: var(--tx-link); background: var(--tx-nope); }';
+  expect(inspect('a.css', css, new Set(['--tx-link']))).toEqual([
+    'a.css:1: uses --tx-nope, which does not exist',
+  ]);
+});
