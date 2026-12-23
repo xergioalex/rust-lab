@@ -9,6 +9,10 @@ export const brand = {
   repository: 'https://github.com/xergioalex/rust-lab',
   author: { name: 'Sergio Florez', url: 'https://xergioalex.com' },
   notice: 'It is not affiliated with or endorsed by the Rust Foundation.',
+  menu: [
+    { label: 'Learn', href: '/learn/' },
+    { label: 'When not', href: '/when-not-to-use-rust/' },
+  ],
   title: 'Rust Lab: 60 demos to understand the Rust fever',
   description:
     'Touch Rust before you learn it: 60 small experiments in your browser that show why so much software is being rewritten in Rust, and what it costs.',

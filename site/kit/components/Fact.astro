@@ -1,0 +1,17 @@
+---
+/** A claim with its source. `check-claims` compares its numbers with the recorded fact. */
+import { Link } from 'texuli/typography';
+import facts from '@/data/facts.json';
+
+interface Props {
+  id: keyof typeof facts;
+}
+const { id } = Astro.props;
+const { source, href } = facts[id];
+---
+
+<span data-fact={id}><slot /> <span class="source">(<Link href={href}>{source}</Link>)</span></span>
+
+<style>
+  .source { font-size: 0.875em; }
+</style>

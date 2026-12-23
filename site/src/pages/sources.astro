@@ -1,0 +1,33 @@
+---
+import Base from '@kit/layouts/Base.astro';
+import { Heading, Link, Text } from 'texuli/typography';
+import facts from '@/data/facts.json';
+
+const description =
+  'Every fact that the front pages of the lab repeat, with its date and a link to the page where we read it.';
+---
+
+<Base title="Where each claim comes from" description={description}>
+  <div class="lab-wrap lab-page">
+    <Heading level={1} size="3xl">Where each claim comes from</Heading>
+    <div class="lab-read">
+      <Text size="lg" tone="muted">{description}</Text>
+      <Text>
+        We opened each page on December 23, 2026. Numbers about speed come from each project about itself, unless we
+        say otherwise. If something is wrong or old, tell us on GitHub.
+      </Text>
+      <ul>
+        {Object.entries(facts).map(([id, { date, fact, source, href }]) => (
+          <li id={id}>
+            <Text size="sm" tone="muted">{date}</Text>
+            <Text>{fact} <Link href={href}>{source}</Link></Text>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Base>
+
+<style>
+  ul { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.25rem; }
+</style>

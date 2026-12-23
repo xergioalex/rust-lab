@@ -33,9 +33,11 @@ results.push(
       'human',
     ),
     run('design systems', 'node', 'kit/scripts/brand.mjs', '--check'),
+    run('lesson output', 'node', 'scripts/lesson-output.mjs', '--check'),
     run('texuli', 'node', 'scripts/check-texuli.mjs'),
     tool('unit tests', 'vitest', 'run'),
     tool('build', 'astro', 'build'),
   ])),
 );
+results.push(await run('claims', 'node', 'scripts/check-claims.mjs'));
 process.exit(results.every(Boolean) ? 0 : 1);

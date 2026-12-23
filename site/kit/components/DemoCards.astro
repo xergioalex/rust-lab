@@ -1,0 +1,37 @@
+---
+/** Links to a few demos, by their slugs. */
+import { Card, CardDescription, CardHeader, CardTitle } from 'texuli/card';
+import { address, demos } from '../registry.ts';
+
+interface Props {
+  slugs: readonly string[];
+  /** The visit has an order, so the cards become an ordered list. */
+  ordered?: boolean;
+  level?: 3 | 4;
+}
+const { slugs, ordered = false, level = 3 } = Astro.props;
+const chosen = slugs.map((slug) => {
+  const demo = demos.find((each) => each.slug === slug);
+  if (!demo) throw new Error(`There is no demo ${slug}`);
+  return demo;
+});
+const List = ordered ? 'ol' : 'ul';
+---
+
+<List class="cards" data-own>
+  {chosen.map((demo) => (
+    <li>
+      <Card href={address(demo)}>
+        <CardHeader>
+          <CardTitle level={level}>{demo.title}</CardTitle>
+          <CardDescription>{demo.idea}</CardDescription>
+        </CardHeader>
+      </Card>
+    </li>
+  ))}
+</List>
+
+<style>
+  .cards { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+  li { display: grid; }
+</style>

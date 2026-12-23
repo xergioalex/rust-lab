@@ -1,0 +1,21 @@
+---
+import { getEntry } from 'astro:content';
+import Lesson from '@/layouts/Lesson.astro';
+import { lessons, projects } from '@/lessons.ts';
+
+export const getStaticPaths = () =>
+  projects.map((project, index) => ({ params: { project: project.slug }, props: { index } }));
+const { index } = Astro.props;
+const project = projects[index];
+if (!project) throw new Error(`There is no project ${index}`);
+---
+
+<Lesson
+  title={project.title}
+  idea={project.idea}
+  folder={`projects/${project.slug}`}
+  label="Project"
+  note={await getEntry('projects', project.slug)}
+  previous={projects[index - 1] ?? lessons.at(-1)}
+  next={projects[index + 1]}
+/>

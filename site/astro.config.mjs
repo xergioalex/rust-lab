@@ -12,6 +12,7 @@ export default defineConfig({
   trailingSlash: 'always',
   server: { port: 4460 },
   build: { inlineStylesheets: 'never' },
+  markdown: { shikiConfig: { theme: 'css-variables' } },
   integrations: [svelte(), texuli({ namespace: brand.namespace }), sitemap()],
   vite: {
     resolve: { alias: { '@': at('./src'), '@kit': at('./kit') } },

@@ -1,0 +1,21 @@
+---
+/** A live demo inside another page. */
+import { address, demos, moduleInfo } from '../registry.ts';
+import Stage from '../stage/Stage.svelte';
+
+interface Props {
+  slug: string;
+}
+const demo = demos.find((each) => each.slug === Astro.props.slug);
+const info = demo && moduleInfo(demo.slug);
+if (!demo || !info) throw new Error(`${Astro.props.slug} is not a live demo`);
+const id = `${demo.wing}/${demo.slug}`;
+---
+
+<Stage
+  client:visible
+  path={`/src/demos/${id}/Demo.svelte`}
+  title={demo.title}
+  wasm={`/wasm/${id}.wasm?v=${info.sha256.slice(0, 12)}`}
+/>
+<noscript>This demo needs JavaScript. <a href={address(demo)}>Its page</a> has the explanation and the code.</noscript>

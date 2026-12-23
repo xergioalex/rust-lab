@@ -1,0 +1,94 @@
+---
+/** A page of the course: its README, its code, what it prints and the demos that show it. */
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import { existsSync, globSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import DemoCards from '@kit/components/DemoCards.astro';
+import Source from '@kit/components/Source.astro';
+import Base from '@kit/layouts/Base.astro';
+import { Button } from 'texuli/button';
+import { Heading, Link, Text } from 'texuli/typography';
+import { brand } from '@/brand.ts';
+
+interface Page {
+  title: string;
+  href: string;
+}
+interface Props {
+  title: string;
+  idea: string;
+  /** Path of its folder in the repository. */
+  folder: string;
+  label: string;
+  note: CollectionEntry<'lessons'> | CollectionEntry<'projects'> | undefined;
+  output?: string;
+  demos?: string[];
+  previous?: Page;
+  next?: Page;
+}
+const { title, idea, folder, label, note, output, demos = [], previous, next } = Astro.props;
+if (!note) throw new Error(`${folder} has no README`);
+const { Content } = await render(note);
+const home = resolve(process.cwd(), '..', folder);
+const files = globSync('{src,tests}/**/*.rs', { cwd: home }).sort();
+if (!existsSync(home) || files.length === 0) throw new Error(`${folder} has no code`);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: title,
+  description: idea,
+  url: new URL(Astro.url.pathname, brand.site).href,
+  learningResourceType: 'Lesson',
+  isPartOf: { '@type': 'WebSite', name: brand.name, url: brand.site },
+  author: { '@type': 'Person', name: brand.author.name, url: brand.author.url },
+};
+---
+
+<Base title={`${title}, in Rust`} description={`${label} of the Rust course of ${brand.name}. ${idea}`} type="article" jsonLd={jsonLd}>
+  <article class="lab-wrap lab-page">
+    <Text size="sm" tone="muted"><Link href="/learn/">Learn</Link> / {label}</Text>
+    <Heading level={1} size="3xl">{title}</Heading>
+    <Text size="lg" tone="muted">{idea}</Text>
+    <div class="columns">
+      <div class="prose"><Content /></div>
+      <div class="code">
+        <Heading level={2} size="xl">The code</Heading>
+        <Text size="sm" tone="muted"><Link href={`${brand.repository}/tree/main/${folder}`}>See it on GitHub</Link></Text>
+        {files.map((file, index) => (
+          <details open={index === 0 && files.length < 3}>
+            <summary><code>{file}</code></summary>
+            <Source code={readFileSync(resolve(home, file), 'utf8')} lang="rust" label={file} />
+          </details>
+        ))}
+        {output && (
+          <>
+            <Heading level={2} size="xl">What it prints</Heading>
+            <Source code={output} lang="sh" label="What the program prints" />
+          </>
+        )}
+      </div>
+    </div>
+    {demos.length > 0 && (
+      <section aria-labelledby="touch">
+        <Heading level={2} id="touch" size="2xl">Touch it</Heading>
+        <Text tone="muted">Demos of the lab that use what this lesson teaches.</Text>
+        <DemoCards slugs={demos} />
+      </section>
+    )}
+    <nav class="neighbors" aria-label="More lessons">
+      {previous && <Button variant="outline" href={previous.href} rel="prev">← {previous.title}</Button>}
+      {next && <Button href={next.href} rel="next">{next.title} →</Button>}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; margin-block: 1.5rem 2.5rem; }
+  .columns > * { min-inline-size: 0; }
+  .code { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-content: start; }
+  summary { cursor: pointer; padding-block: 0.5rem; }
+  .neighbors { display: flex; flex-wrap: wrap; gap: 1rem; margin-block-start: 3rem; }
+  .neighbors :global([rel='next']) { margin-inline-start: auto; }
+  @media (min-width: 64rem) { .columns { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+</style>

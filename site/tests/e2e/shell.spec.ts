@@ -64,6 +64,16 @@ test('the catalogue finds a demo by its words', async ({ page }) => {
   await expect(page.getByText('No demo matches')).toBeVisible();
 });
 
+test('what you type before the page wakes up is not lost', async ({ page }) => {
+  await page.route(/Catalogue.*\.js/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await route.continue();
+  });
+  await page.goto('/demos/', { waitUntil: 'commit' });
+  await page.getByLabel('Search the demos').fill('nothing like this');
+  await expect(page.getByText('No demo matches')).toBeVisible();
+});
+
 for (const width of [390, 1440]) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`fits ${width} px in ${colorScheme}`, async ({ page }, info) => {

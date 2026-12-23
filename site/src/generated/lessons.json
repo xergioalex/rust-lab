@@ -1,0 +1,62 @@
+{
+  "01_hello_basics": {
+    "sha256": "99827f075db81c939f50f41311cb1c40dc488e689547974379041135f83353bb",
+    "output": "Hello, world!\ncounter after += and -=: 1\n90 mod 24 = 18\nAda published her famous notes in 1843 (Debug of u32 == Display here)\ncomputers love biology\n   25.47\nseconds per day: 86400\nmain returned the unit value: ()"
+  },
+  "02_types_and_functions": {
+    "sha256": "db90171b72f56575159a783a7bed1373f03e78dd30e3e7bb6967a2c04d0130fb",
+    "output": "signed=-42 unsigned=42 float=3.141592653589793 truth=true\n255u8.wrapping_add(1) = 0\n-42i32 as u8 = 214\ntuple destructure: 7 true 0.5\nprimes[2] = 5, len = 5\nprimes.get(99) = None (no panic)\nfizzbuzz(15) = fizzbuzz\nsquare(9) = 81\ndescribe('rust') = you passed: rust (4 bytes)\nblock-as-expression area = 24"
+  },
+  "03_control_flow": {
+    "sha256": "0c215bea43796eceff50f5bcbff6f02c719847cb6cd8864c7895a8920f99ffe9",
+    "output": "7 is odd\ncountdown ended with: liftoff\n  0: alpha\n  1: beta\n  2: gamma\nsum 1..=10 = 55\nfuel left: 3\nfuel left: 2\nfuel left: 1\nstatus 404 -> not found\narea = 12\nunwrapped via if let: 10\na=2 b=3, not equal"
+  },
+  "04_ownership": {
+    "sha256": "6b4a71c9725cbb55239c25fe05cd2c4e82e344090363850007a3c32ce1992cff",
+    "output": "s2 owns the buffer: hello\ntake_ownership consumed: transient\nrecovered: home\nx still valid after y = x: x=5 y=5\noriginal=original copied=original (explicit deep copy)\nv2 = [1, 2, 3]\nview: borrowed view (13) bytes\nview: string literals are &'static str (32) bytes\nownership rules applied without a single gc pause."
+  },
+  "05_borrowing": {
+    "sha256": "6cda68841a7db95efe06309bbdeeaac08615d2515161303eb87c6fd5aa052d5a",
+    "output": "two immutable borrows: hello hello\nmutated inside scope: hello, world\nafter the mutable borrow ends, immutable reads are fine again: hello, world\nslice = [20, 30, 40], first = 20\nfirst word: 'the'\ndeck top after in-place shuffle: [3, 2, 1]\nshared=hello, world shared_again=hello, world"
+  },
+  "06_structs": {
+    "sha256": "b1697bd43f44979bf1f7ead94d7d1fec96358bc6ab425091d729edb530fa2244",
+    "output": "ada (36) is active\ngrace (45) is inactive\n1 m = 3.28084 ft\ngranted view: 42\na == b: true\na: User { name: \"linus\", age: 54, active: true }\nb into_summary: summary of linus"
+  },
+  "07_enums_and_options": {
+    "sha256": "0ed2035576950c9476b72149cbcadff461240b13280ad89fa686149036f1547b",
+    "output": "find grace: Some(1)\nfind someone: None\ngrace is user #1\nmiss fallback index: 18446744073709551615\nfirst name via ?: Some(\"ADA\")\nif let says grace is #1\nada grace linus \nhit is Some(0..=2): true\nstate after 3 ticks: Done"
+  },
+  "08_collections": {
+    "sha256": "1b76b681d3ac97cdb0dfabe8d4767b4000c18f2951e7a19a67a11e278930696d",
+    "output": "v = [1, 2, 3, 4, 5], len=5 cap~8\nget(0) = Some(1), last = Some(5)\ndoubled = [2, 4, 6, 8, 10]\nhello, world (12 bytes, 12 chars)\nhéllo🦀: 10 bytes vs 6 chars\nscore: linus = 1\nscore: ada = 10\nscore: grace = 8\na-words upper: [\"APPLE\", \"AVOCADO\"]\nproduct 1..=5 = 120\nzipped sums: [11, 22, 33]\nword[0] = apple\nword[1] = banana\ndeque: [0, 1]\nbtree sorted: {1: \"one\", 2: \"two\", 3: \"three\"}"
+  },
+  "09_generics_and_traits": {
+    "sha256": "f416a0894ba5fd5bbc769ea7d71f8241e5e5b06283035c1f86cdfaba8f6a1de6",
+    "output": "largest number: 5\nlargest char: z\nPoint { x: 1, y: 2 }\nPoint { x: 1.5, y: 2.5 }\n(default reading) 'Rust for the impatient' by you\n(default reading) @rustacean: ownership is a superpower\n'Rust for the impatient' by you\n@rustacean: ownership is a superpower\npair after swap: a=2 b=1\ndebug: Point { x: 1, y: 2 }"
+  },
+  "10_lifetimes": {
+    "sha256": "9bf8061b6a49ccb85b6dc9e391a3371a31f962b2682001bc5aafb6307d85a7a7",
+    "output": "longest (elided): long string\nlongest (annotated): longer\nex part: the quick brown fox (level 3)\nowned escape: the quick brown fox\nstatic view: literals are 'static"
+  },
+  "11_error_handling": {
+    "sha256": "1ea272d278f0d3efd7213723925db33770b8915e15f70fe6390c7b49b1d7bab9",
+    "output": "parse 42: Ok(42)\n7 + 1 = Ok(8)\n21 doubled via ?: 42\ncollect first: Err(NotANumber(\"two\"))\nfilter_map oks: [1, 3, 5]\nexpect unwrapped: 9"
+  },
+  "12_smart_pointers": {
+    "sha256": "d987aa3e55fc991b3a08590c2b48c039c4e5d8274ecea76eb3cc8f9fdb7df9f3",
+    "output": "boxed = 5\ntriple boxed = 1\nlinked list built (no recursion limit issue: Box is indirection)\nrc strong_count = 3\ninside borrow_mut: [1, 2, 3, 4]\nafter scope: [1, 2, 3, 4]\ntakes_str got 8 chars\ninside main, guards alive\nDrop: releasing scoped\nmain ending: _g2 then _g1 drop\nRc cycle demo: a cycle would leak here (left as exercise)\nNode defined for the cycle exercise above\nDrop: releasing second\nDrop: releasing first"
+  },
+  "13_concurrency": {
+    "sha256": "6a4a495e433387f9f412d74a4f97ffc39ac612ba6a8ba75c072d0c3b883ce691",
+    "output": "thread summed [1, 2] = 3\nthread summed [3, 4] = 7\nreceived: hello from thread 1\nreceived: hello from thread 0\nreceived: hello from thread 2\nfinal counter = 8000\ngot: slow message\nconcurrency demo complete: no data races, checked at compile time"
+  },
+  "14_modules_and_tests": {
+    "sha256": "841c57835a0a465e2f7fc863ae815296eae166ef9d91bcc58f199251c4a66e95",
+    "output": "circle area (r=2): 12.5664\nshape: Rectangle { width: 3.0, height: 4.0 }\nrun the tests: cargo test -p lesson14_modules_and_tests\nreverse_words sanity check passed (same assertion as the unit test)\nsee src/lib.rs and tests/integration.rs for the test layout"
+  },
+  "15_async_await": {
+    "sha256": "6873696d8220c2c2e8ab7245fa42db6c28c7b05126e88b72461c5898dfcb2fa3",
+    "output": "future built, body has NOT run yet\n  [future body running]\nblock_on returned: 42\nstd::future::ready polled to Ready immediately\nflag is set after 50.725461ms\nasync lesson complete: futures are lazy, executors poll them"
+  }
+}

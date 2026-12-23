@@ -1,0 +1,26 @@
+---
+import { getEntry } from 'astro:content';
+import { demos } from '@kit/registry.ts';
+import recorded from '@/generated/lessons.json';
+import Lesson from '@/layouts/Lesson.astro';
+import { lessons, projects } from '@/lessons.ts';
+
+export const getStaticPaths = () =>
+  lessons.map((lesson) => ({ params: { lesson: lesson.slug }, props: { number: lesson.number } }));
+const { number } = Astro.props;
+const lesson = lessons[number - 1];
+if (!lesson) throw new Error(`There is no lesson ${number}`);
+const outputs = recorded as Record<string, { output: string }>;
+---
+
+<Lesson
+  title={lesson.title}
+  idea={lesson.idea}
+  folder={`src/${lesson.folder}`}
+  label={`Lesson ${number}`}
+  note={await getEntry('lessons', lesson.folder)}
+  output={outputs[lesson.folder]?.output}
+  demos={demos.filter((demo) => demo.lessons.includes(number)).map((demo) => demo.slug)}
+  previous={lessons[number - 2]}
+  next={lessons[number] ?? projects[0]}
+/>
