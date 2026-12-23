@@ -5,8 +5,10 @@ export const brand = {
   // Not final: the address waits for a check of the Rust trademark policy.
   site: 'https://rust.xergioalex.com',
   namespace: 'rust-lab',
+  designSystem: 'oxide',
   repository: 'https://github.com/xergioalex/rust-lab',
   author: { name: 'Sergio Florez', url: 'https://xergioalex.com' },
+  notice: 'It is not affiliated with or endorsed by the Rust Foundation.',
   title: 'Rust Lab: 60 demos to understand the Rust fever',
   description:
     'Touch Rust before you learn it: 60 small experiments in your browser that show why so much software is being rewritten in Rust, and what it costs.',

@@ -1,10 +1,17 @@
 ---
-import '@texuli/astro/styles.css';
-import ContentLayout from '@texuli/astro/layouts/ContentLayout';
-import Hero from '@texuli/astro/sections/Hero';
-import { brand } from '../brand.ts';
+import Source from '@kit/components/Source.astro';
+import Base from '@kit/layouts/Base.astro';
+import { Heading, Text } from 'texuli/typography';
+import { brand } from '@/brand.ts';
+
+const rust =
+  'fn main() {\n    let owner = String::from("Ferris");\n    println!("Hello, {owner}!"); // one owner at a time\n}';
 ---
 
-<ContentLayout title={brand.title} description={brand.description}>
-  <Hero title={brand.name} align="center"><p>{brand.description}</p></Hero>
-</ContentLayout>
+<Base title={brand.title} description={brand.description}>
+  <div class="lab-wrap">
+    <Heading level={1}>{brand.name}</Heading>
+    <Text tone="muted">{brand.description}</Text>
+    <Source code={rust} lang="rust" />
+  </div>
+</Base>

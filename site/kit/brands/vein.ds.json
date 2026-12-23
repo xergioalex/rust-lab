@@ -1,0 +1,88 @@
+{
+  "format": "texuli/design-system",
+  "formatVersion": 1,
+  "id": "vein",
+  "version": "1.0.0",
+  "name": "Vein",
+  "description": "The identity of the Blood lab: deep red on quiet surfaces.",
+  "owner": "Sergio Florez",
+  "license": "MIT",
+  "tags": ["lab", "education"],
+  "color": {
+    "brand": {
+      "seed": "#b91c1c",
+      "secondary": "#57534e",
+      "accent": "#fb7185",
+      "neutral": "warm"
+    }
+  },
+  "typography": {
+    "families": {
+      "sans": {
+        "stack": ["Inter", "system-ui", "sans-serif"]
+      },
+      "heading": {
+        "stack": ["Inter", "system-ui", "sans-serif"]
+      },
+      "mono": {
+        "stack": ["JetBrains Mono", "ui-monospace", "monospace"]
+      }
+    },
+    "scale": {
+      "base": 17,
+      "ratio": 1.2
+    },
+    "roles": {
+      "display": {
+        "family": "heading",
+        "weight": 800,
+        "line": 1.05
+      },
+      "heading": {
+        "family": "heading",
+        "weight": 700
+      },
+      "body": {
+        "family": "sans",
+        "line": 1.6
+      }
+    }
+  },
+  "shape": {
+    "radius": 10,
+    "borderWidth": 1
+  },
+  "space": {
+    "base": 4,
+    "density": 1
+  },
+  "elevation": {
+    "style": "flat"
+  },
+  "surface": {
+    "style": "solid"
+  },
+  "motion": {
+    "personality": "subtle"
+  },
+  "layout": {
+    "contentMax": 760,
+    "wideMax": 1240
+  },
+  "accessibility": {
+    "contrast": "AA",
+    "targetMin": 24,
+    "focus": "outline",
+    "focusWidth": 2
+  },
+  "variants": {
+    "high-contrast": {
+      "accessibility": {
+        "contrast": "AAA",
+        "targetMin": 24,
+        "focus": "outline",
+        "focusWidth": 3
+      }
+    }
+  }
+}

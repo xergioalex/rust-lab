@@ -1,0 +1,87 @@
+---
+import '@texuli/astro/styles.css';
+import '../../src/styles/generated/brand.css';
+import '../styles/kit.css';
+import { AppearanceSwitcher } from '@texuli/astro/appearance';
+import { Button } from 'texuli/button';
+import { Link, Text } from 'texuli/typography';
+import { brand } from '@/brand.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+  bare?: boolean;
+}
+const {
+  title,
+  description,
+  image = '/og.png',
+  type = 'website',
+  jsonLd,
+  bare = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, brand.site).href;
+const full = title.includes(brand.name) ? title : `${title} · ${brand.name}`;
+const here = (path: string) => (Astro.url.pathname.startsWith(path) ? 'page' : undefined);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, brand.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="lab-skip" href="#content">Skip to content</a>
+    <header>
+      <div class="lab-wrap bar">
+        <a class="name" href="/"><slot name="mark" /><strong>{brand.name}</strong></a>
+        <nav aria-label="Main">
+          <Button variant="ghost" size="sm" href="/demos/" aria-current={here('/demos/')}>Demos</Button>
+          <Button variant="ghost" size="sm" href="/learn/" aria-current={here('/learn/')}>Learn</Button>
+          <Button variant="ghost" size="sm" href={brand.repository}>GitHub</Button>
+        </nav>
+        <AppearanceSwitcher client:idle namespace={brand.namespace} size="sm" />
+      </div>
+    </header>
+    <main id="content" tabindex="-1"><slot /></main>
+    {!bare && (
+      <footer>
+        <div class="lab-wrap foot">
+          <Text size="sm" tone="muted">
+            {brand.name} is an unofficial project by <Link href={brand.author.url}>{brand.author.name}</Link>. {brand.notice}
+          </Text>
+          <Text size="sm" tone="muted">
+            Interface made with <Link href="https://texuli.com">Texuli</Link>, a library by the author's company, Dailybot.
+          </Text>
+        </div>
+      </footer>
+    )}
+  </body>
+</html>
+
+<style>
+  header { border-block-end: 1px solid var(--tx-border); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding-block: 0.6rem; }
+  .name { display: inline-flex; align-items: center; gap: 0.5rem; color: inherit; text-decoration: none; margin-inline-end: auto; }
+  nav { display: flex; gap: 0.25rem; }
+  footer { border-block-start: 1px solid var(--tx-border); margin-block-start: 4rem; }
+  .foot { display: grid; gap: 0.5rem; padding-block: 2rem; }
+</style>

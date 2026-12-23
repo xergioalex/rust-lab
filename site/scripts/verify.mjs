@@ -23,6 +23,8 @@ results.push(
   ...(await Promise.all([
     tool('lint', 'biome', 'check', '--error-on-warnings'),
     tool('types', 'astro', 'check'),
+    run('design systems', 'node', 'kit/scripts/brand.mjs', '--check'),
+    run('texuli', 'node', 'scripts/check-texuli.mjs'),
     tool('unit tests', 'vitest', 'run'),
     tool('build', 'astro', 'build'),
   ])),

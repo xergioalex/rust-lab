@@ -1,0 +1,66 @@
+/* Layout only. Colors, type and controls come from Texuli tokens and components. */
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--tx-background);
+  color: var(--tx-foreground);
+  font-family: var(--tx-type-body-family);
+  font-size: var(--tx-type-body-size);
+  line-height: var(--tx-type-body-line);
+}
+
+main {
+  flex: 1;
+}
+
+.lab-wrap {
+  inline-size: min(100% - 2rem, var(--tx-layout-wide-max));
+  margin-inline: auto;
+}
+
+.lab-read {
+  max-inline-size: 68ch;
+}
+
+.lab-skip {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -4rem;
+  z-index: var(--tx-z-top);
+  padding: 0.5rem 1rem;
+  background: var(--tx-primary);
+  color: var(--tx-primary-foreground);
+}
+
+.lab-skip:focus {
+  inset-block-start: 1rem;
+}
+
+/* The highlighter writes these names; here they take the colors of the brand. */
+:root {
+  --astro-code-foreground: var(--tx-foreground);
+  --astro-code-background: var(--tx-muted);
+  --astro-code-token-constant: var(--tx-link);
+  --astro-code-token-string: var(--tx-status-success-soft-foreground);
+  --astro-code-token-comment: var(--tx-muted-foreground);
+  --astro-code-token-keyword: var(--tx-link);
+  --astro-code-token-parameter: var(--tx-foreground);
+  --astro-code-token-function: var(--tx-status-info-soft-foreground);
+  --astro-code-token-string-expression: var(--tx-status-success-soft-foreground);
+  --astro-code-token-punctuation: var(--tx-muted-foreground);
+  --astro-code-token-link: var(--tx-link);
+}
+
+.astro-code {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--tx-border);
+  border-radius: var(--tx-shape-radius-md);
+  font-family: var(--tx-type-code-family);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  tab-size: 4;
+}
