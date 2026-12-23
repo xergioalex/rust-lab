@@ -42,8 +42,14 @@ interface Props {
   touch?: string;
   /** Called after each picture. */
   onstep?: () => void;
+  /** For a module that answers data and not pixels: draws it here. */
+  paint?: (context: CanvasRenderingContext2D, data: Uint8Array) => void;
+  /** Steps per second. Without it, one step for each picture of the screen. */
+  rate?: number;
+  /** A circle where the visitor points. */
+  mark?: boolean;
 }
-let { wasm, still, label, width, height, config, input, ahead = 60, pixelated = false, touch, onstep }: Props = $props();
+let { wasm, still, label, width, height, config, input, ahead = 60, pixelated = false, touch, onstep, paint, rate, mark = true }: Props = $props();
 
 let canvas = $state<HTMLCanvasElement>();
 let paused = $state(untrack(() => still));
@@ -63,7 +69,8 @@ function advance(count: number) {
     for (let i = 0; i < count; i++) world.step(input({ pointer, ms }));
     const picture = world.draw();
     const context = canvas.getContext('2d');
-    context?.putImageData(
+    if (context && paint) paint(context, picture);
+    else context?.putImageData(
       new ImageData(new Uint8ClampedArray(picture.buffer as ArrayBuffer), width, height), 0, 0);
     // The page waits for each step, so this is also the cost for the visitor.
     ms = (performance.now() - start) / count;
@@ -110,11 +117,27 @@ const moving = $derived(!paused && visible && phase !== 'crash');
 $effect(() => {
   if (!moving) return;
   let frame = requestAnimationFrame(function next() {
-    untrack(() => advance(1));
+    untrack(() => {
+      glide();
+      const count = due(performance.now());
+      if (count > 0) advance(count);
+    });
     frame = requestAnimationFrame(next);
   });
   return () => cancelAnimationFrame(frame);
 });
+
+let last = 0;
+/** The steps that this picture needs, on a screen of 60 or of 144 per second. */
+function due(now: number): number {
+  if (!rate) return 1;
+  const step = 1000 / rate;
+  // After a pause the world does not run to recover the time.
+  if (now - last > step * 6) last = now - step;
+  const count = Math.floor((now - last) / step + 0.05);
+  last += count * step;
+  return count;
+}
 
 /** A paused world still answers to the visitor. */
 const nudge = () => { if (paused) advance(1); };
@@ -141,12 +164,21 @@ const ARROWS: Record<string, [number, number]> = {
   ArrowUp: [0, -0.03],
   ArrowDown: [0, 0.03],
 };
+const held = new Set<string>();
+function walk([x, y]: [number, number], size: number) {
+  pointer.x = Math.min(1, Math.max(0, pointer.x + x * size));
+  pointer.y = Math.min(1, Math.max(0, pointer.y + y * size));
+  pointer.here = true;
+}
+/** While an arrow is held, the pointer moves with every picture. */
+function glide() {
+  for (const name of held) walk(ARROWS[name] as [number, number], 0.6);
+}
 function press(event: KeyboardEvent) {
   const arrow = ARROWS[event.key];
   if (arrow) {
-    pointer.x = Math.min(1, Math.max(0, pointer.x + arrow[0]));
-    pointer.y = Math.min(1, Math.max(0, pointer.y + arrow[1]));
-    pointer.here = true;
+    if (paused || !held.has(event.key)) walk(arrow, 1);
+    held.add(event.key);
   } else if (event.key === ' ') pointer.down = true;
   else return;
   event.preventDefault();
@@ -163,10 +195,10 @@ function press(event: KeyboardEvent) {
         bind:this={canvas} {width} {height} class={['touch', { pixelated }]} tabindex="0" role="application"
         aria-label={`${label}. ${touch}. With the keyboard: arrows to move, space to use.`}
         onpointerdown={point} onpointermove={point} onpointerup={release} onpointercancel={release}
-        onpointerleave={() => { pointer.here = false; }} onkeydown={press} onkeyup={release}
-        onblur={() => { release(); pointer.here = false; }}
+        onpointerleave={() => { pointer.here = false; }} onkeydown={press} onkeyup={(event) => { held.delete(event.key); if (event.key === ' ') release(); }}
+        onblur={() => { release(); held.clear(); pointer.here = false; }}
       ></canvas>
-      {#if pointer.here}<i style:inset-inline-start={`${pointer.x * 100}%`} style:inset-block-start={`${pointer.y * 100}%`}></i>{/if}
+      {#if mark && pointer.here}<i style:inset-inline-start={`${pointer.x * 100}%`} style:inset-block-start={`${pointer.y * 100}%`}></i>{/if}
     {:else}
       <!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role -->
       <canvas bind:this={canvas} {width} {height} class={{ pixelated }} role="img" aria-label={label}></canvas>

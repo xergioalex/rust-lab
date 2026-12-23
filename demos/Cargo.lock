@@ -350,6 +350,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "galaxy"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
 name = "game-of-life"
 version = "0.1.0"
 dependencies = [
@@ -555,6 +562,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "oxide-breaker"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
 name = "parallel-scaling"
 version = "0.1.0"
 dependencies = [
@@ -689,6 +703,13 @@ checksum = "22e18b0f0062d30d4230b2e85ff77fdfe4326feb054b9783a3460d8435c8ab91"
 dependencies = [
  "crossbeam-deque",
  "crossbeam-utils",
+]
+
+[[package]]
+name = "reaction-diffusion"
+version = "0.1.0"
+dependencies = [
+ "labkit",
 ]
 
 [[package]]
@@ -902,6 +923,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "spring-lab"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
 name = "strict-num"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -948,6 +976,13 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "synth"
+version = "0.1.0"
+dependencies = [
+ "labkit",
 ]
 
 [[package]]

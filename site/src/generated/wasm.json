@@ -71,6 +71,12 @@
     "sha256": "61ffe4ad838f474db55d76144edc5f18c1f300c7728e104561af9370ae4998ca",
     "toolchain": "rustc 1.100.1"
   },
+  "galaxy": {
+    "bytes": 37133,
+    "gzip": 15378,
+    "sha256": "020ba1afac47995ba36cba930d673c8d725c919dcb365167a8aa0447a7916254",
+    "toolchain": "rustc 1.100.1"
+  },
   "game-of-life": {
     "bytes": 26114,
     "gzip": 11022,
@@ -137,6 +143,12 @@
     "sha256": "10b2fc52eb402678470168481f1bd74754fa8999bfade5f13c44352c1fa9a9c9",
     "toolchain": "rustc 1.100.1"
   },
+  "oxide-breaker": {
+    "bytes": 71489,
+    "gzip": 28106,
+    "sha256": "7071c821fefca7ec27b790f6dfdb1b4be66d5689f5565cac2b3c15331d260a46",
+    "toolchain": "rustc 1.100.1"
+  },
   "probe": {
     "bytes": 25548,
     "gzip": 10207,
@@ -153,6 +165,12 @@
     "bytes": 35510,
     "gzip": 14837,
     "sha256": "e3bf1bf972abf436c5e433a17d5060dbc225cabd776238b45796f2947f5d97f8",
+    "toolchain": "rustc 1.100.1"
+  },
+  "reaction-diffusion": {
+    "bytes": 27138,
+    "gzip": 10885,
+    "sha256": "588b72896a4a4c20f161af3cf6672349420a4be2021a1488fae01db802be0e9e",
     "toolchain": "rustc 1.100.1"
   },
   "refinement-types": {
@@ -197,10 +215,22 @@
     "sha256": "65f1ab5d1a6757f90cede21e74bc9fa2147d0de8c2d597502b7c91e51fea0775",
     "toolchain": "rustc 1.100.1"
   },
+  "spring-lab": {
+    "bytes": 22523,
+    "gzip": 9361,
+    "sha256": "1a4282772bb9e3f529d88cb8b6771360695a6528969586d25090f647d07a0226",
+    "toolchain": "rustc 1.100.1"
+  },
   "svg-raster": {
     "bytes": 1193919,
     "gzip": 415251,
     "sha256": "6e2d15991f3c092ecb4b56da9320bea31a906677268f6c812bb29364041a56d2",
+    "toolchain": "rustc 1.100.1"
+  },
+  "synth": {
+    "bytes": 57505,
+    "gzip": 31199,
+    "sha256": "0c193b224bbdf892e46feddf4d135d8d4527f32417262ba68b78694c5eb7c6c2",
     "toolchain": "rustc 1.100.1"
   },
   "trait-objects": {

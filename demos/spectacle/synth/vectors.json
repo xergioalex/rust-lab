@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "name": "a low saw",
+      "input": "saw 900 0.4 0.01 0.2 0.6 0.2 3 0\n45 0 0.4",
+      "sha256": "c6329b6972db16adc00c3c57cfe0cc56560c339f5f73439518d5a2e2e54203cb"
+    },
+    {
+      "name": "a chord with echo",
+      "input": "square 1800 0.2 0.02 0.2 0.5 0.3 1 0.5\n60 0 0.3\n64 0.1 0.3\n67 0.2 0.3",
+      "sha256": "90c3f6dd3cf1be129b7c30cb22693b09c4a8fa47e09e4bbcd8f7849f8685cf53"
+    }
+  ]
+}

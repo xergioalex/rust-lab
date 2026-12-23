@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "meeting",
+      "config": [
+        1,
+        3000,
+        1
+      ],
+      "steps": 120,
+      "input": [
+        0.8,
+        0,
+        0.5,
+        0.5
+      ],
+      "sha256": "1b90769cf9f99c79567d2c8af047c403fa6916ec0c786212cc239fade1eb4eed"
+    },
+    {
+      "name": "with a hand",
+      "config": [
+        2,
+        2000,
+        1
+      ],
+      "steps": 60,
+      "input": [
+        0.8,
+        9000,
+        0.3,
+        0.3
+      ],
+      "sha256": "76a77ac65e06b1c6085b7df04ae8dd09af678258e6788e1cd79ab4fa4f65956b"
+    }
+  ]
+}
