@@ -9,6 +9,8 @@ export const brand = {
   repository: 'https://github.com/xergioalex/rust-lab',
   author: { name: 'Sergio Florez', url: 'https://xergioalex.com' },
   notice: 'It is not affiliated with or endorsed by the Rust Foundation.',
+  /** Where the source of a demo is, and how its tests begin. */
+  code: { lang: 'rust', file: 'src/lib.rs', tests: '#[cfg(test)]\n' },
   menu: [
     { label: 'Learn', href: '/learn/' },
     { label: 'When not', href: '/when-not-to-use-rust/' },

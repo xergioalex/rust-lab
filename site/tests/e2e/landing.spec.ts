@@ -32,6 +32,22 @@ test('the visits lead to demos that exist', async ({ page, request }) => {
   for (const path of inside) expect((await request.get(path)).status(), path).toBe(200);
 });
 
+test('the visit of five minutes goes from one demo to the next', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#five-minutes ~ ol a').first().click();
+  const visit = page.getByRole('complementary', { name: 'Your visit' });
+  for (let stop = 1; stop < 5; stop += 1) {
+    await expect(visit).toContainText(`stop ${stop} of 5`);
+    await visit.getByRole('link', { name: /^Next/ }).click();
+  }
+  await expect(visit).toContainText('That was the last one');
+  await page.goto('/demos/moves/');
+  await expect(
+    page.locator('section[aria-label^="Demo:"] [data-state="done"]').first(),
+  ).toBeVisible();
+  await expect(visit).toHaveCount(0);
+});
+
 test('the catalogue filters by theme and by kind', async ({ page }) => {
   await page.goto('/demos/');
   const cards = page.locator('main section li');

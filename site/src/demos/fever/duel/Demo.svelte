@@ -53,6 +53,7 @@ interface Lane {
 }
 let results = $state.raw<Lane[]>([]);
 let same = $state(true);
+let bet = $state('');
 $effect(() => {
   load(wasm).then(
     (module) => {
@@ -66,16 +67,19 @@ $effect(() => {
 $effect(() => {
   void chosen;
   results = [];
+  bet = '';
 });
 
 const breathe = () =>
   new Promise((resolve) => {
     setTimeout(resolve, 0);
   });
-async function race() {
+async function race(name: string) {
   const [rust, current] = [lab, job];
   const script = current && rivals[current.value];
-  if (!rust || !current || !script) return;
+  if (racing || !rust || !current || !script) return;
+  bet = name;
+  results = [];
   racing = true;
   const lanes = [
     {
@@ -111,10 +115,12 @@ async function race() {
 const verdict = $derived.by(() => {
   const [fast, slow] = results.toSorted((a, b) => a.median - b.median);
   if (!fast || !slow) return '';
+  if (!same) return 'The answers are different, so this round does not count.';
   const times = slow.median / Math.max(fast.median, 0.01);
+  const paid = bet === fast.name ? 'You win your bet.' : 'You lose your bet.';
   return times < 1.15
-    ? 'A tie. The difference is smaller than the noise.'
-    : `${fast.name} wins, ${times.toFixed(1)} times faster.`;
+    ? 'Both gave the same answer. It is a tie: the difference is smaller than the noise, so keep your money.'
+    : `Both gave the same answer. ${fast.name} wins, ${times.toFixed(1)} times faster. ${paid}`;
 });
 const slowest = $derived(Math.max(...results.map((lane) => lane.median), 0.01));
 </script>
@@ -123,7 +129,12 @@ const slowest = $derived(Math.max(...results.map((lane) => lane.median), 0.01));
   {#if problem}<Alert tone="error" title="Rust did not arrive">{problem}</Alert>{/if}
   <Choices label="Round" bind:value={chosen} options={jobs} />
   <Text>{job?.idea}</Text>
-  <div><Button onclick={race} loading={racing} loadingLabel="Racing">Race, {ROUNDS} rounds</Button></div>
+  <div class="bets">
+    <Text as="span" weight="medium">Who wins? {ROUNDS} rounds.</Text>
+    {#each ['Rust', 'JavaScript'] as name (name)}
+      <Button disabled={!lab} onclick={() => race(name)} loading={racing && bet === name} loadingLabel="Racing">I bet on {name}</Button>
+    {/each}
+  </div>
   <div class="lanes" role="status">
     {#each results as { name, median, low, high } (name)}
       <div>
@@ -131,12 +142,13 @@ const slowest = $derived(Math.max(...results.map((lane) => lane.median), 0.01));
         <div class="bar" style:inline-size={`${(median / slowest) * 100}%`}></div>
       </div>
     {/each}
-    {#if verdict}<Text weight="medium">{verdict} {same ? 'Both gave the same answer.' : 'The answers are different, so this round does not count.'}</Text>{/if}
+    {#if verdict}<Text weight="medium">{verdict}</Text>{/if}
   </div>
 </div>
 
 <style>
   .page, .lanes { display: grid; gap: 1.25rem; min-inline-size: 0; }
+  .bets { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
   .lanes { gap: 0.75rem; min-block-size: 9rem; align-content: start; }
   .bar { block-size: 1rem; min-inline-size: 2px; margin-block-start: 0.25rem; background: var(--tx-primary); border-radius: 0 var(--tx-shape-radius-sm) var(--tx-shape-radius-sm) 0; }
 </style>

@@ -59,6 +59,16 @@ for (const name of [...crates.keys()].sort()) {
   const where = numbers.length > 0 ? `text ${numbers.join(', ')}` : 'text in its repository';
   lines.push(`${name} | ${license ?? 'see its repository'} | ${repository ?? ''} | ${where}`);
 }
+for (const name of ['inter', 'jetbrains-mono']) {
+  const text = readFileSync(
+    resolve(site, `node_modules/@fontsource-variable/${name}/LICENSE`),
+    'utf8',
+  ).trim();
+  texts.set(text, texts.size + 1);
+  lines.push(
+    `${name} (font) | OFL-1.1 | https://fontsource.org/fonts/${name} | text ${texts.size}`,
+  );
+}
 const body = [...texts].map(([text, number]) => `${'='.repeat(72)}\nText ${number}\n\n${text}\n`);
 const intro = `Libraries inside the WebAssembly modules of this laboratory.
 Name and version | license | source code | license text below

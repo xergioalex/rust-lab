@@ -48,7 +48,7 @@ export class LabModule {
 
   simulate(config: ArrayLike<number> = []): Simulation {
     return this.#guard((exports) => {
-      // Rust keeps the world inside the module. Blood has no global state, so
+      // Some languages keep the world inside the module. Others have no global state, so
       // there the world lives in a buffer that we own and lend for each call.
       const size = exports.lab_state_size ? this.#fn(exports, 'lab_state_size')() >>> 0 : 0;
       const world = size > 0 ? [this.#alloc(exports, size * 4), size] : [];

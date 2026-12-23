@@ -21,7 +21,7 @@ const search = JSON.parse(readFileSync(resolve(site, 'src/data/search.json'), 'u
 /** Some demos are more interesting after the first touch. */
 const TOUCH = {
   '/demos/duel/': async (stage) => {
-    await stage.getByRole('button', { name: /^Race/ }).click();
+    await stage.getByRole('button', { name: 'I bet on Rust' }).click();
     await stage.getByText('Both gave the same answer').waitFor();
   },
   '/demos/memory-crime-scene/': async (stage) => {
@@ -34,7 +34,12 @@ async function intro(page, path) {
 }
 const data = (jpeg) => `data:image/jpeg;base64,${jpeg.toString('base64')}`;
 
+const font = readFileSync(
+  resolve(site, 'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'),
+  'base64',
+);
 const card = (title, idea, picture) => `<!doctype html><html><style>${css}
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(data:font/woff2;base64,${font}); }
   * { box-sizing: border-box; margin: 0; }
   body { inline-size: 1200px; block-size: 630px; overflow: hidden; position: relative; background: var(--tx-background); color: var(--tx-foreground); font-family: Inter, system-ui, sans-serif; }
   main { position: absolute; inset: 56px auto 56px 64px; inline-size: ${picture ? 470 : 1000}px; display: flex; flex-direction: column; gap: 24px; }
@@ -51,7 +56,7 @@ const server = spawn(
   {
     cwd: site,
     detached: true,
-    stdio: 'ignore',
+    stdio: ['ignore', 'ignore', 'inherit'],
   },
 );
 try {
@@ -101,6 +106,7 @@ try {
         writeFileSync(resolve(site, `public/previews/${ogName(path).slice(6)}.jpg`), picture);
       }
       await canvas.setContent(card(title, idea, picture));
+      await canvas.evaluate(() => document.fonts.ready);
       const image = await canvas.screenshot({ type: 'jpeg', quality: 82 });
       writeFileSync(resolve(site, `public/og/${ogName(path)}.jpg`), image);
     }
@@ -110,5 +116,6 @@ try {
   await browser.close();
   console.log(`${total} pictures`);
 } finally {
-  process.kill(-server.pid);
+  // Already closed if it could not start: do not hide the first error with a second one.
+  if (server.exitCode === null) process.kill(-server.pid);
 }

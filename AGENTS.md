@@ -82,6 +82,9 @@ node scripts/build-demos.mjs hello-rust     # build one demo, or a whole wing
 node scripts/build-demos.mjs --check        # rebuild all and compare byte for byte
 node scripts/record.mjs ownership/moves     # record the real tools for a demo without a module
 node scripts/verify-wing.mjs hello 8        # is the wing complete?
+pnpm verify:catalog                         # the 60 demos, and does each module rebuild byte for byte?
+node scripts/check-kit.mjs                  # can the twin lab still copy the kit?
+pnpm exec playwright test                   # every page: screens, keyboard, accessibility, policy
 ```
 
 `demos/probe` and `demos/probe-world` are not demos; they test the bridge. Demos stay in safe Rust: the `unsafe` code of the border lives in `demos/labkit`.

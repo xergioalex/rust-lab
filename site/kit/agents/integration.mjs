@@ -7,6 +7,7 @@ import { globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { toMarkdown, twinOf } from './markdown.mjs';
+import { lightener } from './styles.mjs';
 
 const INLINE = /<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g;
 
@@ -65,8 +66,10 @@ export const forAgents = ({ site, name }) => ({
       const dist = fileURLToPath(dir);
       const hashes = new Set();
       const all = [];
+      const lighten = lightener(dist);
       for (const file of globSync('**/*.html', { cwd: dist }).sort()) {
-        const html = readFileSync(resolve(dist, file), 'utf8');
+        const html = lighten(readFileSync(resolve(dist, file), 'utf8'));
+        writeFileSync(resolve(dist, file), html);
         for (const [, script] of html.matchAll(INLINE)) {
           hashes.add(`'sha256-${createHash('sha256').update(script).digest('base64')}'`);
         }

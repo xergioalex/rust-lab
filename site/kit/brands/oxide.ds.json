@@ -19,13 +19,13 @@
   "typography": {
     "families": {
       "sans": {
-        "stack": ["Inter", "system-ui", "sans-serif"]
+        "stack": ["Inter Variable", "Inter", "system-ui", "sans-serif"]
       },
       "heading": {
-        "stack": ["Inter", "system-ui", "sans-serif"]
+        "stack": ["Inter Variable", "Inter", "system-ui", "sans-serif"]
       },
       "mono": {
-        "stack": ["JetBrains Mono", "ui-monospace", "monospace"]
+        "stack": ["JetBrains Mono Variable", "JetBrains Mono", "ui-monospace", "monospace"]
       }
     },
     "scale": {

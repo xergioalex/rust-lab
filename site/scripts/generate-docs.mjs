@@ -53,7 +53,8 @@ WebAssembly modules, and none was modified. The complete texts of the licenses a
 [\`site/public/licenses.txt\`](../site/public/licenses.txt), which the website also serves.
 
 The interface is made with [Texuli](https://texuli.com), [Astro](https://astro.build) and
-[Svelte](https://svelte.dev).
+[Svelte](https://svelte.dev). The letters are [Inter](https://rsms.me/inter/) and
+[JetBrains Mono](https://www.jetbrains.com/lp/mono/), both with the SIL Open Font License 1.1.
 
 | Library | License | Source |
 |---|---|---|

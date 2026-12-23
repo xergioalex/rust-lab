@@ -1,7 +1,9 @@
 ---
 import '@texuli/astro/styles.css';
 import '../../src/styles/generated/brand.css';
+import '../styles/fonts.css';
 import '../styles/kit.css';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import { AppearanceSwitcher } from '@texuli/astro/appearance';
 import { Button } from 'texuli/button';
 import { Link, Text } from 'texuli/typography';
@@ -51,6 +53,7 @@ const here = (path: string) => (Astro.url.pathname.startsWith(path) ? 'page' : u
         <meta name="author" content={brand.author.name} />
       </Fragment>
     )}
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {jsonLd.map((each) => (

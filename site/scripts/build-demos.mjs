@@ -100,8 +100,11 @@ function main(args) {
     .slice(0, 2)
     .join(' ');
   const build = ['cargo', 'build', '-q', '--locked', '--release', '--target', TARGET];
-  const shared = demos.filter((d) => !d.alone).flatMap((d) => ['-p', d.slug]);
-  if (shared.length > 0) inContainer('demos', ...build, ...shared);
+  // One by one: built together, Cargo gives a shared library the features that any demo asks for,
+  // and the bytes of a demo would depend on its neighbors.
+  const shared = demos.filter((d) => !d.alone).map((d) => d.slug);
+  const each = `for demo in "$@"; do ${build.join(' ')} -p "$demo" || exit 1; done`;
+  if (shared.length > 0) inContainer('demos', 'bash', '-c', each, 'build', ...shared);
   for (const { wing, slug } of demos.filter((d) => d.alone)) {
     inContainer(`demos/${wing}/${slug}`, ...build);
   }

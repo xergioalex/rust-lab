@@ -24,6 +24,8 @@ export default defineConfig({
     forAgents({ site: brand.site, name: brand.name }),
   ],
   vite: {
+    // A file inside a stylesheet would need `data:` in the security policy.
+    build: { assetsInlineLimit: 0 },
     resolve: { alias: { '@': at('./src'), '@kit': at('./kit') } },
     ssr: { noExternal: ['texuli', /^@texuli\//] },
   },

@@ -11,24 +11,8 @@ import { Heading, Link, Text } from 'texuli/typography';
 import { brand } from '@/brand.ts';
 import { questions } from '@/data/questions.ts';
 import { lessons, projects } from '@/lessons.ts';
+import { visits } from '@/visits.ts';
 
-const short = ['memory-crime-scene', 'moves', 'data-race', 'duel', 'rewrite-calculator'];
-const long = [
-  'hello-rust',
-  'moves',
-  'borrow-playground',
-  'iterator-invalidation',
-  'option-result',
-  'typestate',
-  'shrinking-bug',
-  'data-race',
-  'parallel-scaling',
-  'fuzzy-finder',
-  'sqlite-in-rust',
-  'galaxy',
-  'ripgrep-race',
-  'fever-map',
-];
 const jsonLd = [
   { ...website, description: brand.description, inLanguage: 'en', author },
   {
@@ -200,13 +184,13 @@ const jsonLd = [
     <section aria-labelledby="five-minutes">
       <Heading level={2} id="five-minutes" size="2xl">If you have five minutes</Heading>
       <Text tone="muted">You leave with the idea, and with a good argument for lunch.</Text>
-      <DemoCards slugs={short} ordered />
+      <DemoCards slugs={visits.short.slugs} visit="short" />
     </section>
 
     <section aria-labelledby="one-hour">
       <Heading level={2} id="one-hour" size="2xl">If you have one hour</Heading>
       <Text tone="muted">From the first hello to a galaxy, in the order that we would show it to a friend.</Text>
-      <DemoCards slugs={long} ordered />
+      <DemoCards slugs={visits.long.slugs} visit="long" />
     </section>
 
     <section aria-labelledby="themes">

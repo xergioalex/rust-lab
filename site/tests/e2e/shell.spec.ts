@@ -18,7 +18,7 @@ test('Rust answers from WebAssembly, and its code is on the page', async ({ page
     'Hello, Zoë! You are 3 letters long and weigh 4 bytes.',
   );
   await expect(page.getByRole('region', { name: /Source code/ })).toContainText('pub fn greet');
-  await expect(page.getByText(/Live: rustc 1\.\d+\.\d+ in WebAssembly/)).toBeVisible();
+  await expect(page.getByText(/rustc 1\.\d+\.\d+ in WebAssembly/)).toBeVisible();
 });
 
 test('a panic is explained, and the next letter works', async ({ page }) => {

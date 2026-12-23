@@ -8,13 +8,15 @@ import { Heading, Link, Text } from 'texuli/typography';
 import { brand } from '@/brand.ts';
 import twins from '@/data/twins.json';
 import { lesson } from '@/lessons.ts';
+import { visits } from '@/visits.ts';
 import { wings } from '@/wings.ts';
 import { breadcrumbs, resource } from '../agents/schema.ts';
 import Source from '../components/Source.astro';
 import Base from '../layouts/Base.astro';
-import { address, moduleInfo, neighbors } from '../registry.ts';
+import { address, demos, moduleInfo, neighbors } from '../registry.ts';
 import Stage from '../stage/Stage.svelte';
 import type { Recording } from '../stage/types.ts';
+import Visit from '../stage/Visit.svelte';
 import type { DemoMeta } from '../types.ts';
 
 interface Props {
@@ -32,10 +34,10 @@ const note = await getEntry('notes', id);
 if (!note) throw new Error(`${id} has no explanation`);
 const { Content } = await render(note);
 
-const crate = resolve(process.cwd(), '../demos', id);
-const file = resolve(crate, 'src/lib.rs');
+const folder = resolve(process.cwd(), '../demos', id);
+const file = resolve(folder, brand.code.file);
 const [code, tests] = existsSync(file)
-  ? readFileSync(file, 'utf8').split('#[cfg(test)]\n')
+  ? readFileSync(file, 'utf8').split(brand.code.tests)
   : [undefined, undefined];
 
 const recorded = resolve(process.cwd(), 'recordings', `${id}.json`);
@@ -46,8 +48,18 @@ const files = [...new Map(recording?.steps.map((step) => [step.file, step])).val
 const twin = (twins as Record<string, { href: string; title: string }>)[demo.slug];
 const kilobytes = info && (info.gzip / 1000).toFixed(0);
 const provenance = live
-  ? `Live: ${info?.toolchain} in WebAssembly, ${kilobytes} KB compressed`
-  : `Recorded: ${recording?.toolchain}, ${recording?.date}`;
+  ? `${info?.toolchain} in WebAssembly, ${kilobytes} KB compressed`
+  : `${recording?.toolchain}, ${recording?.date}`;
+const steps = Object.fromEntries(
+  Object.entries(visits)
+    .filter(([, { slugs }]) => (slugs as readonly string[]).includes(demo.slug))
+    .map(([key, { name, slugs }]) => {
+      const place = (slugs as readonly string[]).indexOf(demo.slug) + 1;
+      const after = demos.find((each) => each.slug === slugs[place]);
+      const next = after && { href: `${address(after)}?visit=${key}`, title: after.title };
+      return [key, { name, place, total: slugs.length, next }];
+    }),
+);
 const jsonLd = [
   resource(demo.title, demo.idea, address(demo), 'Interactive demo'),
   breadcrumbs([
@@ -62,7 +74,7 @@ const jsonLd = [
     <Text size="sm" tone="muted"><Link href="/demos/">Demos</Link> / {wing?.title}</Text>
     <Heading level={1} size="3xl">{demo.title}</Heading>
     <Text size="lg" tone="muted">{demo.idea}</Text>
-    <p class="provenance"><Badge variant={live ? 'default' : 'outline'}>{provenance}</Badge></p>
+    <p class="provenance"><Badge variant={live ? 'default' : 'outline'}>{live ? 'Live' : 'Recorded'}</Badge> <Text as="span" size="sm" tone="muted">{provenance}</Text></p>
 
     <Stage
       client:load
@@ -73,6 +85,7 @@ const jsonLd = [
       previous={previous && address(previous)}
       next={next && address(next)}
     />
+    {Object.keys(steps).length > 0 && <Visit client:idle steps={steps} />}
     <noscript>This demo needs JavaScript. The explanation and the code below do not.</noscript>
 
     <div class="columns">
@@ -101,7 +114,7 @@ const jsonLd = [
             <Text size="sm" tone="muted">
               This is the file that runs above. <Link href={`${brand.repository}/tree/main/demos/${id}`}>See it on GitHub</Link>
             </Text>
-            <Source code={code} lang="rust" label={`Source code of ${demo.title}`} />
+            <Source code={code} lang={brand.code.lang} label={`Source code of ${demo.title}`} />
           </>
         )}
         {recording && (
@@ -113,7 +126,7 @@ const jsonLd = [
             {files.map(({ file, source }) => (
               <details>
                 <summary><code>{file}</code></summary>
-                <Source code={source} lang={file.endsWith('.cpp') ? 'cpp' : 'rust'} label={file} />
+                <Source code={source} lang={file.endsWith('.cpp') ? 'cpp' : brand.code.lang} label={file} />
               </details>
             ))}
           </>
@@ -121,7 +134,7 @@ const jsonLd = [
         {tests && (
           <details>
             <summary>Its tests</summary>
-            <Source code={`#[cfg(test)]\n${tests}`} lang="rust" label="Tests" />
+            <Source code={brand.code.tests + tests} lang={brand.code.lang} label="Tests" />
           </details>
         )}
       </div>

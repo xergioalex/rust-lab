@@ -5,23 +5,23 @@ import { address, demos } from '../registry.ts';
 
 interface Props {
   slugs: readonly string[];
-  /** The visit has an order, so the cards become an ordered list. */
-  ordered?: boolean;
+  /** The visit that these cards start. It has an order, and each demo leads to the next one. */
+  visit?: string;
   level?: 2 | 3 | 4;
 }
-const { slugs, ordered = false, level = 3 } = Astro.props;
+const { slugs, visit, level = 3 } = Astro.props;
 const chosen = slugs.map((slug) => {
   const demo = demos.find((each) => each.slug === slug);
   if (!demo) throw new Error(`There is no demo ${slug}`);
   return demo;
 });
-const List = ordered ? 'ol' : 'ul';
+const List = visit ? 'ol' : 'ul';
 ---
 
 <List class="cards" data-own>
   {chosen.map((demo) => (
     <li>
-      <Card href={address(demo)}>
+      <Card href={visit ? `${address(demo)}?visit=${visit}` : address(demo)}>
         <CardMedia class="picture" src={`/previews/${demo.slug}.jpg`} srcTrust="developer" />
         <CardHeader>
           <CardTitle level={level}>{demo.title}</CardTitle>

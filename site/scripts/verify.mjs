@@ -34,6 +34,7 @@ results.push(
     ),
     run('design systems', 'node', 'kit/scripts/brand.mjs', '--check'),
     run('lesson output', 'node', 'scripts/lesson-output.mjs', '--check'),
+    run('kit', 'node', 'scripts/check-kit.mjs'),
     run('texuli', 'node', 'scripts/check-texuli.mjs'),
     tool('unit tests', 'vitest', 'run'),
     tool('build', 'astro', 'build'),

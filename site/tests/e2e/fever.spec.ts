@@ -44,7 +44,7 @@ for (const round of ['Planets', 'Primes', 'Sorting', 'Small talk']) {
     await page.goto('/demos/duel/');
     await expect(page.locator('[data-state="done"]')).toBeVisible();
     await page.getByRole('button', { name: round }).click();
-    await page.getByRole('button', { name: /^Race/ }).click();
+    await page.getByRole('button', { name: 'I bet on Rust' }).click();
     const lanes = page.locator('.lanes');
     await expect(lanes).toContainText('Both gave the same answer.', { timeout: 25_000 });
     const text = (await lanes.innerText()).replaceAll('\n', ' | ');

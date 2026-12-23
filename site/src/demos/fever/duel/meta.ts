@@ -10,7 +10,7 @@ export const meta: DemoMeta = {
   lessons: [2, 8],
   twin: 'duel',
   challenge:
-    'Before each round, bet. Then open the page on your phone and see if the results change.',
+    'Can you win all four bets? Then open the page on your phone and see if the results change.',
   sources: [
     {
       label: 'Oxidizing Source Maps with Rust and WebAssembly, Mozilla',
