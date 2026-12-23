@@ -12,3 +12,12 @@ tmp/
 .vscode/
 .idea/
 *.swp
+
+# Website
+node_modules/
+site/dist/
+site/.astro/
+site/test-results/
+site/playwright-report/
+.cache/
+.env*

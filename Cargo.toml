@@ -1,6 +1,8 @@
 [workspace]
 resolver = "2"
 members = ["src/*", "projects/*"]
+# The website demos may use third-party crates, so they are their own workspace.
+exclude = ["demos"]
 
 [workspace.package]
 version = "0.1.0"

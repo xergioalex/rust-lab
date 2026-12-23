@@ -5,8 +5,10 @@ human learner. Optimize for clarity over cleverness.
 
 ## Hard rules
 
-1. **Zero third-party dependencies.** No entries in any `[dependencies]` table,
-   ever. The lab is std-only and must build offline.
+1. **Zero third-party dependencies in lessons and projects** (`src/`,
+   `projects/`). No entries in any `[dependencies]` table, ever. They are
+   std-only and must build offline. The website demos in `demos/` are a separate
+   workspace and may use pinned crates.
 2. **Every lesson must compile and pass its tests.** Before finishing any change,
    run `cargo build --workspace && cargo test --workspace && make lint`.
    Do not leave the workspace red.
@@ -23,6 +25,20 @@ human learner. Optimize for clarity over cleverness.
 - `projects/` — mini-projects that combine several lessons.
 - Workspace members are `src/*` and `projects/*`; adding a directory there is
   enough for cargo to pick it up.
+
+- `demos/` — Rust for the website demos, compiled to WebAssembly. Separate Cargo
+  workspace. `demos/labkit` holds what demos share.
+- `site/` — the website: Astro, Svelte 5 and [Texuli](https://texuli.com).
+  `site/kit/` is shared with a sibling lab for another language: keep it free of
+  anything specific to Rust, and put the brand in `site/src/brand.ts`.
+
+## Website rules
+
+1. **Real Rust or a real recording.** Never imitate Rust in JavaScript. Every
+   demo page says where its result comes from.
+2. **Texuli for the whole interface.** Only what a demo draws may be custom.
+3. **One idea per demo**, for a reader who does not know Rust.
+4. Before finishing, run `pnpm verify` inside `site/`.
 
 ## Adding a new lesson
 

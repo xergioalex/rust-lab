@@ -1,0 +1,10 @@
+---
+import '@texuli/astro/styles.css';
+import ContentLayout from '@texuli/astro/layouts/ContentLayout';
+import Hero from '@texuli/astro/sections/Hero';
+import { brand } from '../brand.ts';
+---
+
+<ContentLayout title={brand.title} description={brand.description}>
+  <Hero title={brand.name} align="center"><p>{brand.description}</p></Hero>
+</ContentLayout>

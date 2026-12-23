@@ -40,6 +40,8 @@ Cargo.toml            workspace manifest (members: src/*, projects/*)
 Makefile              run / test / lint / fmt shortcuts
 src/NN_name/          lessons 01–15, one crate each
 projects/             mini-projects that combine the lessons
+demos/                Rust demos for the website, compiled to WebAssembly
+site/                 the website (Astro, Svelte and Texuli)
 ```
 
 ## Lessons
@@ -70,9 +72,20 @@ projects/             mini-projects that combine the lessons
 | `minigrep` | pure logic vs IO separation, CLI parsing, binary integration tests |
 | `chat` | TCP server/client, threads + channels + Arc<Mutex> in the wild |
 
+## Website
+
+An interactive lab, in progress. You need Node 24 and pnpm:
+
+```sh
+cd site
+pnpm install
+pnpm dev                    # http://localhost:4460
+pnpm verify                 # lint, types, tests and build
+```
+
 ## Conventions
 
-- **Zero dependencies.** Everything here is `std`-only so the lab works offline
+- **Zero dependencies in lessons and projects.** They are `std`-only so the lab works offline
   and the compiler errors are the whole curriculum.
 - Lessons are numbered `NN_name`; package names are `lessonNN_name` (cargo
   forbids leading digits in package names) while bin names keep the numeric form.

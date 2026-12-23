@@ -1,0 +1,13 @@
+/** Everything that makes this lab the Rust one. The kit reads it and never names a language. */
+export const brand = {
+  name: 'Rust Lab',
+  language: 'Rust',
+  // Not final: the address waits for a check of the Rust trademark policy.
+  site: 'https://rust.xergioalex.com',
+  namespace: 'rust-lab',
+  repository: 'https://github.com/xergioalex/rust-lab',
+  author: { name: 'Sergio Florez', url: 'https://xergioalex.com' },
+  title: 'Rust Lab: 60 demos to understand the Rust fever',
+  description:
+    'Touch Rust before you learn it: 60 small experiments in your browser that show why so much software is being rewritten in Rust, and what it costs.',
+} as const;
