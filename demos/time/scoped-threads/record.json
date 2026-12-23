@@ -1,0 +1,34 @@
+{
+  "steps": [
+    {
+      "id": "borrowed",
+      "title": "Threads that come home",
+      "file": "src/borrowed.rs",
+      "command": "rustc --edition 2024 --color never src/borrowed.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted"
+    },
+    {
+      "id": "escapes",
+      "title": "A thread that may outlive you",
+      "file": "src/escapes.rs",
+      "command": "rustc --edition 2024 --color never src/escapes.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0373"
+    },
+    {
+      "id": "rc",
+      "title": "The wrong kind of sharing",
+      "file": "src/rc.rs",
+      "command": "rustc --edition 2024 --color never src/rc.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0277"
+    },
+    {
+      "id": "panics",
+      "title": "A worker falls",
+      "file": "src/panics.rs",
+      "command": "rustc --edition 2024 --color never src/panics.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted"
+    }
+  ]
+}

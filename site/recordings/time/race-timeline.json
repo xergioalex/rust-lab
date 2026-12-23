@@ -1,0 +1,36 @@
+{
+  "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "date": "2026-12-23",
+  "steps": [
+    {
+      "id": "join",
+      "title": "Wait for everyone",
+      "file": "src/main.rs",
+      "command": "cd /work/demos && CARGO_TARGET_DIR=/cache/native cargo build -q --release --locked -p race-timeline && /cache/native/release/race-timeline join",
+      "expect": "accepted",
+      "source": "//! Three servers answer at different speeds. usage: race-timeline <join|select|timeout>\n\nuse std::time::Duration;\nuse tokio::time::{Instant, sleep, timeout};\n\n/// Tells when a request ends, also when nobody waits for it any more.\nstruct Request {\n    name: &'static str,\n    start: Instant,\n    finished: bool,\n}\n\nimpl Drop for Request {\n    fn drop(&mut self) {\n        let how = if self.finished {\n            \"answered\"\n        } else {\n            \"cancelled\"\n        };\n        println!(\"{} {how} {}\", self.name, self.start.elapsed().as_millis());\n    }\n}\n\nasync fn ask(name: &'static str, ms: u64, start: Instant) -> &'static str {\n    let mut request = Request {\n        name,\n        start,\n        finished: false,\n    };\n    sleep(Duration::from_millis(ms)).await;\n    request.finished = true;\n    name\n}\n\n#[tokio::main(flavor = \"current_thread\")]\nasync fn main() {\n    let start = Instant::now();\n    let bogota = ask(\"bogota\", 60, start);\n    let madrid = ask(\"madrid\", 140, start);\n    let tokyo = ask(\"tokyo\", 220, start);\n\n    let result = match std::env::args().nth(1).as_deref() {\n        Some(\"select\") => tokio::select! {\n            name = bogota => format!(\"{name} won\"),\n            name = madrid => format!(\"{name} won\"),\n            name = tokyo => format!(\"{name} won\"),\n        },\n        Some(\"timeout\") => {\n            let all = async { tokio::join!(bogota, madrid, tokyo) };\n            match timeout(Duration::from_millis(100), all).await {\n                Ok(_) => \"all arrived\".to_string(),\n                Err(_) => \"time is up\".to_string(),\n            }\n        }\n        _ => {\n            tokio::join!(bogota, madrid, tokyo);\n            \"all arrived\".to_string()\n        }\n    };\n    println!(\"end {} {result}\", start.elapsed().as_millis());\n}\n",
+      "exit": 0,
+      "output": "bogota answered 61\nmadrid answered 141\ntokyo answered 221\nend 221 all arrived"
+    },
+    {
+      "id": "select",
+      "title": "Take the first one",
+      "file": "src/main.rs",
+      "command": "cd /work/demos && CARGO_TARGET_DIR=/cache/native cargo build -q --release --locked -p race-timeline && /cache/native/release/race-timeline select",
+      "expect": "accepted",
+      "source": "//! Three servers answer at different speeds. usage: race-timeline <join|select|timeout>\n\nuse std::time::Duration;\nuse tokio::time::{Instant, sleep, timeout};\n\n/// Tells when a request ends, also when nobody waits for it any more.\nstruct Request {\n    name: &'static str,\n    start: Instant,\n    finished: bool,\n}\n\nimpl Drop for Request {\n    fn drop(&mut self) {\n        let how = if self.finished {\n            \"answered\"\n        } else {\n            \"cancelled\"\n        };\n        println!(\"{} {how} {}\", self.name, self.start.elapsed().as_millis());\n    }\n}\n\nasync fn ask(name: &'static str, ms: u64, start: Instant) -> &'static str {\n    let mut request = Request {\n        name,\n        start,\n        finished: false,\n    };\n    sleep(Duration::from_millis(ms)).await;\n    request.finished = true;\n    name\n}\n\n#[tokio::main(flavor = \"current_thread\")]\nasync fn main() {\n    let start = Instant::now();\n    let bogota = ask(\"bogota\", 60, start);\n    let madrid = ask(\"madrid\", 140, start);\n    let tokyo = ask(\"tokyo\", 220, start);\n\n    let result = match std::env::args().nth(1).as_deref() {\n        Some(\"select\") => tokio::select! {\n            name = bogota => format!(\"{name} won\"),\n            name = madrid => format!(\"{name} won\"),\n            name = tokyo => format!(\"{name} won\"),\n        },\n        Some(\"timeout\") => {\n            let all = async { tokio::join!(bogota, madrid, tokyo) };\n            match timeout(Duration::from_millis(100), all).await {\n                Ok(_) => \"all arrived\".to_string(),\n                Err(_) => \"time is up\".to_string(),\n            }\n        }\n        _ => {\n            tokio::join!(bogota, madrid, tokyo);\n            \"all arrived\".to_string()\n        }\n    };\n    println!(\"end {} {result}\", start.elapsed().as_millis());\n}\n",
+      "exit": 0,
+      "output": "bogota answered 61\nmadrid cancelled 61\ntokyo cancelled 61\nend 61 bogota won"
+    },
+    {
+      "id": "timeout",
+      "title": "Wait 100 ms at most",
+      "file": "src/main.rs",
+      "command": "cd /work/demos && CARGO_TARGET_DIR=/cache/native cargo build -q --release --locked -p race-timeline && /cache/native/release/race-timeline timeout",
+      "expect": "accepted",
+      "source": "//! Three servers answer at different speeds. usage: race-timeline <join|select|timeout>\n\nuse std::time::Duration;\nuse tokio::time::{Instant, sleep, timeout};\n\n/// Tells when a request ends, also when nobody waits for it any more.\nstruct Request {\n    name: &'static str,\n    start: Instant,\n    finished: bool,\n}\n\nimpl Drop for Request {\n    fn drop(&mut self) {\n        let how = if self.finished {\n            \"answered\"\n        } else {\n            \"cancelled\"\n        };\n        println!(\"{} {how} {}\", self.name, self.start.elapsed().as_millis());\n    }\n}\n\nasync fn ask(name: &'static str, ms: u64, start: Instant) -> &'static str {\n    let mut request = Request {\n        name,\n        start,\n        finished: false,\n    };\n    sleep(Duration::from_millis(ms)).await;\n    request.finished = true;\n    name\n}\n\n#[tokio::main(flavor = \"current_thread\")]\nasync fn main() {\n    let start = Instant::now();\n    let bogota = ask(\"bogota\", 60, start);\n    let madrid = ask(\"madrid\", 140, start);\n    let tokyo = ask(\"tokyo\", 220, start);\n\n    let result = match std::env::args().nth(1).as_deref() {\n        Some(\"select\") => tokio::select! {\n            name = bogota => format!(\"{name} won\"),\n            name = madrid => format!(\"{name} won\"),\n            name = tokyo => format!(\"{name} won\"),\n        },\n        Some(\"timeout\") => {\n            let all = async { tokio::join!(bogota, madrid, tokyo) };\n            match timeout(Duration::from_millis(100), all).await {\n                Ok(_) => \"all arrived\".to_string(),\n                Err(_) => \"time is up\".to_string(),\n            }\n        }\n        _ => {\n            tokio::join!(bogota, madrid, tokyo);\n            \"all arrived\".to_string()\n        }\n    };\n    println!(\"end {} {result}\", start.elapsed().as_millis());\n}\n",
+      "exit": 0,
+      "output": "bogota answered 61\nmadrid cancelled 101\ntokyo cancelled 101\nend 101 time is up"
+    }
+  ]
+}

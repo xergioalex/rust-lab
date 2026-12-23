@@ -1,4 +1,10 @@
 {
+  "async-executor": {
+    "bytes": 34519,
+    "gzip": 13769,
+    "sha256": "3b0f619779dc76d26b1fdcf700c2de4242c01353ac71d2cb61f8aa979382cad7",
+    "toolchain": "rustc 1.100.1"
+  },
   "checked-math": {
     "bytes": 38031,
     "gzip": 13846,

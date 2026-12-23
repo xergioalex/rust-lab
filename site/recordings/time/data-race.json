@@ -1,0 +1,37 @@
+{
+  "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "date": "2026-12-23",
+  "steps": [
+    {
+      "id": "c",
+      "title": "C compiles it",
+      "file": "src/counter.c",
+      "command": "gcc -Wall -Wextra -O0 -pthread src/counter.c -o /tmp/c && for i in 1 2 3 4 5; do /tmp/c; done",
+      "expect": "accepted",
+      "source": "#include <pthread.h>\n#include <stdio.h>\n\nstatic int visits = 0;\n\nstatic void *visit(void *unused) {\n    (void)unused;\n    for (int i = 0; i < 1000000; i++) visits++;\n    return NULL;\n}\n\nint main(void) {\n    pthread_t threads[4];\n    for (int i = 0; i < 4; i++) pthread_create(&threads[i], NULL, visit, NULL);\n    for (int i = 0; i < 4; i++) pthread_join(threads[i], NULL);\n    printf(\"expected 4000000, counted %d\\n\", visits);\n}\n",
+      "exit": 0,
+      "output": "expected 4000000, counted 1272033\nexpected 4000000, counted 1437175\nexpected 4000000, counted 1163095\nexpected 4000000, counted 1665406\nexpected 4000000, counted 1287606"
+    },
+    {
+      "id": "rust",
+      "title": "Rust refuses it",
+      "file": "src/refused.rs",
+      "command": "rustc --edition 2024 --color never src/refused.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0499",
+      "source": "use std::thread;\n\nfn main() {\n    let mut visits = 0;\n    thread::scope(|s| {\n        for _ in 0..4 {\n            s.spawn(|| {\n                for _ in 0..1_000_000 {\n                    visits += 1;\n                }\n            });\n        }\n    });\n    println!(\"expected 4000000, counted {visits}\");\n}\n",
+      "exit": 1,
+      "output": "error[E0499]: cannot borrow `visits` as mutable more than once at a time\n  --> src/refused.rs:7:21\n   |\n 5 |       thread::scope(|s| {\n   |                      - has type `&'1 Scope<'1, '_>`\n 6 |           for _ in 0..4 {\n 7 |               s.spawn(|| {\n   |               -       ^^ `visits` was mutably borrowed here in the previous iteration of the loop\n   |  _____________|\n   | |\n 8 | |                 for _ in 0..1_000_000 {\n 9 | |                     visits += 1;\n   | |                     ------ borrows occur due to use of `visits` in closure\n10 | |                 }\n11 | |             });\n   | |______________- argument requires that `visits` is borrowed for `'1`\n   |\nnote: requirement that the value outlives `'1` introduced here\n  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/thread/scoped.rs:203:34\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0499`."
+    },
+    {
+      "id": "atomic",
+      "title": "Rust, with a counter for sharing",
+      "file": "src/atomic.rs",
+      "command": "rustc --edition 2024 --color never src/atomic.rs -o /tmp/demo && for i in 1 2 3 4 5; do /tmp/demo; done",
+      "expect": "accepted",
+      "source": "use std::sync::atomic::{AtomicU32, Ordering};\nuse std::thread;\n\nfn main() {\n    let visits = AtomicU32::new(0);\n    thread::scope(|s| {\n        for _ in 0..4 {\n            s.spawn(|| {\n                for _ in 0..1_000_000 {\n                    visits.fetch_add(1, Ordering::Relaxed);\n                }\n            });\n        }\n    });\n    println!(\"expected 4000000, counted {}\", visits.into_inner());\n}\n",
+      "exit": 0,
+      "output": "expected 4000000, counted 4000000\nexpected 4000000, counted 4000000\nexpected 4000000, counted 4000000\nexpected 4000000, counted 4000000\nexpected 4000000, counted 4000000"
+    }
+  ]
+}

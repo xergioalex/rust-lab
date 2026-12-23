@@ -1,0 +1,48 @@
+{
+  "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "date": "2026-12-23",
+  "steps": [
+    {
+      "id": "borrowed",
+      "title": "Threads that come home",
+      "file": "src/borrowed.rs",
+      "command": "rustc --edition 2024 --color never src/borrowed.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted",
+      "source": "use std::thread;\n\nfn main() {\n    let words = [\"rust\", \"is\", \"fun\", \"with\", \"threads\"];\n    let (left, right) = words.split_at(2);\n\n    let letters = thread::scope(|s| {\n        let a = s.spawn(|| left.iter().map(|w| w.len()).sum::<usize>());\n        let b = s.spawn(|| right.iter().map(|w| w.len()).sum::<usize>());\n        a.join().unwrap() + b.join().unwrap()\n    });\n    // Both threads are home, so `words` was only lent.\n    println!(\"{letters} letters in {words:?}\");\n}\n",
+      "exit": 0,
+      "output": "20 letters in [\"rust\", \"is\", \"fun\", \"with\", \"threads\"]"
+    },
+    {
+      "id": "escapes",
+      "title": "A thread that may outlive you",
+      "file": "src/escapes.rs",
+      "command": "rustc --edition 2024 --color never src/escapes.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0373",
+      "source": "use std::thread;\n\nfn main() {\n    let words = vec![\"rust\", \"is\", \"fun\"];\n    let worker = thread::spawn(|| {\n        println!(\"{} words\", words.len());\n    });\n    worker.join().unwrap();\n}\n",
+      "exit": 1,
+      "output": "error[E0373]: closure may outlive the current function, but it borrows `words`, which is owned by the current function\n --> src/escapes.rs:5:32\n  |\n5 |     let worker = thread::spawn(|| {\n  |                                ^^ may outlive borrowed value `words`\n6 |         println!(\"{} words\", words.len());\n  |                              ----- `words` is borrowed here\n  |\nnote: function requires argument type to outlive `'static`\n --> src/escapes.rs:5:18\n  |\n5 |       let worker = thread::spawn(|| {\n  |  __________________^\n6 | |         println!(\"{} words\", words.len());\n7 | |     });\n  | |______^\nhelp: to force the closure to take ownership of `words` (and any other referenced variables), use the `move` keyword\n  |\n5 |     let worker = thread::spawn(move || {\n  |                                ++++\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0373`."
+    },
+    {
+      "id": "rc",
+      "title": "The wrong kind of sharing",
+      "file": "src/rc.rs",
+      "command": "rustc --edition 2024 --color never src/rc.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0277",
+      "source": "use std::rc::Rc;\nuse std::thread;\n\nfn main() {\n    let shared = Rc::new(42);\n    let copy = Rc::clone(&shared);\n    thread::spawn(move || println!(\"{copy}\")).join().unwrap();\n    println!(\"{shared}\");\n}\n",
+      "exit": 1,
+      "output": "error[E0277]: `Rc<i32>` cannot be sent between threads safely\n --> src/rc.rs:7:19\n  |\n7 |     thread::spawn(move || println!(\"{copy}\")).join().unwrap();\n  |     ------------- -------^^^^^^^^^^^^^^^^^^^\n  |     |             |\n  |     |             `Rc<i32>` cannot be sent between threads safely\n  |     |             within this `{closure@src/rc.rs:7:19: 7:26}`\n  |     required by a bound introduced by this call\n  |\n  = help: within `{closure@src/rc.rs:7:19: 7:26}`, the trait `Send` is not implemented for `Rc<i32>`\nnote: required because `copy` is used within this closure\n --> src/rc.rs:7:38\n  |\n7 |     thread::spawn(move || println!(\"{copy}\")).join().unwrap();\n  |                                      ^^^^\nnote: required by a bound in `spawn`\n --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/thread/functions.rs:125:0\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0277`."
+    },
+    {
+      "id": "panics",
+      "title": "A worker falls",
+      "file": "src/panics.rs",
+      "command": "rustc --edition 2024 --color never src/panics.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted",
+      "source": "use std::thread;\n\nfn main() {\n    let result = thread::scope(|s| {\n        let worker = s.spawn(|| {\n            let empty: Vec<u32> = Vec::new();\n            empty[0]\n        });\n        worker.join()\n    });\n    match result {\n        Ok(value) => println!(\"the worker says {value}\"),\n        Err(_) => println!(\"one worker fell, and the program goes on\"),\n    }\n}\n",
+      "exit": 0,
+      "output": "one worker fell, and the program goes on\n\nthread '<unnamed>' (32) panicked at src/panics.rs:7:18:\nindex out of bounds: the len is 0 but the index is 0\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "id": "join",
+      "title": "Wait for everyone",
+      "file": "src/main.rs",
+      "command": "cd /work/demos && CARGO_TARGET_DIR=/cache/native cargo build -q --release --locked -p race-timeline && /cache/native/release/race-timeline join",
+      "expect": "accepted"
+    },
+    {
+      "id": "select",
+      "title": "Take the first one",
+      "file": "src/main.rs",
+      "command": "cd /work/demos && CARGO_TARGET_DIR=/cache/native cargo build -q --release --locked -p race-timeline && /cache/native/release/race-timeline select",
+      "expect": "accepted"
+    },
+    {
+      "id": "timeout",
+      "title": "Wait 100 ms at most",
+      "file": "src/main.rs",
+      "command": "cd /work/demos && CARGO_TARGET_DIR=/cache/native cargo build -q --release --locked -p race-timeline && /cache/native/release/race-timeline timeout",
+      "expect": "accepted"
+    }
+  ]
+}

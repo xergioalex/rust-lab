@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "3 2 4 1",
+      "input": "3 2 4 1",
+      "output": "0 cook looks at pasta\n0 pasta starts the water\n0 cook leaves pasta\n0 cook looks at rice\n0 rice starts the water\n0 cook leaves rice\n3 cook looks at pasta\n3 pasta starts the sauce\n3 cook leaves pasta\n4 cook looks at rice\n4 rice starts the sauce\n4 cook leaves rice\n5 cook looks at pasta\n5 pasta is served\n5 cook looks at rice\n5 rice is served"
+    },
+    {
+      "name": "0 0 0 0",
+      "input": "0 0 0 0",
+      "output": "0 cook looks at pasta\n0 pasta starts the water\n0 pasta starts the sauce\n0 pasta is served\n0 cook looks at rice\n0 rice starts the water\n0 rice starts the sauce\n0 rice is served"
+    },
+    {
+      "name": "5 5 1 1",
+      "input": "5 5 1 1",
+      "output": "0 cook looks at pasta\n0 pasta starts the water\n0 cook leaves pasta\n0 cook looks at rice\n0 rice starts the water\n0 cook leaves rice\n1 cook looks at rice\n1 rice starts the sauce\n1 cook leaves rice\n2 cook looks at rice\n2 rice is served\n5 cook looks at pasta\n5 pasta starts the sauce\n5 cook leaves pasta\n10 cook looks at pasta\n10 pasta is served"
+    },
+    {
+      "name": "1",
+      "input": "1",
+      "output": "I need four times"
+    }
+  ]
+}

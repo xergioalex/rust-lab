@@ -1,0 +1,27 @@
+{
+  "extra": true,
+  "steps": [
+    {
+      "id": "c",
+      "title": "C compiles it",
+      "file": "src/counter.c",
+      "command": "gcc -Wall -Wextra -O0 -pthread src/counter.c -o /tmp/c && for i in 1 2 3 4 5; do /tmp/c; done",
+      "expect": "accepted"
+    },
+    {
+      "id": "rust",
+      "title": "Rust refuses it",
+      "file": "src/refused.rs",
+      "command": "rustc --edition 2024 --color never src/refused.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0499"
+    },
+    {
+      "id": "atomic",
+      "title": "Rust, with a counter for sharing",
+      "file": "src/atomic.rs",
+      "command": "rustc --edition 2024 --color never src/atomic.rs -o /tmp/demo && for i in 1 2 3 4 5; do /tmp/demo; done",
+      "expect": "accepted"
+    }
+  ]
+}

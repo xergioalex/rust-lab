@@ -1,0 +1,11 @@
+{
+  "steps": [
+    {
+      "id": "scale",
+      "title": "1, 2, 4 and 8 threads",
+      "file": "src/main.rs",
+      "command": "cd /work/demos && CARGO_TARGET_DIR=/cache/native cargo build -q --release --locked -p parallel-scaling && /cache/native/release/parallel-scaling",
+      "expect": "accepted"
+    }
+  ]
+}
