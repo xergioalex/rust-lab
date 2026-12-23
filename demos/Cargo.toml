@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["labkit", "probe", "probe-world", "hello/*", "ownership/moves", "ownership/longer-view", "ownership/drop-order", "ownership/smart-pointers", "design/typed-failures", "design/trait-objects", "design/closures", "design/refinement-types", "proof/shrinking-bug", "proof/river-crossing", "proof/elevator-model", "time/async-executor", "time/race-timeline", "time/parallel-scaling"]
+members = ["labkit", "probe", "probe-world", "hello/*", "ownership/moves", "ownership/longer-view", "ownership/drop-order", "ownership/smart-pointers", "design/typed-failures", "design/trait-objects", "design/closures", "design/refinement-types", "proof/shrinking-bug", "proof/river-crossing", "proof/elevator-model", "time/async-executor", "time/race-timeline", "time/parallel-scaling", "text/*"]
 
 [workspace.package]
 version = "0.1.0"

@@ -25,7 +25,7 @@ $effect(() => () => program.close());
 
 <div class="config">
   <Field label="Settings of the server">
-    {#snippet children(control)}<Textarea {...control} bind:value={text} rows={4} spellcheck={false} />{/snippet}
+    {#snippet children(control)}<Textarea {...control.props} bind:value={text} rows={4} spellcheck={false} />{/snippet}
   </Field>
   <div class="row">
     {#each examples as example (example.label)}<Button size="sm" variant="secondary" onclick={() => { text = example.text; }}>{example.label}</Button>{/each}

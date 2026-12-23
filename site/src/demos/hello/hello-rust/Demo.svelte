@@ -25,7 +25,7 @@ $effect(() => () => program.close());
 <div class="hello">
   <Field label="Your name">
     {#snippet children(control)}
-      <Input {...control} bind:value={name} autocomplete="off" spellcheck={false} />
+      <Input {...control.props} bind:value={name} autocomplete="off" spellcheck={false} />
     {/snippet}
   </Field>
   <div class="row">

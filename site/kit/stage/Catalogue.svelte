@@ -37,7 +37,7 @@ const count = $derived(shown.reduce((sum, wing) => sum + wing.demos.length, 0));
 <div class="search">
   <Field label="Search the demos">
     {#snippet children(control)}
-      <Input {...control} type="search" bind:value={query} placeholder="ownership, unicode, fluid…" autocomplete="off" />
+      <Input {...control.props} type="search" bind:value={query} placeholder="ownership, unicode, fluid…" autocomplete="off" />
     {/snippet}
   </Field>
   <Text size="sm" tone="muted" role="status">{count === 1 ? '1 demo' : `${count} demos`}</Text>

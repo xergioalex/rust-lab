@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "groups",
+      "input": "(?<user>\\w+)@(\\w+)\\.com\nana@mail.com and li@work.com",
+      "output": "[{\"text\":\"ana@mail.com\",\"found\":1,\"groups\":[[\"user\",\"ana\"],[\"2\",\"mail\"]]},{\"text\":\" and \"},{\"text\":\"li@work.com\",\"found\":2,\"groups\":[[\"user\",\"li\"],[\"2\",\"work\"]]}]"
+    },
+    {
+      "name": "no match",
+      "input": "x\nabc",
+      "output": "[{\"text\":\"abc\"}]"
+    },
+    {
+      "name": "bad pattern",
+      "input": "(a\nabc",
+      "output": "error regex parse error:\n    (a\n    ^\nerror: unclosed group"
+    },
+    {
+      "name": "empty matches",
+      "input": "a*\nbab",
+      "output": "[{\"text\":\"\",\"found\":1},{\"text\":\"b\"},{\"text\":\"a\",\"found\":2},{\"text\":\"b\"},{\"text\":\"\",\"found\":3}]"
+    }
+  ]
+}

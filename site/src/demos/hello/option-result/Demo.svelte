@@ -25,7 +25,7 @@ $effect(() => () => program.close());
 <div class="order">
   <Field label="Your order" description="Quantity, product, price and, if you want, a note after #.">
     {#snippet children(control)}
-      <Input {...control} bind:value={order} autocomplete="off" spellcheck={false} />
+      <Input {...control.props} bind:value={order} autocomplete="off" spellcheck={false} />
     {/snippet}
   </Field>
   <div class="row">

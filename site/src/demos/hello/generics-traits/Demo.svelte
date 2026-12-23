@@ -50,7 +50,7 @@ $effect(() => () => program.close());
   <Choices label="What to sort" options={kinds} bind:value={kind} />
   <Field label="The list" description="Separate the items with spaces.">
     {#snippet children(control)}
-      <Input {...control} bind:value={lists[kind]} autocomplete="off" spellcheck={false} />
+      <Input {...control.props} bind:value={lists[kind]} autocomplete="off" spellcheck={false} />
     {/snippet}
   </Field>
   <Outcome {program}>

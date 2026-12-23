@@ -18,8 +18,8 @@ $effect(() => () => program.close());
 </script>
 
 <div class="view">
-  <Field label="Left">{#snippet children(control)}<Input {...control} bind:value={left} maxlength={60} autocomplete="off" />{/snippet}</Field>
-  <Field label="Right">{#snippet children(control)}<Input {...control} bind:value={right} maxlength={60} autocomplete="off" />{/snippet}</Field>
+  <Field label="Left">{#snippet children(control)}<Input {...control.props} bind:value={left} maxlength={60} autocomplete="off" />{/snippet}</Field>
+  <Field label="Right">{#snippet children(control)}<Input {...control.props} bind:value={right} maxlength={60} autocomplete="off" />{/snippet}</Field>
   <Outcome {program}>
     {#snippet children(text)}
       {const [start = 0, length = 0] = $derived(text.split(' ').map(Number))}

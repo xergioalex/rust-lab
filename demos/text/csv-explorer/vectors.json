@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "as it comes",
+      "input": "0\t\ncity,country,people\nPereira,Colombia,480000\n\"Ciudad Real, vieja\",Spain,75000\nOslo,Norway,\n",
+      "output": "{\"rows\":3,\"matching\":3,\"columns\":[{\"name\":\"city\",\"kind\":\"text\",\"empty\":0,\"min\":null,\"max\":null,\"mean\":null},{\"name\":\"country\",\"kind\":\"text\",\"empty\":0,\"min\":null,\"max\":null,\"mean\":null},{\"name\":\"people\",\"kind\":\"number\",\"empty\":1,\"min\":75000.0,\"max\":480000.0,\"mean\":277500.0}],\"preview\":[[\"Pereira\",\"Colombia\",\"480000\"],[\"Ciudad Real, vieja\",\"Spain\",\"75000\"],[\"Oslo\",\"Norway\",\"\"]]}"
+    },
+    {
+      "name": "sorted from high to low",
+      "input": "-3\t\ncity,country,people\nPereira,Colombia,480000\n\"Ciudad Real, vieja\",Spain,75000\nOslo,Norway,\n",
+      "output": "{\"rows\":3,\"matching\":3,\"columns\":[{\"name\":\"city\",\"kind\":\"text\",\"empty\":0,\"min\":null,\"max\":null,\"mean\":null},{\"name\":\"country\",\"kind\":\"text\",\"empty\":0,\"min\":null,\"max\":null,\"mean\":null},{\"name\":\"people\",\"kind\":\"number\",\"empty\":1,\"min\":75000.0,\"max\":480000.0,\"mean\":277500.0}],\"preview\":[[\"Oslo\",\"Norway\",\"\"],[\"Pereira\",\"Colombia\",\"480000\"],[\"Ciudad Real, vieja\",\"Spain\",\"75000\"]]}"
+    },
+    {
+      "name": "filtered",
+      "input": "0\tcolombia\ncity,country,people\nPereira,Colombia,480000\n\"Ciudad Real, vieja\",Spain,75000\nOslo,Norway,\n",
+      "output": "{\"rows\":3,\"matching\":1,\"columns\":[{\"name\":\"city\",\"kind\":\"text\",\"empty\":0,\"min\":null,\"max\":null,\"mean\":null},{\"name\":\"country\",\"kind\":\"text\",\"empty\":0,\"min\":null,\"max\":null,\"mean\":null},{\"name\":\"people\",\"kind\":\"number\",\"empty\":1,\"min\":75000.0,\"max\":480000.0,\"mean\":277500.0}],\"preview\":[[\"Pereira\",\"Colombia\",\"480000\"]]}"
+    },
+    {
+      "name": "broken",
+      "input": "0\t\na,b\n1\n",
+      "output": "error CSV error: record 1 (line: 2, byte: 4): found record with 1 fields, but the previous record has 2 fields"
+    }
+  ]
+}

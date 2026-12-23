@@ -17,6 +17,18 @@
     "sha256": "136bfbc3bca3943a8c4a57e292308f574b726932dcbec6c7f77a3a1ed4495e0b",
     "toolchain": "rustc 1.100.1"
   },
+  "csv-explorer": {
+    "bytes": 127488,
+    "gzip": 54634,
+    "sha256": "17f1d285a62f34eecca688872d367e3f599ca258968980779ae88fa280058dfd",
+    "toolchain": "rustc 1.100.1"
+  },
+  "diff-studio": {
+    "bytes": 680742,
+    "gzip": 173089,
+    "sha256": "8edc58f6998be056493f9bbf2b50f71969c4e0281dacdc06a0da52ae3bcc1d0b",
+    "toolchain": "rustc 1.100.1"
+  },
   "drop-order": {
     "bytes": 28696,
     "gzip": 10568,
@@ -33,6 +45,12 @@
     "bytes": 26878,
     "gzip": 11013,
     "sha256": "ae2e8e6e00a4f3b0eb4ab60d4a06390ba5f186a4b52ddccb6b4aadf97e6861a5",
+    "toolchain": "rustc 1.100.1"
+  },
+  "fuzzy-finder": {
+    "bytes": 232815,
+    "gzip": 82406,
+    "sha256": "61ffe4ad838f474db55d76144edc5f18c1f300c7728e104561af9370ae4998ca",
     "toolchain": "rustc 1.100.1"
   },
   "generics-traits": {
@@ -53,10 +71,22 @@
     "sha256": "4ccc4f26bd616edfbccc34a75b3d12f8201dcb85bc48608238fa0d95afbd570d",
     "toolchain": "rustc 1.100.1"
   },
+  "json-tree": {
+    "bytes": 134091,
+    "gzip": 56722,
+    "sha256": "2062218b1fc8462cc68f7b096b4b415c97160f45a5c062c1026fa293e0e980ea",
+    "toolchain": "rustc 1.100.1"
+  },
   "longer-view": {
     "bytes": 24737,
     "gzip": 9966,
     "sha256": "521b2aa9a01a81f49fa23fb3f2b95913b7b7e03203a0a72553a0a73084d9bf52",
+    "toolchain": "rustc 1.100.1"
+  },
+  "markdown-live": {
+    "bytes": 273996,
+    "gzip": 103079,
+    "sha256": "fd37c9e3fe8b49a08f77d5e833523cc0039c0f34cd86136c9cf4d444a7499eb5",
     "toolchain": "rustc 1.100.1"
   },
   "moves": {
@@ -87,6 +117,12 @@
     "bytes": 27084,
     "gzip": 11100,
     "sha256": "2c8d0f937a7336267f4148bb7bb72e1fbdbaca82627b3db309bc0f1c2381d6b7",
+    "toolchain": "rustc 1.100.1"
+  },
+  "regex-lab": {
+    "bytes": 1055732,
+    "gzip": 339809,
+    "sha256": "12fb2d10ed584e466d95e56a1a6b6727cc4af0eed0598fd222c4865bb24ef2b3",
     "toolchain": "rustc 1.100.1"
   },
   "river-crossing": {

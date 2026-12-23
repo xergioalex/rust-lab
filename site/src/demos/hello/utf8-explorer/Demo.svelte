@@ -35,7 +35,7 @@ $effect(() => () => program.close());
 <div class="explorer">
   <Field label="Any text">
     {#snippet children(control)}
-      <Input {...control} bind:value={text} maxlength={80} autocomplete="off" spellcheck={false} />
+      <Input {...control.props} bind:value={text} maxlength={80} autocomplete="off" spellcheck={false} />
     {/snippet}
   </Field>
   <div class="row">
