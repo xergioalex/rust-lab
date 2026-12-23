@@ -73,9 +73,10 @@ make fmt / fmt-check      # rustfmt
 ```
 
 Toolchain lives in `~/.cargo/bin`; shells may need `source ~/.cargo/env`.
+
 ## Demo commands
 
-Run them from `site/`. Docker is needed: every committed `.wasm` file comes from the pinned container in `toolchain/`.
+Run them from `site/`. Docker is needed: every committed `.wasm` file comes from the pinned container in `toolchain/`. The container has no network. The first time, put `LAB_NET=1` before the command so that it can fetch the crates.
 
 ```bash
 node scripts/build-demos.mjs hello-rust     # build one demo, or a whole wing
