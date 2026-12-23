@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "whole set",
+      "input": "96 64 -0.6 0 3 300 pairs",
+      "sha256": "2bc740aefe28a49ddc675afacd39121499a6b6ec33c20feebbd76b5a36988322"
+    },
+    {
+      "name": "the same, one by one",
+      "input": "96 64 -0.6 0 3 300 single",
+      "sha256": "2bc740aefe28a49ddc675afacd39121499a6b6ec33c20feebbd76b5a36988322"
+    },
+    {
+      "name": "deep",
+      "input": "64 48 -0.743643887037 0.131825904205 0.00001 2000 pairs",
+      "sha256": "c7bb86f91fb65204eb60825c1d4e08abcfe9872cf9e71771b16643d6ec9707ab"
+    }
+  ]
+}

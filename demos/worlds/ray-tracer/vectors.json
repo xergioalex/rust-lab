@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "day",
+      "config": [
+        1,
+        60,
+        40,
+        20,
+        0
+      ],
+      "steps": 4,
+      "input": [
+        2400
+      ],
+      "sha256": "8f9a16c85177aa9f31b06c852aee2dce4a629eef69f27d50779d8e66c88b52b1"
+    },
+    {
+      "name": "night",
+      "config": [
+        1,
+        60,
+        40,
+        20,
+        1
+      ],
+      "steps": 4,
+      "input": [
+        2400
+      ],
+      "sha256": "7ddf79ce7f6103d353eaa3b261c513b923dfe689da553548276dfeffdd9d198c"
+    }
+  ]
+}

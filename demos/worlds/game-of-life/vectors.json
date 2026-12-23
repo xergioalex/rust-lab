@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "soup",
+      "config": [
+        1,
+        0
+      ],
+      "steps": 20,
+      "input": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "sha256": "bfe7644fca28b91b2cf7dc1693854a78f614eb3d499025778259c29de034dae3"
+    },
+    {
+      "name": "guns",
+      "config": [
+        1,
+        1
+      ],
+      "steps": 30,
+      "input": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "sha256": "7c6edc0ecf7343b89bda603bc0c93d4e1a9a33ab8f6282eca2f98ef3fbb8d62b"
+    }
+  ]
+}

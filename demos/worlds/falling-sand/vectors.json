@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "taps",
+      "config": [
+        1
+      ],
+      "steps": 300,
+      "input": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "sha256": "5b321401fe872aa7ff65fd7a75a6cc5e251a071ef4b4f427f89c0a9c1c9a1d91"
+    },
+    {
+      "name": "fire in the house",
+      "config": [
+        2
+      ],
+      "steps": 200,
+      "input": [
+        1,
+        0.2,
+        0.77,
+        4,
+        3,
+        1
+      ],
+      "sha256": "ebe1dca387d7c1f227bb8ad2150c811c397510da03ad238e8d78c9aa05fddf7e"
+    }
+  ]
+}

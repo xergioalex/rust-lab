@@ -18,6 +18,8 @@ export interface Simulation {
 export class LabModule {
   readonly #module: WebAssembly.Module;
   #exports: Exports | undefined;
+  /** Grows with the answers, so a picture is not drawn twice each time. */
+  #capacity = FIRST_CAPACITY;
 
   constructor(module: WebAssembly.Module) {
     const imports = WebAssembly.Module.imports(module);
@@ -127,8 +129,8 @@ export class LabModule {
 
   /** Asks once; if the answer did not fit, asks again with the exact size. */
   #read(exports: Exports, fill: (out: number, capacity: number) => number): Uint8Array {
-    let capacity = FIRST_CAPACITY;
     for (;;) {
+      const capacity = this.#capacity;
       const out = this.#alloc(exports, capacity);
       const length = fill(out, capacity) >>> 0;
       // The memory may have grown during the call, so the view is made now.
@@ -136,7 +138,7 @@ export class LabModule {
         length <= capacity ? new Uint8Array(exports.memory.buffer, out, length).slice() : undefined;
       this.#free(exports, out, capacity);
       if (answer) return answer;
-      capacity = length;
+      this.#capacity = length;
     }
   }
 }

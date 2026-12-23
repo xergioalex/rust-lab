@@ -64,6 +64,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
 
 [[package]]
+name = "boids"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
 name = "brotli"
 version = "9.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -250,6 +257,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "falling-sand"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
 name = "fdeflate"
 version = "0.3.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -333,6 +347,13 @@ dependencies = [
  "nucleo-matcher",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "game-of-life"
+version = "0.1.0"
+dependencies = [
+ "labkit",
 ]
 
 [[package]]
@@ -447,6 +468,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f56455fff36934a9500d69062aec1c77037179b6f0669e4d5d6b72b84722d6a3"
 dependencies = [
  "twox-hash",
+]
+
+[[package]]
+name = "mandelbrot"
+version = "0.1.0"
+dependencies = [
+ "labkit",
 ]
 
 [[package]]
@@ -634,6 +662,13 @@ name = "race-timeline"
 version = "0.1.0"
 dependencies = [
  "tokio",
+]
+
+[[package]]
+name = "ray-tracer"
+version = "0.1.0"
+dependencies = [
+ "labkit",
 ]
 
 [[package]]
