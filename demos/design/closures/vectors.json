@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "fn 3",
+      "input": "fn 3",
+      "output": "4\nHello, Ana\nHello, Ana\nHello, Ana"
+    },
+    {
+      "name": "fnmut 3",
+      "input": "fnmut 3",
+      "output": "4\nVisit number 1\nVisit number 2\nVisit number 3"
+    },
+    {
+      "name": "fnonce 1",
+      "input": "fnonce 1",
+      "output": "12\nAna"
+    }
+  ]
+}

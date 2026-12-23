@@ -5,10 +5,22 @@
     "sha256": "edfd33dcb05b83cb2bbe67cd75c46400e0eeb6df240992bea5a2ba482c34a0c2",
     "toolchain": "rustc 1.100.1"
   },
+  "closures": {
+    "bytes": 26766,
+    "gzip": 10729,
+    "sha256": "136bfbc3bca3943a8c4a57e292308f574b726932dcbec6c7f77a3a1ed4495e0b",
+    "toolchain": "rustc 1.100.1"
+  },
   "drop-order": {
     "bytes": 28696,
     "gzip": 10568,
     "sha256": "506e2c71fab2ff8301d3eeb8a5f3d746d29141f06df71eceb696ed09f75c3070",
+    "toolchain": "rustc 1.100.1"
+  },
+  "elevator-model": {
+    "bytes": 48349,
+    "gzip": 19725,
+    "sha256": "333f3345f6ab85fa079c5538f107db5480270c2243e4a22c61b221871ce391fc",
     "toolchain": "rustc 1.100.1"
   },
   "fizzbuzz-match": {
@@ -65,16 +77,46 @@
     "sha256": "755b891e0774518939c2c47ba1eddcbf9fe8da1e2233b2f1962b1c68f6865e1e",
     "toolchain": "rustc 1.100.1"
   },
+  "refinement-types": {
+    "bytes": 27084,
+    "gzip": 11100,
+    "sha256": "2c8d0f937a7336267f4148bb7bb72e1fbdbaca82627b3db309bc0f1c2381d6b7",
+    "toolchain": "rustc 1.100.1"
+  },
+  "river-crossing": {
+    "bytes": 34882,
+    "gzip": 14514,
+    "sha256": "4adbfeaac74c5322cf42156466cc72ce9066b70da2c591d0d3552633ab5dad99",
+    "toolchain": "rustc 1.100.1"
+  },
   "shapes-enums": {
     "bytes": 73020,
     "gzip": 35496,
     "sha256": "8dc2aace886d982b08c4184cbd3cb05965513aa148be4bcaaec99c094a18db22",
     "toolchain": "rustc 1.100.1"
   },
+  "shrinking-bug": {
+    "bytes": 48338,
+    "gzip": 18231,
+    "sha256": "0f6f4ee0e46c12fec7cd499da406b3499ca15345922e71605934edd9faabd54b",
+    "toolchain": "rustc 1.100.1"
+  },
   "smart-pointers": {
     "bytes": 26856,
     "gzip": 10882,
     "sha256": "65f1ab5d1a6757f90cede21e74bc9fa2147d0de8c2d597502b7c91e51fea0775",
+    "toolchain": "rustc 1.100.1"
+  },
+  "trait-objects": {
+    "bytes": 26496,
+    "gzip": 10801,
+    "sha256": "fd80133402f42558d228bc24d9dce53f973882b17b8173059a9046a93cea22b7",
+    "toolchain": "rustc 1.100.1"
+  },
+  "typed-failures": {
+    "bytes": 40842,
+    "gzip": 16910,
+    "sha256": "231a79eb1112ac3ce9bd3a7328fd3a38d45c269df866b0dc78b9ab4f4a749b53",
     "toolchain": "rustc 1.100.1"
   },
   "utf8-explorer": {

@@ -10,7 +10,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "closures"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
 name = "drop-order"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
+name = "elevator-model"
 version = "0.1.0"
 dependencies = [
  "labkit",
@@ -84,6 +98,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "refinement-types"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
+name = "river-crossing"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
 name = "shapes-enums"
 version = "0.1.0"
 dependencies = [
@@ -91,7 +119,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "shrinking-bug"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
 name = "smart-pointers"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
+name = "trait-objects"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
+name = "typed-failures"
 version = "0.1.0"
 dependencies = [
  "labkit",

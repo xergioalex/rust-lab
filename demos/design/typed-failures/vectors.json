@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "port = 8080 / workers = 4",
+      "input": "port = 8080\nworkers = 4",
+      "output": "ok\n4 workers on port 8080\nConfig { port: 8080, workers: 4 }"
+    },
+    {
+      "name": "port = many / workers = 4",
+      "input": "port = many\nworkers = 4",
+      "output": "error\nline 1: that is not a number\nNotANumber { line: 1, cause: ParseIntError { kind: InvalidDigit } }\ninvalid digit found in string"
+    },
+    {
+      "name": "port = 70000 / workers = 4",
+      "input": "port = 70000\nworkers = 4",
+      "output": "error\nline 1: 70000 is above the limit of 65535\nOutOfRange { line: 1, value: 70000, max: 65535 }"
+    },
+    {
+      "name": "port 8080",
+      "input": "port 8080",
+      "output": "error\nline 1: I expected \"key = value\"\nNoEquals { line: 1 }"
+    },
+    {
+      "name": "color = red",
+      "input": "color = red",
+      "output": "error\nline 1: I do not know \"color\"\nUnknownKey { line: 1, key: \"color\" }"
+    },
+    {
+      "name": "port = 8080",
+      "input": "port = 8080",
+      "output": "error\n\"workers\" is missing\nMissing { key: \"workers\" }"
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "output": "error\n\"port\" is missing\nMissing { key: \"port\" }"
+    }
+  ]
+}

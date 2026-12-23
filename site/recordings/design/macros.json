@@ -1,0 +1,46 @@
+{
+  "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "date": "2026-12-23",
+  "steps": [
+    {
+      "id": "run",
+      "title": "One line above the struct",
+      "file": "src/derive.rs",
+      "command": "rustc --edition 2024 --color never src/derive.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted",
+      "source": "#[derive(Debug, PartialEq)]\nstruct Coffee {\n    size: u8,\n    sugar: bool,\n}\n\nfn main() {\n    let mine = Coffee { size: 2, sugar: false };\n    assert!(mine == Coffee { size: 2, sugar: false });\n    println!(\"{mine:?}\");\n}\n",
+      "exit": 0,
+      "output": "Coffee { size: 2, sugar: false }"
+    },
+    {
+      "id": "derive",
+      "title": "What derive wrote",
+      "file": "src/derive.rs",
+      "command": "rustup run nightly-2026-12-18 rustc --edition 2024 -Zunpretty=expanded src/derive.rs",
+      "expect": "accepted",
+      "source": "#[derive(Debug, PartialEq)]\nstruct Coffee {\n    size: u8,\n    sugar: bool,\n}\n\nfn main() {\n    let mine = Coffee { size: 2, sugar: false };\n    assert!(mine == Coffee { size: 2, sugar: false });\n    println!(\"{mine:?}\");\n}\n",
+      "exit": 0,
+      "output": "#![feature(prelude_import)]\nextern crate std;\n#[prelude_import]\nuse std::prelude::rust_2024::*;\nstruct Coffee {\n    size: u8,\n    sugar: bool,\n}\n#[automatically_derived]\nimpl ::core::fmt::Debug for Coffee {\n    #[inline]\n    #[rustc_trivial_field_reads]\n    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {\n        ::core::fmt::Formatter::debug_struct_field2_finish(f,\n            \"Coffee size sugar\", &self.size, &&self.sugar)\n    }\n}\n#[automatically_derived]\nimpl ::core::marker::StructuralPartialEq for Coffee { }\n#[automatically_derived]\nimpl ::core::cmp::PartialEq for Coffee {\n    #[inline]\n    fn eq(&self, other: &Self) -> bool {\n        self.size == other.size && self.sugar == other.sugar\n    }\n}\n\nfn main() {\n    let mine = Coffee { size: 2, sugar: false };\n    if (!(mine == Coffee { size: 2, sugar: false })) {\n        ::core::panicking::panic(\"assertion failed: mine == Coffee { size: 2, sugar: false }\")\n    };\n    { ::std::io::_print(format_args!(\"{0:?}\\n\", mine)); };\n}"
+    },
+    {
+      "id": "recipe",
+      "title": "A macro of our own",
+      "file": "src/recipe.rs",
+      "command": "rustup run nightly-2026-12-18 rustc --edition 2024 -Zunpretty=expanded src/recipe.rs",
+      "expect": "accepted",
+      "source": "macro_rules! menu {\n    ($($name:literal => $price:expr),+ $(,)?) => {{\n        let mut list = Vec::new();\n        $(list.push(($name, $price));)+\n        list\n    }};\n}\n\nfn main() {\n    let menu = menu! {\n        \"arepa\" => 3,\n        \"coffee\" => 1 + 1,\n    };\n    println!(\"{menu:?}\");\n}\n",
+      "exit": 0,
+      "output": "#![feature(prelude_import)]\nextern crate std;\n#[prelude_import]\nuse std::prelude::rust_2024::*;\nmacro_rules! menu {\n    ($($name:literal => $price:expr),+ $(,)?) =>\n    {{ let mut list = Vec::new(); $(list.push(($name, $price));)+ list }};\n}\n\nfn main() {\n    let menu =\n        {\n            let mut list = Vec::new();\n            list.push((\"arepa\", 3));\n            list.push((\"coffee\", 1 + 1));\n            list\n        };\n    { ::std::io::_print(format_args!(\"{0:?}\\n\", menu)); };\n}"
+    },
+    {
+      "id": "wrong",
+      "title": "A line that does not fit",
+      "file": "src/misspelled.rs",
+      "command": "rustc --edition 2024 --color never src/misspelled.rs -o /tmp/demo",
+      "expect": "refused",
+      "source": "macro_rules! menu {\n    ($($name:literal => $price:expr),+ $(,)?) => {{\n        let mut list = Vec::new();\n        $(list.push(($name, $price));)+\n        list\n    }};\n}\n\nfn main() {\n    let menu = menu! {\n        \"arepa\" => 3,\n        coffee: 2,\n    };\n    println!(\"{menu:?}\");\n}\n",
+      "exit": 1,
+      "output": "error: no rules expected `coffee`\n  --> src/misspelled.rs:12:9\n   |\n 1 | macro_rules! menu {\n   | ----------------- when calling this macro\n...\n12 |         coffee: 2,\n   |         ^^^^^^ no rules expected this token in macro call\n   |\nnote: while trying to match meta-variable `$name:literal`\n  --> src/misspelled.rs:2:8\n   |\n 2 |     ($($name:literal => $price:expr),+ $(,)?) => {{\n   |        ^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "extra": true,
+  "steps": [
+    {
+      "id": "run",
+      "title": "One line above the struct",
+      "file": "src/derive.rs",
+      "command": "rustc --edition 2024 --color never src/derive.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted"
+    },
+    {
+      "id": "derive",
+      "title": "What derive wrote",
+      "file": "src/derive.rs",
+      "command": "rustup run nightly-2026-12-18 rustc --edition 2024 -Zunpretty=expanded src/derive.rs",
+      "expect": "accepted"
+    },
+    {
+      "id": "recipe",
+      "title": "A macro of our own",
+      "file": "src/recipe.rs",
+      "command": "rustup run nightly-2026-12-18 rustc --edition 2024 -Zunpretty=expanded src/recipe.rs",
+      "expect": "accepted"
+    },
+    {
+      "id": "wrong",
+      "title": "A line that does not fit",
+      "file": "src/misspelled.rs",
+      "command": "rustc --edition 2024 --color never src/misspelled.rs -o /tmp/demo",
+      "expect": "refused"
+    }
+  ]
+}

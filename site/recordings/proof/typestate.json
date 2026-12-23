@@ -1,0 +1,38 @@
+{
+  "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "date": "2026-12-23",
+  "steps": [
+    {
+      "id": "good",
+      "title": "Open, then close",
+      "file": "src/good.rs",
+      "command": "rustc --edition 2024 --color never src/good.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted",
+      "source": "use std::marker::PhantomData;\n\nstruct Open;\nstruct Closed;\n\n/// The state is part of the type, and takes no memory.\nstruct Door<State> {\n    name: &'static str,\n    state: PhantomData<State>,\n}\n\nimpl Door<Closed> {\n    fn new(name: &'static str) -> Self {\n        Door { name, state: PhantomData }\n    }\n    /// Takes the closed door and returns an open one.\n    fn open(self) -> Door<Open> {\n        println!(\"{} opens\", self.name);\n        Door { name: self.name, state: PhantomData }\n    }\n}\n\nimpl Door<Open> {\n    fn close(self) -> Door<Closed> {\n        println!(\"{} closes\", self.name);\n        Door { name: self.name, state: PhantomData }\n    }\n}\n\nfn main() {\n    let door = Door::new(\"The vault\").open().close();\n    println!(\"{} takes {} extra bytes to remember its state\", door.name, size_of::<PhantomData<Closed>>());\n}\n",
+      "exit": 0,
+      "output": "The vault opens\nThe vault closes\nThe vault takes 0 extra bytes to remember its state"
+    },
+    {
+      "id": "twice",
+      "title": "Open it twice",
+      "file": "src/twice.rs",
+      "command": "rustc --edition 2024 --color never src/twice.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0599",
+      "source": "use std::marker::PhantomData;\n\nstruct Open;\nstruct Closed;\n\n/// The state is part of the type, and takes no memory.\nstruct Door<State> {\n    name: &'static str,\n    state: PhantomData<State>,\n}\n\nimpl Door<Closed> {\n    fn new(name: &'static str) -> Self {\n        Door { name, state: PhantomData }\n    }\n    /// Takes the closed door and returns an open one.\n    fn open(self) -> Door<Open> {\n        println!(\"{} opens\", self.name);\n        Door { name: self.name, state: PhantomData }\n    }\n}\n\nimpl Door<Open> {\n    fn close(self) -> Door<Closed> {\n        println!(\"{} closes\", self.name);\n        Door { name: self.name, state: PhantomData }\n    }\n}\n\nfn main() {\n    let door = Door::new(\"The vault\").open();\n    door.open();\n}\n",
+      "exit": 1,
+      "output": "error[E0599]: no method named `open` found for struct `Door<Open>` in the current scope\n  --> src/twice.rs:32:10\n   |\n 7 | struct Door<State> {\n   | ------------------ method `open` not found for this struct\n...\n32 |     door.open();\n   |          ^^^^ method not found in `Door<Open>`\n   |\n   = note: the method was found for `Door<Closed>`\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0599`."
+    },
+    {
+      "id": "old",
+      "title": "Use the old door",
+      "file": "src/old.rs",
+      "command": "rustc --edition 2024 --color never src/old.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0382",
+      "source": "use std::marker::PhantomData;\n\nstruct Open;\nstruct Closed;\n\n/// The state is part of the type, and takes no memory.\nstruct Door<State> {\n    name: &'static str,\n    state: PhantomData<State>,\n}\n\nimpl Door<Closed> {\n    fn new(name: &'static str) -> Self {\n        Door { name, state: PhantomData }\n    }\n    /// Takes the closed door and returns an open one.\n    fn open(self) -> Door<Open> {\n        println!(\"{} opens\", self.name);\n        Door { name: self.name, state: PhantomData }\n    }\n}\n\nimpl Door<Open> {\n    fn close(self) -> Door<Closed> {\n        println!(\"{} closes\", self.name);\n        Door { name: self.name, state: PhantomData }\n    }\n}\n\nfn main() {\n    let closed = Door::new(\"The vault\");\n    let _open = closed.open();\n    closed.open();\n}\n",
+      "exit": 1,
+      "output": "error[E0382]: use of moved value: `closed`\n  --> src/old.rs:33:5\n   |\n31 |     let closed = Door::new(\"The vault\");\n   |         ------ move occurs because `closed` has type `Door<Closed>`, which does not implement the `Copy` trait\n32 |     let _open = closed.open();\n   |                        ------ `closed` moved due to this method call\n33 |     closed.open();\n   |     ^^^^^^ value used here after move\n   |\nnote: `Door::<Closed>::open` takes ownership of the receiver `self`, which moves `closed`\n  --> src/old.rs:17:13\n   |\n17 |     fn open(self) -> Door<Open> {\n   |             ^^^^\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0382`."
+    }
+  ]
+}

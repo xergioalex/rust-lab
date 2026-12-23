@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "2000 25",
+      "input": "2000 25",
+      "output": "1500\nok 1500"
+    },
+    {
+      "name": "2000 150",
+      "input": "2000 150",
+      "output": "-1000\nrefused 150 is not a percentage"
+    },
+    {
+      "name": "2000 -10",
+      "input": "2000 -10",
+      "output": "2200\nrefused -10 is not a percentage"
+    },
+    {
+      "name": "-5 10",
+      "input": "-5 10",
+      "output": "-5\nrefused -5 is not a price"
+    },
+    {
+      "name": "0 0",
+      "input": "0 0",
+      "output": "0\nok 0"
+    },
+    {
+      "name": "x",
+      "input": "x",
+      "output": "I need a price and a discount"
+    }
+  ]
+}

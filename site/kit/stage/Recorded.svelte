@@ -1,5 +1,6 @@
 <script lang="ts">
 import { Badge } from 'texuli/badge';
+import { Code } from 'texuli/kbd-code';
 import { Text } from 'texuli/typography';
 import Choices from './Choices.svelte';
 import type { Recording } from './types.ts';
@@ -31,7 +32,7 @@ const marked = $derived.by(() => {
 <div class="recorded" data-state="done">
   <Choices {label} {options} bind:value={chosen} />
   {#if step}
-    <Text>{notes[step.id]}</Text>
+    <Text>{#each (notes[step.id] ?? '').split('`') as part, i (i)}{#if i % 2}<Code>{part}</Code>{:else}{part}{/if}{/each}</Text>
     <div class="panes">
       <figure>
         <figcaption><Text as="span" size="sm" tone="muted" mono>{step.file}</Text></figcaption>

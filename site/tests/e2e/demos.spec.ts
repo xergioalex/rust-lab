@@ -29,6 +29,7 @@ for (const slug of slugs) {
       await page.goto(`/demos/${slug}/`);
       const stage = page.getByRole('region', { name: /^Demo:/ });
       await expect(stage.locator('[data-state="done"]').first()).toBeVisible();
+      await expect(stage.locator('[data-state="waiting"]')).toHaveCount(0);
       await expect(stage.locator('[data-state="crash"]')).toHaveCount(0);
       const extra = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

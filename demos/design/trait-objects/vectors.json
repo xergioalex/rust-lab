@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "static 3",
+      "input": "static 3",
+      "output": "82170"
+    },
+    {
+      "name": "dynamic 3",
+      "input": "dynamic 3",
+      "output": "82170"
+    },
+    {
+      "name": "static 1",
+      "input": "static 1",
+      "output": "27390"
+    }
+  ]
+}

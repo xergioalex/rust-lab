@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "1 wg gc",
+      "input": "1 wg gc",
+      "output": "10\n0 5 4 7 2 11 10 15"
+    },
+    {
+      "name": "2 wg gc",
+      "input": "2 wg gc",
+      "output": "10\n0 5 4 15"
+    },
+    {
+      "name": "1 wg gc wc",
+      "input": "1 wg gc wc",
+      "output": "1\nimpossible"
+    },
+    {
+      "name": "1",
+      "input": "1",
+      "output": "15\n0 3 2 7 6 15"
+    }
+  ]
+}
