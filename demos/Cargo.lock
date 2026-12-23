@@ -5,3 +5,17 @@ version = 4
 [[package]]
 name = "labkit"
 version = "0.1.0"
+
+[[package]]
+name = "probe"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]
+
+[[package]]
+name = "probe-world"
+version = "0.1.0"
+dependencies = [
+ "labkit",
+]

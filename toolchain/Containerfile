@@ -1,0 +1,8 @@
+# Pinned Rust toolchain. Every committed .wasm file is built here, so anyone can
+# rebuild it and get the same bytes.
+FROM rust:1.100.1-slim-trixie@sha256:bdf548b9314415469f081d13981d641e7720fb716ca288af2006993cdf8fd819
+
+RUN rustup target add wasm32-unknown-unknown && rustup component add rustfmt clippy
+RUN mkdir -p /cache /work && chmod 1777 /cache /work
+ENV HOME=/cache CARGO_HOME=/cache/cargo CARGO_TARGET_DIR=/cache/target
+WORKDIR /work

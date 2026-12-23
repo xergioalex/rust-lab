@@ -1,0 +1,1 @@
+Package { name: "blood-probe", entry: "sp.root", caps: [], ffi: Ffi { symbols: ["lab_*"] }, deps: [] }

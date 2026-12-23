@@ -1,0 +1,14 @@
+{
+  "probe": {
+    "bytes": 25548,
+    "gzip": 10207,
+    "sha256": "824b1f54088ec532757050043380479ea167af069a21f5b26ffbf9cb2522f5a4",
+    "toolchain": "rustc 1.100.1"
+  },
+  "probe-world": {
+    "bytes": 22291,
+    "gzip": 9169,
+    "sha256": "755b891e0774518939c2c47ba1eddcbf9fe8da1e2233b2f1962b1c68f6865e1e",
+    "toolchain": "rustc 1.100.1"
+  }
+}

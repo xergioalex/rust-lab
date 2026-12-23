@@ -73,3 +73,15 @@ make fmt / fmt-check      # rustfmt
 ```
 
 Toolchain lives in `~/.cargo/bin`; shells may need `source ~/.cargo/env`.
+## Demo commands
+
+Run them from `site/`. Docker is needed: every committed `.wasm` file comes from the pinned container in `toolchain/`.
+
+```bash
+node scripts/build-demos.mjs hello-rust     # build one demo, or a whole wing
+node scripts/build-demos.mjs --check        # rebuild all and compare byte for byte
+node scripts/record.mjs ownership/moves     # record the real tools for a demo without a module
+node scripts/verify-wing.mjs hello 8        # is the wing complete?
+```
+
+`demos/probe` and `demos/probe-world` are not demos; they test the bridge. Demos stay in safe Rust: the `unsafe` code of the border lives in `demos/labkit`.
