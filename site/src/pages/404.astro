@@ -1,0 +1,13 @@
+---
+import DemoCards from '@kit/components/DemoCards.astro';
+import Base from '@kit/layouts/Base.astro';
+import { Heading, Text } from 'texuli/typography';
+---
+
+<Base lost>
+  <div class="lab-wrap lab-page">
+    <Heading level={1} size="4xl" responsive>None</Heading>
+    <Text size="lg" tone="muted">In Rust, something that is not here has a type, and you have to say what to do. We suggest one of these.</Text>
+    <DemoCards slugs={['option-result', 'galaxy', 'memory-crime-scene']} level={2} />
+  </div>
+</Base>

@@ -1,4 +1,5 @@
 ---
+import { breadcrumbs, list } from '@kit/agents/schema.ts';
 import Source from '@kit/components/Source.astro';
 import Base from '@kit/layouts/Base.astro';
 import { Card, CardDescription, CardHeader, CardTitle } from 'texuli/card';
@@ -8,9 +9,16 @@ import { lessons, projects } from '@/lessons.ts';
 
 const description = `Learn Rust with ${lessons.length} short lessons and ${projects.length} projects without libraries. Each one is a program to run, change and break.`;
 const start = `git clone ${brand.repository}.git\ncd rust-lab\ncargo run --bin 01_hello_basics`;
+const jsonLd = [
+  list(
+    'Lessons',
+    [...lessons, ...projects].map(({ title, href }) => ({ title, path: href })),
+  ),
+  breadcrumbs([['Learn', '/learn/']]),
+];
 ---
 
-<Base title="Learn Rust, one small program at a time" description={description}>
+<Base jsonLd={jsonLd}>
   <div class="lab-wrap lab-page">
     <Heading level={1} size="4xl" responsive>Learn Rust, one small program at a time</Heading>
     <div class="lab-read intro">

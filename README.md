@@ -1,8 +1,14 @@
 # rust-lab
 
-A hands-on lab for learning Rust: 15 incremental lessons plus three mini-projects,
-every one independently runnable, all with **zero third-party dependencies** —
-std only, offline-first.
+Why is everyone rewriting things in Rust? This lab lets you touch the answer, and then
+teaches you to write it.
+
+- **A website** with <!-- count -->60<!-- /count --> small demos in Rust: real modules in your browser, or recordings of the
+  real compiler. Each one has one idea, its code and an exercise to break it.
+- **A course** with 15 lessons and three projects, with **zero third-party dependencies**:
+  std only, offline-first.
+
+It is an unofficial project, not affiliated with or endorsed by the Rust Foundation.
 
 Each lesson is its own crate in `src/NN_name/` with a README that explains what
 the code does and how to run it. Work through them in order; each one assumes
@@ -74,14 +80,36 @@ site/                 the website (Astro, Svelte and Texuli)
 
 ## Website
 
-An interactive lab, in progress. You need Node 24 and pnpm:
+<!-- demos -->
+| Theme | Demos | Idea |
+|---|---|---|
+| Hello, Rust | 8 | The language in eight small surprises. |
+| The borrow checker, your strict friend | 8 | The idea that made Rust famous, and feared. |
+| Types that carry meaning | 5 | Mistakes that no longer compile. |
+| Finding bugs before users do | 4 | Tests, fuzzers and tools that hunt for you. |
+| Fearless concurrency | 6 | Many things at once, without stepping on each other. |
+| Text at full speed | 6 | Search, parse and highlight while you type. |
+| Data and media | 5 | Files, images and databases inside the browser. |
+| Worlds | 5 | Small universes that follow simple rules. |
+| Spectacle | 5 | Pixels, sound and games, one frame at a time. |
+| Inside the fever | 8 | Who is rewriting what in Rust, and what it costs. |
+<!-- /demos -->
+
+You need Node 24 and pnpm to run it:
 
 ```sh
 cd site
 pnpm install
 pnpm dev                    # http://localhost:4460
-pnpm verify                 # lint, types, tests and build
+pnpm verify                 # lint, types, tests, build, claims and SEO
 ```
+
+The `.wasm` files are in the repository, so you do not need Rust to see the site. To build
+them again, use Docker and `node scripts/build-demos.mjs`: the result is the same, byte for byte.
+
+- [All the demos](docs/DEMOS.md)
+- [Libraries and licenses](docs/CREDITS.md)
+- [Questions that the site answers](docs/aeo/QUERIES.md)
 
 ## Conventions
 
@@ -95,4 +123,5 @@ pnpm verify                 # lint, types, tests and build
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). The libraries inside the demos keep their own licenses:
+see [docs/CREDITS.md](docs/CREDITS.md).

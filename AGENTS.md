@@ -85,3 +85,16 @@ node scripts/verify-wing.mjs hello 8        # is the wing complete?
 ```
 
 `demos/probe` and `demos/probe-world` are not demos; they test the bridge. Demos stay in safe Rust: the `unsafe` code of the border lives in `demos/labkit`.
+
+## Texts, numbers and pictures of the website
+
+```bash
+node scripts/check-claims.mjs     # every number of the front pages has a source in src/data/facts.json
+node scripts/check-seo.mjs        # titles, pictures, structured data, links and Markdown twins
+node scripts/generate-docs.mjs    # docs/DEMOS.md, docs/CREDITS.md and the table of the README
+node scripts/lesson-output.mjs    # what each lesson prints; run it after changing a lesson
+node scripts/licenses.mjs         # after changing the libraries of a demo
+node scripts/og-images.mjs moves  # new pictures of a demo; needs a build first
+```
+
+A new page also needs its title and its description in `site/src/data/search.json`.

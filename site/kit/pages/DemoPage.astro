@@ -9,6 +9,7 @@ import { brand } from '@/brand.ts';
 import twins from '@/data/twins.json';
 import { lesson } from '@/lessons.ts';
 import { wings } from '@/wings.ts';
+import { breadcrumbs, resource } from '../agents/schema.ts';
 import Source from '../components/Source.astro';
 import Base from '../layouts/Base.astro';
 import { address, moduleInfo, neighbors } from '../registry.ts';
@@ -47,19 +48,16 @@ const kilobytes = info && (info.gzip / 1000).toFixed(0);
 const provenance = live
   ? `Live: ${info?.toolchain} in WebAssembly, ${kilobytes} KB compressed`
   : `Recorded: ${recording?.toolchain}, ${recording?.date}`;
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LearningResource',
-  name: demo.title,
-  description: demo.idea,
-  url: new URL(address(demo), brand.site).href,
-  learningResourceType: 'Interactive demo',
-  isPartOf: { '@type': 'WebSite', name: brand.name, url: brand.site },
-  author: { '@type': 'Person', name: brand.author.name, url: brand.author.url },
-};
+const jsonLd = [
+  resource(demo.title, demo.idea, address(demo), 'Interactive demo'),
+  breadcrumbs([
+    ['Demos', '/demos/'],
+    [demo.title, address(demo)],
+  ]),
+];
 ---
 
-<Base title={demo.title} description={demo.idea} type="article" jsonLd={jsonLd}>
+<Base type="article" jsonLd={jsonLd}>
   <article class="lab-wrap lab-page">
     <Text size="sm" tone="muted"><Link href="/demos/">Demos</Link> / {wing?.title}</Text>
     <Heading level={1} size="3xl">{demo.title}</Heading>

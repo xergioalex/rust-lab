@@ -1,7 +1,7 @@
 <script lang="ts">
 import { onMount } from 'svelte';
 import { Badge } from 'texuli/badge';
-import { Card, CardDescription, CardHeader, CardTitle } from 'texuli/card';
+import { Card, CardDescription, CardHeader, CardMedia, CardTitle } from 'texuli/card';
 import { Field } from 'texuli/field';
 import { Input } from 'texuli/input';
 import { Heading, Text } from 'texuli/typography';
@@ -73,6 +73,7 @@ const count = $derived(shown.reduce((sum, wing) => sum + wing.demos.length, 0));
       {#each wing.demos as demo (demo.slug)}
         <li>
           <Card href={demo.href}>
+            <CardMedia class="picture" src={`/previews/${demo.slug}.jpg`} srcTrust="developer" />
             <CardHeader>
               <Badge variant={demo.kind === 'live' ? 'default' : 'outline'}>{demo.kind === 'live' ? 'Live' : 'Recorded'}</Badge>
               <CardTitle level={3}>{demo.title}</CardTitle>

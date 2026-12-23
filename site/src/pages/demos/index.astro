@@ -1,15 +1,16 @@
 ---
+import { breadcrumbs, list } from '@kit/agents/schema.ts';
 import Base from '@kit/layouts/Base.astro';
-import { address, byWing } from '@kit/registry.ts';
+import { address, byWing, demos } from '@kit/registry.ts';
 import Catalogue from '@kit/stage/Catalogue.svelte';
 import { Heading, Text } from 'texuli/typography';
 import { brand } from '@/brand.ts';
 
-const wings = byWing.map(({ slug, title, idea, demos }) => ({
+const wings = byWing.map(({ slug, title, idea, demos: own }) => ({
   slug,
   title,
   idea,
-  demos: demos.map((d) => ({
+  demos: own.map((d) => ({
     slug: d.slug,
     href: address(d),
     title: d.title,
@@ -17,10 +18,17 @@ const wings = byWing.map(({ slug, title, idea, demos }) => ({
     kind: d.kind,
   })),
 }));
+const jsonLd = [
+  list(
+    'All the demos',
+    demos.map((demo) => ({ title: demo.title, path: address(demo) })),
+  ),
+  breadcrumbs([['Demos', '/demos/']]),
+];
 const description = `Every experiment of ${brand.name}, by theme. Each one runs real ${brand.language} code or shows what the real tools answered.`;
 ---
 
-<Base title="All the demos" description={description}>
+<Base jsonLd={jsonLd}>
   <div class="lab-wrap lab-page">
     <Heading level={1} size="3xl">All the demos</Heading>
     <Text tone="muted">{description}</Text>

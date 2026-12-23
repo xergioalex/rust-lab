@@ -39,5 +39,11 @@ results.push(
     tool('build', 'astro', 'build'),
   ])),
 );
-results.push(await run('claims', 'node', 'scripts/check-claims.mjs'));
+results.push(
+  ...(await Promise.all([
+    run('claims', 'node', 'scripts/check-claims.mjs'),
+    run('search engines and agents', 'node', 'scripts/check-seo.mjs'),
+    run('docs', 'node', 'scripts/generate-docs.mjs', '--check'),
+  ])),
+);
 process.exit(results.every(Boolean) ? 0 : 1);

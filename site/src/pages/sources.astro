@@ -1,4 +1,5 @@
 ---
+import { breadcrumbs } from '@kit/agents/schema.ts';
 import Base from '@kit/layouts/Base.astro';
 import { Heading, Link, Text } from 'texuli/typography';
 import facts from '@/data/facts.json';
@@ -7,7 +8,7 @@ const description =
   'Every fact that the front pages of the lab repeat, with its date and a link to the page where we read it.';
 ---
 
-<Base title="Where each claim comes from" description={description}>
+<Base jsonLd={[breadcrumbs([['Sources', '/sources/']])]}>
   <div class="lab-wrap lab-page">
     <Heading level={1} size="3xl">Where each claim comes from</Heading>
     <div class="lab-read">

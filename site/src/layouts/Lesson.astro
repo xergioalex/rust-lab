@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { breadcrumbs, resource } from '@kit/agents/schema.ts';
 import DemoCards from '@kit/components/DemoCards.astro';
 import Source from '@kit/components/Source.astro';
 import Base from '@kit/layouts/Base.astro';
@@ -33,19 +34,17 @@ const { Content } = await render(note);
 const home = resolve(process.cwd(), '..', folder);
 const files = globSync('{src,tests}/**/*.rs', { cwd: home }).sort();
 if (!existsSync(home) || files.length === 0) throw new Error(`${folder} has no code`);
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LearningResource',
-  name: title,
-  description: idea,
-  url: new URL(Astro.url.pathname, brand.site).href,
-  learningResourceType: 'Lesson',
-  isPartOf: { '@type': 'WebSite', name: brand.name, url: brand.site },
-  author: { '@type': 'Person', name: brand.author.name, url: brand.author.url },
-};
+const { pathname } = Astro.url;
+const jsonLd = [
+  resource(title, idea, pathname, 'Lesson'),
+  breadcrumbs([
+    ['Learn', '/learn/'],
+    [title, pathname],
+  ]),
+];
 ---
 
-<Base title={`${title}, in Rust`} description={`${label} of the Rust course of ${brand.name}. ${idea}`} type="article" jsonLd={jsonLd}>
+<Base type="article" jsonLd={jsonLd}>
   <article class="lab-wrap lab-page">
     <Text size="sm" tone="muted"><Link href="/learn/">Learn</Link> / {label}</Text>
     <Heading level={1} size="3xl">{title}</Heading>

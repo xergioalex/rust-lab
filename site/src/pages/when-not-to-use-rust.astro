@@ -1,15 +1,26 @@
 ---
+import { author, breadcrumbs } from '@kit/agents/schema.ts';
 import DemoCards from '@kit/components/DemoCards.astro';
 import Fact from '@kit/components/Fact.astro';
 import LiveDemo from '@kit/components/LiveDemo.astro';
 import Base from '@kit/layouts/Base.astro';
 import { Heading, Link, Text } from 'texuli/typography';
+import search from '@/data/search.json';
 
-const description =
-  'Seven honest reasons to choose something else, with sources, and a calculator that says no most of the time.';
+const path = '/when-not-to-use-rust/';
+const jsonLd = [
+  {
+    '@type': 'Article',
+    headline: 'When not to use Rust',
+    description: search[path].description,
+    inLanguage: 'en',
+    author,
+  },
+  breadcrumbs([['When not to use Rust', path]]),
+];
 ---
 
-<Base title="When not to use Rust" description={description} type="article">
+<Base type="article" jsonLd={jsonLd}>
   <article class="lab-wrap lab-page">
     <Heading level={1} size="4xl" responsive>When not to use Rust</Heading>
     <div class="lab-read">

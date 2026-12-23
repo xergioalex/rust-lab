@@ -6,25 +6,23 @@ import { AppearanceSwitcher } from '@texuli/astro/appearance';
 import { Button } from 'texuli/button';
 import { Link, Text } from 'texuli/typography';
 import { brand } from '@/brand.ts';
+import search from '@/data/search.json';
+import { twinOf } from '../agents/markdown.mjs';
+import { ogName } from '../agents/og.mjs';
 
 interface Props {
-  title: string;
-  description: string;
-  image?: string;
   type?: 'website' | 'article';
-  jsonLd?: Record<string, unknown>;
-  bare?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  /** The page for addresses that do not exist: it has no place in a search engine. */
+  lost?: boolean;
 }
-const {
-  title,
-  description,
-  image = '/og.png',
-  type = 'website',
-  jsonLd,
-  bare = false,
-} = Astro.props;
-const canonical = new URL(Astro.url.pathname, brand.site).href;
-const full = title.includes(brand.name) ? title : `${title} · ${brand.name}`;
+const { type = 'website', jsonLd = [], lost = false } = Astro.props;
+const path = Astro.url.pathname;
+const found = (search as Record<string, { title: string; description: string }>)[path];
+if (!found && !lost) throw new Error(`${path} has no title for search engines in search.json`);
+const { title, description } = found ?? { title: `Not found · ${brand.name}`, description: '' };
+const canonical = new URL(path, brand.site).href;
+const image = new URL(`/og/${ogName(path)}.jpg`, brand.site).href;
 const here = (path: string) => (Astro.url.pathname.startsWith(path) ? 'page' : undefined);
 ---
 
@@ -33,19 +31,31 @@ const here = (path: string) => (Astro.url.pathname.startsWith(path) ? 'page' : u
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{full}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    {lost ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" type="text/markdown" href={twinOf(path)} title="This page in Markdown" />
+        <meta property="og:type" content={type} />
+        <meta property="og:site_name" content={brand.name} />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={title} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="author" content={brand.author.name} />
+      </Fragment>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta property="og:type" content={type} />
-    <meta property="og:site_name" content={brand.name} />
-    <meta property="og:title" content={full} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(image, brand.site).href} />
-    <meta name="twitter:card" content="summary_large_image" />
-    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
+    {jsonLd.map((each) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...each }).replaceAll('<', '\\u003c')} />
+    ))}
     <slot name="head" />
   </head>
   <body>
@@ -64,8 +74,7 @@ const here = (path: string) => (Astro.url.pathname.startsWith(path) ? 'page' : u
       </div>
     </header>
     <main id="content" tabindex="-1"><slot /></main>
-    {!bare && (
-      <footer>
+    <footer>
         <div class="lab-wrap foot">
           <Text size="sm" tone="muted">
             {brand.name} is an unofficial project by <Link href={brand.author.url}>{brand.author.name}</Link>. {brand.notice}
@@ -75,8 +84,7 @@ const here = (path: string) => (Astro.url.pathname.startsWith(path) ? 'page' : u
             <Link href="/sources/">Sources</Link> and <Link href="/licenses.txt">licenses</Link>.
           </Text>
         </div>
-      </footer>
-    )}
+    </footer>
   </body>
 </html>
 

@@ -1,0 +1,334 @@
+{
+  "/": {
+    "title": "Rust Lab: 60 live demos to understand the Rust fever",
+    "description": "Why is everyone rewriting things in Rust? Steal a password, race your browser and make galaxies crash in 60 live demos, with the price and the sources."
+  },
+  "/demos/": {
+    "title": "60 interactive Rust demos that run in your browser",
+    "description": "Search 60 small Rust experiments by theme: ownership, threads, text, databases, games and sound. Each one shows its code and what it wants to teach."
+  },
+  "/learn/": {
+    "title": "Learn Rust with 15 short lessons and 3 small projects",
+    "description": "A free Rust course without libraries: 15 programs, from the first hello to async, and 3 projects. Read the code, see what it prints, then break it."
+  },
+  "/when-not-to-use-rust/": {
+    "title": "When not to use Rust: seven honest reasons, with sources",
+    "description": "Rust is not always the answer. Slow builds, a design problem, a team without time to learn: seven reasons to choose something else, and a calculator."
+  },
+  "/sources/": {
+    "title": "Rust facts and their sources: where each claim comes from",
+    "description": "The list of facts behind Rust Lab, from Android security numbers to the price of slow builds, each with its date and a link to the page we read."
+  },
+  "/demos/hello-rust/": {
+    "title": "Hello, Rust: run your first Rust program in the browser",
+    "description": "Write your name and a real Rust program greets you from WebAssembly. See why letters and bytes are not the same, and what happens when Rust panics."
+  },
+  "/demos/fizzbuzz-match/": {
+    "title": "FizzBuzz in Rust with match: the compiler checks cases",
+    "description": "Play with FizzBuzz written with a Rust match. Change the rules and see why the compiler refuses to build a program that forgets one of the cases."
+  },
+  "/demos/shapes-enums/": {
+    "title": "Rust enums explained with shapes that carry their data",
+    "description": "A circle needs a radius and a rectangle needs two sides. Draw shapes and see how each variant of a Rust enum carries exactly the data that it needs."
+  },
+  "/demos/option-result/": {
+    "title": "Rust Option and Result: a language without null, live",
+    "description": "In Rust a value that may be missing has another type, so you cannot forget to check it. Place an order and see Option and Result do their work, live."
+  },
+  "/demos/generics-traits/": {
+    "title": "Rust generics and traits: one sort for every type, live",
+    "description": "One Rust function sorts numbers, words and playing cards, because it only asks that they can be compared. Watch it work and see the trait behind it."
+  },
+  "/demos/utf8-explorer/": {
+    "title": "UTF-8 explorer in Rust: letters, characters and bytes",
+    "description": "Paste any text, an accent or a flag and see its bytes, its characters and what you call a letter. Understand why Rust does not let you index a string."
+  },
+  "/demos/checked-math/": {
+    "title": "Integer overflow in Rust: check, wrap, saturate or fail",
+    "description": "What is 255 plus 1 in a single byte? See the four answers that Rust offers when a number does not fit, and why the final build does not warn you."
+  },
+  "/demos/iterators/": {
+    "title": "Rust iterators vs loops: is the abstraction really free?",
+    "description": "Write what you want with map and filter, or how to do it with a loop. This demo measures both in Rust, and shows that the compiler makes them equal."
+  },
+  "/demos/moves/": {
+    "title": "Rust ownership explained: who owns this value now?",
+    "description": "Give a guitar to a friend and you no longer have it. Touch the rule that made Rust famous: every value has one owner, and a copy is said out loud."
+  },
+  "/demos/borrow-playground/": {
+    "title": "Rust borrow checker playground: real compiler errors",
+    "description": "Many can look or one can change, never both at once. Choose a case, see what the real Rust compiler answers, and learn to read the borrow checker."
+  },
+  "/demos/longer-view/": {
+    "title": "Rust lifetimes explained without fear, step by step",
+    "description": "A lifetime does not make a value live longer. It only says who depends on whom. Write two texts and see what Rust gives back, and what it asks for."
+  },
+  "/demos/field-borrows/": {
+    "title": "Rust borrow checker: two struct fields at the same time",
+    "description": "Rust knows that two fields of a struct are different places, but it does not look inside your methods. See the real error, and the ways out of it."
+  },
+  "/demos/drop-order/": {
+    "title": "Rust drop order: who turns off the lights, and when",
+    "description": "Rust cleans up at a moment that you can predict, even if you leave through the back door. Turn on the lamps, leave early and watch the order of drops."
+  },
+  "/demos/smart-pointers/": {
+    "title": "Box, Rc and RefCell in Rust: when one owner is not enough",
+    "description": "Sometimes a value needs several owners. Play with Box, Rc and Weak in Rust, count the owners, and make a cycle that never gives its memory back."
+  },
+  "/demos/iterator-invalidation/": {
+    "title": "Iterator invalidation: C++ compiles it, Rust refuses",
+    "description": "Change a list while you walk through it. C++ builds this mistake without a warning, and Rust does not. See what both real compilers say, line by line."
+  },
+  "/demos/unsafe-door/": {
+    "title": "Unsafe Rust explained: what it allows and what it does not",
+    "description": "Unsafe Rust allows a few more operations, and leaves the other rules in place. See what the real compiler says, and who signs when something breaks."
+  },
+  "/demos/typed-failures/": {
+    "title": "Rust error handling: failures with names, not messages",
+    "description": "Read a configuration file with mistakes and see how a Rust error says exactly what went wrong and where. Failures are values, and a type names them."
+  },
+  "/demos/trait-objects/": {
+    "title": "Static vs dynamic dispatch in Rust, measured in your page",
+    "description": "Rust lets you choose if a type is decided while compiling or while running. See both ways, what each one costs, and why the cost is usually not a problem."
+  },
+  "/demos/closures/": {
+    "title": "Rust closures: Fn, FnMut and FnOnce explained with luggage",
+    "description": "A closure is a function with luggage. See what it takes with it, how many times it can be called and why Rust has three names for the same simple idea."
+  },
+  "/demos/macros/": {
+    "title": "Rust macros explained: code that writes your code for you",
+    "description": "A Rust macro runs while the program is being compiled, and leaves ordinary code behind. Look at the before and the after, taken from the real compiler."
+  },
+  "/demos/refinement-types/": {
+    "title": "Rust newtype pattern: values that cannot be wrong, live",
+    "description": "Check a price and a discount once, at the border, and let their types be the proof. Try to pay with a discount of 150% in this Rust demo of newtypes."
+  },
+  "/demos/shrinking-bug/": {
+    "title": "Property testing in Rust: from a huge failure to a tiny one",
+    "description": "Let the computer invent hundreds of tests, find the one that fails, and shrink it until a person can read it. Property testing in Rust, step by step."
+  },
+  "/demos/river-crossing/": {
+    "title": "Wolf, goat and cabbage in Rust: visit every possible state",
+    "description": "When a problem has few situations, a computer can visit all of them and be sure of the answer. Change the rules of the classic puzzle and ask Rust."
+  },
+  "/demos/elevator-model/": {
+    "title": "Model checking in Rust: the elevator that must not open",
+    "description": "Describe an elevator in a few lines and ask Rust to look for the disaster. It finds the shortest story in which it moves with its door open, if any."
+  },
+  "/demos/typestate/": {
+    "title": "Rust typestate pattern: a door that opens only once",
+    "description": "Some mistakes do not need a test, because nobody can write them. See how Rust types make a wrong order of steps impossible, with real compiler errors."
+  },
+  "/demos/data-race/": {
+    "title": "Data race in C and Rust: the race that does not compile",
+    "description": "Two threads change the same number, and C loses visits without a word. See the real results, and how Rust refuses to build the same program."
+  },
+  "/demos/scoped-threads/": {
+    "title": "Rust scoped threads: borrow local data without any fear",
+    "description": "A thread can borrow your data if the compiler sees that it returns before the data goes away. See scoped threads in Rust, with the errors that they avoid."
+  },
+  "/demos/channel-pipeline/": {
+    "title": "Rust channels and backpressure, with a factory line, live",
+    "description": "A belt with few places tells the fast worker to slow down. Change the size of a Rust channel and see how backpressure keeps the memory under control."
+  },
+  "/demos/race-timeline/": {
+    "title": "Cancel async work in Rust with select: who finishes first?",
+    "description": "Three requests start and only one matters. In Rust, cancelling is easy when stopping only means not asking again. See the timeline, recorded for real."
+  },
+  "/demos/parallel-scaling/": {
+    "title": "Rust and Rayon speedup: how far do 8 threads really go?",
+    "description": "One changed word makes a Rust loop parallel. See how much faster it gets with each thread, and why a job that waits for memory hardly gets better."
+  },
+  "/demos/async-executor/": {
+    "title": "Rust async from scratch: build a tiny executor, step by step",
+    "description": "A task that waits is a value lying in a drawer, and somebody has to pick it up again. See a small async executor in Rust work, one poll at a time."
+  },
+  "/demos/csv-explorer/": {
+    "title": "CSV parser in Rust: open your big files in the browser",
+    "description": "Drop your own CSV file and Rust reads it here, without sending it to anybody. See why a comma inside a name breaks the simple way of doing it."
+  },
+  "/demos/regex-lab/": {
+    "title": "Regex lab: why a Rust regex will never freeze your page",
+    "description": "Some patterns can freeze a program for years. Compare the regex of your browser with the one of Rust, which promises to finish, on the same text."
+  },
+  "/demos/diff-studio/": {
+    "title": "Diff in Rust: the smallest story between two texts",
+    "description": "What is the shortest list of changes that turns one text into the other? Edit both sides and see how Rust finds it, like the tool that you use each day."
+  },
+  "/demos/markdown-live/": {
+    "title": "Markdown editor in Rust, with safe HTML, in the browser",
+    "description": "Write Markdown and Rust turns it into a page with each key. Paste something dangerous and see how it stays outside. Nothing leaves your computer."
+  },
+  "/demos/fuzzy-finder/": {
+    "title": "Fuzzy finder in Rust: ten thousand names as you type",
+    "description": "Type a few letters, in order and with holes, and find one name among ten thousand. See how the engine of the Helix editor, in Rust, gives its points."
+  },
+  "/demos/json-tree/": {
+    "title": "JSON in Rust with Serde: let the types read the file",
+    "description": "Say what you expect, and let Rust read the JSON for you. Break the file and see an error that names the exact place, in this live Serde demo."
+  },
+  "/demos/svg-raster/": {
+    "title": "Render SVG in Rust: from text to pixels, with resvg",
+    "description": "A drawing written as text becomes pixels, painted by a Rust library and not by your browser. Change the drawing, break it, and see it come out again."
+  },
+  "/demos/image-darkroom/": {
+    "title": "Edit photos with Rust in the browser, fast and in private",
+    "description": "Open a photo, change its light and its color, and save it. Rust does the work inside this page, and your photo is never sent to anyone. Try it now."
+  },
+  "/demos/compression-arena/": {
+    "title": "Compression in Rust: LZ4, Deflate, Zstandard and Brotli",
+    "description": "Five ways to say the same thing in less space. Give Rust your own text and compare the size and the time of LZ4, Deflate, Zstandard and Brotli, here."
+  },
+  "/demos/sketches/": {
+    "title": "HyperLogLog in Rust: count millions without a list",
+    "description": "How many different people came? A Rust program can answer with a few kilobytes and a small lie. Move the size and see how HyperLogLog gets closer."
+  },
+  "/demos/sqlite-in-rust/": {
+    "title": "Turso: a SQLite rewritten in Rust reads the same file",
+    "description": "A new database in Rust writes a file, and the old SQLite in C opens it without questions. See the whole experiment, recorded with the real programs."
+  },
+  "/demos/mandelbrot/": {
+    "title": "Mandelbrot in Rust with SIMD: an infinite zoom, live",
+    "description": "One line of arithmetic hides a coast that never ends. Zoom into the Mandelbrot set, and see what Rust gains when it computes two points at a time."
+  },
+  "/demos/game-of-life/": {
+    "title": "Game of Life in Rust: a million cells, 64 at a time",
+    "description": "Three rules and a million cells. Draw your own creatures, and see how Rust makes 64 of them live and die at the same time with one operation on bits."
+  },
+  "/demos/falling-sand/": {
+    "title": "Falling sand game in Rust: water, plants and fire, live",
+    "description": "Seven materials with a few rules for each one. Pour water, plant a garden and set it on fire, in a small world of sand that Rust moves in your browser."
+  },
+  "/demos/boids/": {
+    "title": "Boids in Rust: ten thousand birds fly in your browser",
+    "description": "No bird knows the shape of the flock. Each one only looks at its neighbors, and the flock appears. Scare ten thousand of them with your finger, in Rust."
+  },
+  "/demos/ray-tracer/": {
+    "title": "Ray tracer in Rust: follow the light in the browser",
+    "description": "Follow the light backwards, millions of times, and a photo appears out of the noise. Move the camera and the glass spheres in this Rust ray tracer."
+  },
+  "/demos/galaxy/": {
+    "title": "Galaxy collision in Rust: thousands of stars, live",
+    "description": "Thousands of stars pull on each other, and a tree lets Rust ignore almost all of them. Make two galaxies crash in your browser, and count what you save."
+  },
+  "/demos/reaction-diffusion/": {
+    "title": "Reaction diffusion in Rust: how leopards get spots",
+    "description": "One substance feeds and the other one eats. Nobody draws the spots, and they appear. Paint a leopard, a maze or a fingerprint, computed live by Rust."
+  },
+  "/demos/synth/": {
+    "title": "A synthesizer in Rust: turn numbers into music, live",
+    "description": "Send 44,100 numbers per second to a speaker and you have a sound. Play the keys, open the filter and write a melody with a synthesizer made in Rust."
+  },
+  "/demos/spring-lab/": {
+    "title": "Spring animation in Rust: three numbers you can feel",
+    "description": "Stiffness, friction and mass decide if a movement feels nervous, heavy or exact. Drag the balls, change the numbers and see the curve, solved in Rust."
+  },
+  "/demos/oxide-breaker/": {
+    "title": "Oxide Breaker: a complete arcade game made in Rust",
+    "description": "Play a brick breaker written in Rust, with five walls, sound and prizes. It remembers your game and can play it again, step by step, exactly the same."
+  },
+  "/demos/duel/": {
+    "title": "Rust vs JavaScript speed: race them in your browser",
+    "description": "The same work in both corners, on your own computer: planets, primes, sorting and small talk. JavaScript does not always lose. See when, and why."
+  },
+  "/demos/fever-map/": {
+    "title": "History of Rust: from a broken elevator to the fever",
+    "description": "Twenty years in 29 moments with sources: Mozilla, Android, Linux, the tools of the web, the machines that rewrite, and also the doubts and the exits."
+  },
+  "/demos/js-linter/": {
+    "title": "JavaScript linter in Rust: Oxc, live in your browser",
+    "description": "Write JavaScript or TypeScript and Oxc, a real parser in Rust, finds the mistakes with each key that you press. Nothing leaves your computer. Try it."
+  },
+  "/demos/css-compiler/": {
+    "title": "Lightning CSS demo: compile modern CSS with Rust, live",
+    "description": "Write CSS from today, choose a year, and see what a browser of that time would need. It is the real Lightning CSS, written in Rust, inside this page."
+  },
+  "/demos/python-linter/": {
+    "title": "Ruff playground: lint Python with Rust in the browser",
+    "description": "Ruff changed what people expect from a Python linter. Here it runs without Python and without an installation. Paste your code and apply the safe fixes."
+  },
+  "/demos/ripgrep-race/": {
+    "title": "grep vs ripgrep benchmark: a fair race, and nearly a tie",
+    "description": "A tool from the seventies against one in Rust, measured five ways. One case is a beating, another is nearly a tie, and in one the old one wins."
+  },
+  "/demos/memory-crime-scene/": {
+    "title": "Buffer over-read demo: steal a password from a C program",
+    "description": "Say “hello” and swear that it has 90 letters. A real C program believes you and gives its secrets away. Then try the same lie with Rust, twice."
+  },
+  "/demos/rewrite-calculator/": {
+    "title": "Should you rewrite it in Rust? A calculator that says no",
+    "description": "Answer six questions about your project and get an honest answer: no, only a piece, first the tests, or yes. In most cases, the calculator says no."
+  },
+  "/learn/hello-basics/": {
+    "title": "Rust basics: println, variables, mut and shadowing",
+    "description": "Lesson 1 of a free Rust course. Print, name things, and learn why a variable does not change unless you ask. With the complete code and what it prints."
+  },
+  "/learn/types-and-functions/": {
+    "title": "Rust types and functions: numbers, tuples and arrays",
+    "description": "Lesson 2 of a free Rust course. Numbers that have a size, tuples, arrays, and functions that return their last line. With the code and what it prints."
+  },
+  "/learn/control-flow/": {
+    "title": "Rust control flow lesson: if, loop, while, for and match",
+    "description": "Lesson 3 of a free Rust course. Loops that give back a value, ranges, and a first look at match. With the complete code and exactly what it prints."
+  },
+  "/learn/ownership/": {
+    "title": "Rust ownership lesson: move, Copy, clone and String",
+    "description": "Lesson 4 of a free Rust course, and the idea that explains all the others: each value has one owner. With the code, what it prints and demos to touch."
+  },
+  "/learn/borrowing/": {
+    "title": "Rust borrowing and references: a lesson with slices",
+    "description": "Lesson 5 of a free Rust course. Lend a value without losing it: many readers or one writer, and slices. With the code, what it prints and demos to touch."
+  },
+  "/learn/structs/": {
+    "title": "Rust structs and methods: a short lesson with examples",
+    "description": "Lesson 6 of a free Rust course. Put data together, give it its own functions, and update it. With the complete code, what it prints and demos to touch."
+  },
+  "/learn/enums-and-options/": {
+    "title": "Rust enums, Option and match: a lesson with examples",
+    "description": "Lesson 7 of a free Rust course. Say “one of these”, let match check every case, and forget about null. With the code, what it prints and demos to touch."
+  },
+  "/learn/collections/": {
+    "title": "Rust Vec, String and HashMap: a lesson on collections",
+    "description": "Lesson 8 of a free Rust course. Vectors, maps and strings that grow, and iterators that walk through them. With the code, what it prints and demos to touch."
+  },
+  "/learn/generics-and-traits/": {
+    "title": "Rust generics and traits: a short lesson with examples",
+    "description": "Lesson 9 of a free Rust course. Write a function once, for every type that fulfills a promise. With the complete code, what it prints and demos to touch."
+  },
+  "/learn/lifetimes/": {
+    "title": "Rust lifetimes: a short lesson with working examples",
+    "description": "Lesson 10 of a free Rust course. Tell the compiler who has to live longer, and when you can stay quiet. With the code, what it prints and a demo to touch."
+  },
+  "/learn/error-handling/": {
+    "title": "Rust error handling: Result, the ? operator and From",
+    "description": "Lesson 11 of a free Rust course. Failures are values, and a question mark passes them on. With the complete code, what it prints and demos to touch."
+  },
+  "/learn/smart-pointers/": {
+    "title": "Rust smart pointers lesson: Box, Rc, RefCell and Drop",
+    "description": "Lesson 12 of a free Rust course. What to do when one owner is not enough, and how a cycle leaks. With the code, what it prints and demos to touch."
+  },
+  "/learn/concurrency/": {
+    "title": "Rust concurrency: threads, channels, Arc and Mutex",
+    "description": "Lesson 13 of a free Rust course. Many threads, messages between them, and a compiler that watches the shared data. With the code and what it prints."
+  },
+  "/learn/modules-and-tests/": {
+    "title": "Rust modules and tests: a lesson with real examples",
+    "description": "Lesson 14 of a free Rust course. Order the house with modules, choose what others can see, and prove that it works with tests. With the complete code."
+  },
+  "/learn/async-await/": {
+    "title": "Rust async and await lesson: write your own block_on",
+    "description": "Lesson 15 of a free Rust course. A future does nothing until somebody asks. Build the smallest executor and see it work, with the code and what it prints."
+  },
+  "/learn/projects/todo/": {
+    "title": "Rust project: build a to-do list app for the terminal",
+    "description": "Put structs, enums, files and errors together in a small to-do program without libraries. With all its code, its tests, and ideas to continue on your own."
+  },
+  "/learn/projects/minigrep/": {
+    "title": "Rust project: build your own grep, with real tests",
+    "description": "Write a small grep in Rust without libraries: arguments, folders, exit codes, and tests that run the real program. With all its code, ready to read."
+  },
+  "/learn/projects/chat/": {
+    "title": "Rust project: a TCP chat server and client with threads",
+    "description": "Build a chat room in Rust without libraries: a server, several clients, threads, channels and a shared list of people. With all its code, ready to run."
+  }
+}
