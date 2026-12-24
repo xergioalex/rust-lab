@@ -95,6 +95,7 @@ $effect(() => {
       untrack(() => advance(paused ? ahead : 1));
     },
     () => {
+      if (!current) return;
       phase = 'crash';
       problem = 'The module did not load. Check your connection and start over.';
     },

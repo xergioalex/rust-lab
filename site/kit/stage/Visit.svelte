@@ -16,7 +16,8 @@ interface Props {
 let { steps }: Props = $props();
 let step = $state.raw<Step>();
 onMount(() => {
-  step = steps[new URLSearchParams(location.search).get('visit') ?? ''];
+  const name = new URLSearchParams(location.search).get('visit') ?? '';
+  if (Object.hasOwn(steps, name)) step = steps[name];
 });
 </script>
 

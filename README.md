@@ -109,6 +109,7 @@ them again, use Docker and `node scripts/build-demos.mjs`: the result is the sam
 
 - [All the demos](docs/DEMOS.md)
 - [Libraries and licenses](docs/CREDITS.md)
+- [Security](docs/SECURITY.md)
 - [Questions that the site answers](docs/aeo/QUERIES.md)
 
 ## Conventions
