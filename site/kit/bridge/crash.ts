@@ -6,7 +6,7 @@ const BLOOD_TRAPS = [
   'index out of bounds',
   'broken requirement',
   'broken promise about the result',
-  'arena out of memory',
+  'out of memory',
   'step budget exceeded',
   'failed assertion',
   'cut inside a character',
