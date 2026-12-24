@@ -88,7 +88,7 @@ const jsonLd = [
       previous={previous && address(previous)}
       next={next && address(next)}
     />
-    {Object.keys(steps).length > 0 && <Visit client:idle steps={steps} />}
+    {Object.keys(steps).length > 0 && <Visit client:load steps={steps} />}
     <noscript>This demo needs JavaScript. The explanation and the code below do not.</noscript>
 
     <div class="columns">
