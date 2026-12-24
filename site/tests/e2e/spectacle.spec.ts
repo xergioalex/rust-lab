@@ -52,7 +52,8 @@ for (const slug of ['galaxy', 'reaction-diffusion', 'spring-lab', 'oxide-breaker
 }
 
 test('a finished game can be seen again with the same score', async ({ page }) => {
-  test.setTimeout(120_000);
+  // Without a graphics card the second game runs at half its speed and takes a minute.
+  test.setTimeout(240_000);
   await ready(page, 'oxide-breaker');
   const board = page.locator('canvas').first();
   await board.scrollIntoViewIfNeeded();
@@ -73,7 +74,7 @@ test('a finished game can be seen again with the same score', async ({ page }) =
   await expect(over).toBeVisible();
   await page.getByRole('button', { name: 'Watch it again' }).click();
   await expect(page.getByText('You are watching your last game.')).toBeVisible();
-  await expect(page.getByText('The same score, point by point.')).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText('The same score, point by point.')).toBeVisible({ timeout: 120_000 });
 });
 
 test('the synthesizer plays a note and a melody, and stops', async ({ page }) => {
