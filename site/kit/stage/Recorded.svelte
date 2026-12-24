@@ -10,8 +10,10 @@ interface Props {
   label: string;
   /** What to notice in each step, by its id. */
   notes: Record<string, string>;
+  /** What a good and a bad end are called. */
+  verdicts?: readonly [string, string];
 }
-let { recording, label, notes }: Props = $props();
+let { recording, label, notes, verdicts = ['Accepted', 'Refused'] }: Props = $props();
 
 const options = $derived(recording.steps.map((step) => ({ value: step.id, label: step.title })));
 // svelte-ignore state_referenced_locally
@@ -40,7 +42,7 @@ const marked = $derived.by(() => {
         <pre tabindex="0" aria-label="Program"><code>{#each step.source.trimEnd().split('\n') as line, i (i)}<span class={{ marked: marked.has(i + 1) }}><i aria-hidden="true">{i + 1}</i>{line}{'\n'}</span>{/each}</code></pre>
       </figure>
       <figure aria-live="polite">
-        <figcaption><Badge variant={accepted ? 'success' : 'destructive'}>{accepted ? 'Accepted' : 'Refused'}{step.code ? ` · ${step.code}` : ''}</Badge></figcaption>
+        <figcaption><Badge variant={accepted ? 'success' : 'destructive'}>{verdicts[accepted ? 0 : 1]}{step.code ? ` · ${step.code}` : ''}</Badge></figcaption>
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <pre tabindex="0" aria-label="What the tool answered"><code>{step.output}</code></pre>
       </figure>
