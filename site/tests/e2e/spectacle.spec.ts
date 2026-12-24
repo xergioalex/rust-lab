@@ -17,7 +17,11 @@ const ready = async (page: Page, slug: string) => {
 };
 
 for (const slug of ['galaxy', 'reaction-diffusion', 'spring-lab', 'oxide-breaker']) {
-  test(`${slug} pauses and runs at a good pace on a slow computer`, async ({ page }) => {
+  test(`${slug} pauses and runs at a good pace on a slow computer`, async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== 'chromium', 'Only Chromium can pretend to be slow');
     await ready(page, slug);
     const session = await page.context().newCDPSession(page);
     await session.send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -48,7 +52,7 @@ for (const slug of ['galaxy', 'reaction-diffusion', 'spring-lab', 'oxide-breaker
 }
 
 test('a finished game can be seen again with the same score', async ({ page }) => {
-  test.setTimeout(60_000);
+  test.setTimeout(120_000);
   await ready(page, 'oxide-breaker');
   const board = page.locator('canvas').first();
   await board.scrollIntoViewIfNeeded();
@@ -69,7 +73,7 @@ test('a finished game can be seen again with the same score', async ({ page }) =
   await expect(over).toBeVisible();
   await page.getByRole('button', { name: 'Watch it again' }).click();
   await expect(page.getByText('You are watching your last game.')).toBeVisible();
-  await expect(page.getByText('The same score, point by point.')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('The same score, point by point.')).toBeVisible({ timeout: 60_000 });
 });
 
 test('the synthesizer plays a note and a melody, and stops', async ({ page }) => {

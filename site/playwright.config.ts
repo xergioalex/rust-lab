@@ -2,6 +2,13 @@ import { defineConfig } from '@playwright/test';
 
 const port = 4461;
 
+/** BROWSERS=chromium,firefox,webkit runs the same tests in the three families. */
+const browsers = (process.env.BROWSERS ?? 'chromium').split(',') as (
+  | 'chromium'
+  | 'firefox'
+  | 'webkit'
+)[];
+
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
@@ -9,11 +16,12 @@ export default defineConfig({
   workers: process.env.CI ? 2 : '60%',
   reporter: [['list']],
   use: { baseURL: `http://localhost:${port}`, screenshot: 'only-on-failure' },
-  projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
+  projects: browsers.map((name) => ({ name, use: { browserName: name } })),
   webServer: {
     // `--ignore-lock` keeps the server in the foreground, also when an agent runs the tests.
     command: `pnpm exec astro preview --port ${port} --ignore-lock`,
     port,
-    reuseExistingServer: false,
+    // SERVED=1: somebody else, outside the container of the browsers, serves the site.
+    reuseExistingServer: Boolean(process.env.SERVED),
   },
 });

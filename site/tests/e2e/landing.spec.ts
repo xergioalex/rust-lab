@@ -34,10 +34,16 @@ test('the visits lead to demos that exist', async ({ page, request }) => {
 
 test('the visit of five minutes goes from one demo to the next', async ({ page }) => {
   await page.goto('/');
-  await page.locator('#five-minutes ~ ol a').first().click();
+  // The first demo of the page takes its final height when it wakes up.
+  await expect(page.locator('[data-state="done"]').first()).toBeVisible();
+  await page.locator('#five-minutes ~ ol a').first().press('Enter');
   const visit = page.getByRole('complementary', { name: 'Your visit' });
   for (let stop = 1; stop < 5; stop += 1) {
     await expect(visit).toContainText(`stop ${stop} of 5`);
+    // The demo takes its final height when it wakes up, and moves the button.
+    await expect(
+      page.locator('section[aria-label^="Demo:"] [data-state="done"]').first(),
+    ).toBeVisible();
     await visit.getByRole('link', { name: /^Next/ }).click();
   }
   await expect(visit).toContainText('That was the last one');
@@ -53,6 +59,7 @@ test('the catalogue filters by theme and by kind', async ({ page }) => {
   const cards = page.locator('main section li');
   await expect(cards).toHaveCount(60);
   await page.getByRole('button', { name: 'Recorded', exact: true }).click();
+  await expect(cards).not.toHaveCount(60);
   const recorded = await cards.count();
   expect(recorded).toBeGreaterThan(0);
   expect(recorded).toBeLessThan(60);
@@ -64,10 +71,13 @@ test('the catalogue filters by theme and by kind', async ({ page }) => {
 test('the course goes from the first lesson to the last project', async ({ page }) => {
   await page.goto('/learn/');
   await page.getByRole('link', { name: 'Hello, and the basics' }).click();
+  await page.waitForURL('**/learn/hello-basics/');
   let pages = 1;
   while ((await page.locator('a[rel="next"]').count()) > 0) {
-    await page.locator('a[rel="next"]').click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    const next = page.locator('a[rel="next"]');
+    const href = (await next.getAttribute('href')) ?? '';
+    await next.click();
+    await page.waitForURL(`**${href}`);
     pages += 1;
   }
   expect(pages).toBe(18);

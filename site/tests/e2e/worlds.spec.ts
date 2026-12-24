@@ -12,7 +12,11 @@ const pixels = async (page: Page) =>
     .digest('hex');
 
 for (const slug of ['game-of-life', 'falling-sand', 'boids', 'ray-tracer']) {
-  test(`${slug} moves, pauses and runs at a good pace on a slow computer`, async ({ page }) => {
+  test(`${slug} moves, pauses and runs at a good pace on a slow computer`, async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== 'chromium', 'Only Chromium can pretend to be slow');
     await page.goto(`/demos/${slug}/`);
     await expect(page.locator('[data-state="done"]')).toBeVisible();
     const first = await pixels(page);

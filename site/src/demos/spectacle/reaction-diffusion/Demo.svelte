@@ -26,7 +26,7 @@ const config = $derived([1, skins[chosen]?.look ?? 0, chosen]);
 
 <div class="page">
   <Choices label="Skin" bind:value={skin} options={skins} />
-  <World {wasm} {still} {config} width={360} height={224} ahead={280} label="Spots that grow and divide until they fill the skin"
+  <World {wasm} {still} {config} width={360} height={224} ahead={120} label="Spots that grow and divide until they fill the skin"
     touch="Press to paint on the skin"
     input={({ pointer }) => [food / 1000, hunger / 1000, 16, pointer.down ? (tool === 'drop' ? 1 : -1) : 0, pointer.x, pointer.y]} />
   <Choices label="Your hand" bind:value={tool} options={tools} />

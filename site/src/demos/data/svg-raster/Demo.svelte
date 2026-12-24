@@ -98,9 +98,15 @@ $effect(() => {
     }
     different = (count * 400) / data.length;
   };
-  other.src = browser;
+  // Firefox does not know how large a drawing without a size is, so the copy to compare gets one.
+  const sized = /<svg[^>]*\swidth=/.test(svg)
+    ? svg
+    : svg.replace('<svg', `<svg width="${picture.width}" height="${picture.height}"`);
+  const copy = URL.createObjectURL(new Blob([sized], { type: 'image/svg+xml' }));
+  other.src = copy;
   return () => {
     current = false;
+    URL.revokeObjectURL(copy);
   };
 });
 $effect(() => () => program.close());
