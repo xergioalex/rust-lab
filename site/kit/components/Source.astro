@@ -5,10 +5,23 @@ import blood from '../grammars/blood.tmLanguage.json';
 
 interface Props {
   code: string;
-  lang: 'rust' | 'blood' | 'c' | 'cpp' | 'ts' | 'toml' | 'ansi' | 'sh' | 'json';
+  lang?: 'rust' | 'blood' | 'c' | 'cpp' | 'ts' | 'toml' | 'ansi' | 'sh' | 'json';
+  /** The language, when only the name of the file is known. */
+  file?: string;
   label?: string;
 }
-const { code, lang, label } = Astro.props;
+const BY_NAME = {
+  rs: 'rust',
+  blood: 'blood',
+  cpp: 'cpp',
+  c: 'c',
+  toml: 'toml',
+  sh: 'sh',
+  json: 'json',
+} as const;
+const { code, file, label } = Astro.props;
+const extension = file?.split('.').pop() as keyof typeof BY_NAME;
+const lang = Astro.props.lang ?? BY_NAME[extension] ?? 'sh';
 const language = lang === 'blood' ? ({ ...blood, name: 'blood' } as never) : lang;
 ---
 

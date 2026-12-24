@@ -34,7 +34,7 @@ const note = await getEntry('notes', id);
 if (!note) throw new Error(`${id} has no explanation`);
 const { Content } = await render(note);
 
-const folder = resolve(process.cwd(), '../demos', id);
+const folder = resolve(process.cwd(), brand.code.folder, id);
 const file = resolve(folder, brand.code.file);
 const [code, tests] = existsSync(file)
   ? readFileSync(file, 'utf8').split(brand.code.tests)
@@ -126,7 +126,7 @@ const jsonLd = [
             {files.map(({ file, source }) => (
               <details>
                 <summary><code>{file}</code></summary>
-                <Source code={source} lang={file.endsWith('.cpp') ? 'cpp' : brand.code.lang} label={file} />
+                <Source code={source} file={file} label={file} />
               </details>
             ))}
           </>
