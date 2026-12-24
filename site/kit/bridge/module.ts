@@ -160,5 +160,17 @@ async function compile(url: string): Promise<WebAssembly.Module> {
   if (typeof WebAssembly === 'undefined') throw new Error('This browser has no WebAssembly');
   const response = await fetch(url);
   if (!response.ok) throw new Error(`The module did not load (${response.status})`);
-  return WebAssembly.compile(await response.arrayBuffer());
+  const bytes = await response.arrayBuffer();
+  return WebAssembly.compile(packed(bytes) ? await unpack(bytes) : bytes);
+}
+
+/** Some servers unpack a `.gz` file on the way and some do not, so the first bytes decide. */
+function packed(bytes: ArrayBuffer): boolean {
+  const [first, second] = new Uint8Array(bytes, 0, Math.min(2, bytes.byteLength));
+  return first === 0x1f && second === 0x8b;
+}
+
+function unpack(bytes: ArrayBuffer): Promise<ArrayBuffer> {
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).arrayBuffer();
 }

@@ -1,1 +1,170 @@
-{}
+{
+  "hello-rust": {
+    "href": "https://blood.xergioalex.com/demos/hello-blood/",
+    "title": "Hello, Blood"
+  },
+  "fizzbuzz-match": {
+    "href": "https://blood.xergioalex.com/demos/fizzbuzz-match/",
+    "title": "FizzBuzz with match"
+  },
+  "shapes-enums": {
+    "href": "https://blood.xergioalex.com/demos/shapes-enums/",
+    "title": "Shapes as enums"
+  },
+  "option-result": {
+    "href": "https://blood.xergioalex.com/demos/option-result/",
+    "title": "Nothing is null"
+  },
+  "generics-traits": {
+    "href": "https://blood.xergioalex.com/demos/generics-traits/",
+    "title": "One function, many types"
+  },
+  "utf8-explorer": {
+    "href": "https://blood.xergioalex.com/demos/utf8-explorer/",
+    "title": "Text is bytes"
+  },
+  "checked-math": {
+    "href": "https://blood.xergioalex.com/demos/checked-math/",
+    "title": "Math that refuses to lie"
+  },
+  "moves": {
+    "href": "https://blood.xergioalex.com/demos/moves/",
+    "title": "Who owns this?"
+  },
+  "borrow-playground": {
+    "href": "https://blood.xergioalex.com/demos/borrow-playground/",
+    "title": "Borrow playground"
+  },
+  "longer-view": {
+    "href": "https://blood.xergioalex.com/demos/longer-view/",
+    "title": "A view of the longer one"
+  },
+  "field-borrows": {
+    "href": "https://blood.xergioalex.com/demos/field-borrows/",
+    "title": "Borrow a field, change its neighbor"
+  },
+  "typed-failures": {
+    "href": "https://blood.xergioalex.com/demos/typed-failures/",
+    "title": "Failures with names"
+  },
+  "refinement-types": {
+    "href": "https://blood.xergioalex.com/demos/refinement-types/",
+    "title": "Values that cannot be wrong"
+  },
+  "shrinking-bug": {
+    "href": "https://blood.xergioalex.com/demos/shrinking-bug/",
+    "title": "From huge to tiny"
+  },
+  "elevator-model": {
+    "href": "https://blood.xergioalex.com/demos/elevator-model/",
+    "title": "The elevator that must not open"
+  },
+  "river-crossing": {
+    "href": "https://blood.xergioalex.com/demos/river-crossing/",
+    "title": "Wolf, goat, cabbage"
+  },
+  "race-timeline": {
+    "href": "https://blood.xergioalex.com/demos/race-timeline/",
+    "title": "Who finishes first?"
+  },
+  "scoped-threads": {
+    "href": "https://blood.xergioalex.com/demos/scope-nursery/",
+    "title": "No task left behind"
+  },
+  "channel-pipeline": {
+    "href": "https://blood.xergioalex.com/demos/channel-pipeline/",
+    "title": "Factory line"
+  },
+  "parallel-scaling": {
+    "href": "https://blood.xergioalex.com/demos/parallel-scaling/",
+    "title": "How far do 8 threads go?"
+  },
+  "json-tree": {
+    "href": "https://blood.xergioalex.com/demos/derive-json/",
+    "title": "Code that writes JSON"
+  },
+  "csv-explorer": {
+    "href": "https://blood.xergioalex.com/demos/csv-explorer/",
+    "title": "CSV at full speed"
+  },
+  "regex-lab": {
+    "href": "https://blood.xergioalex.com/demos/regex-lab/",
+    "title": "Regex lab"
+  },
+  "diff-studio": {
+    "href": "https://blood.xergioalex.com/demos/diff-studio/",
+    "title": "Diff studio"
+  },
+  "markdown-live": {
+    "href": "https://blood.xergioalex.com/demos/markdown-live/",
+    "title": "Markdown, live"
+  },
+  "fuzzy-finder": {
+    "href": "https://blood.xergioalex.com/demos/fuzzy-finder/",
+    "title": "Fuzzy finder"
+  },
+  "svg-raster": {
+    "href": "https://blood.xergioalex.com/demos/svg-raster/",
+    "title": "SVG without a browser engine"
+  },
+  "image-darkroom": {
+    "href": "https://blood.xergioalex.com/demos/image-darkroom/",
+    "title": "Darkroom"
+  },
+  "compression-arena": {
+    "href": "https://blood.xergioalex.com/demos/compression-arena/",
+    "title": "Compression arena"
+  },
+  "sqlite-in-rust": {
+    "href": "https://blood.xergioalex.com/demos/sqlite-in-blood/",
+    "title": "A SQLite written in Blood"
+  },
+  "sketches": {
+    "href": "https://blood.xergioalex.com/demos/sketches/",
+    "title": "Counting without remembering"
+  },
+  "mandelbrot": {
+    "href": "https://blood.xergioalex.com/demos/mandelbrot/",
+    "title": "Infinite zoom"
+  },
+  "game-of-life": {
+    "href": "https://blood.xergioalex.com/demos/game-of-life/",
+    "title": "A million cells"
+  },
+  "falling-sand": {
+    "href": "https://blood.xergioalex.com/demos/falling-sand/",
+    "title": "Falling sand"
+  },
+  "boids": {
+    "href": "https://blood.xergioalex.com/demos/boids/",
+    "title": "Ten thousand birds"
+  },
+  "ray-tracer": {
+    "href": "https://blood.xergioalex.com/demos/ray-tracer/",
+    "title": "Weekend ray tracer"
+  },
+  "galaxy": {
+    "href": "https://blood.xergioalex.com/demos/galaxy/",
+    "title": "Two galaxies collide"
+  },
+  "reaction-diffusion": {
+    "href": "https://blood.xergioalex.com/demos/reaction-diffusion/",
+    "title": "How the leopard got its spots"
+  },
+  "synth": {
+    "href": "https://blood.xergioalex.com/demos/synth/",
+    "title": "A synthesizer in Blood"
+  },
+  "spring-lab": {
+    "href": "https://blood.xergioalex.com/demos/spring-lab/",
+    "title": "Springs you can feel"
+  },
+  "oxide-breaker": {
+    "href": "https://blood.xergioalex.com/demos/blood-breaker/",
+    "title": "Blood Breaker"
+  },
+  "duel": {
+    "href": "https://blood.xergioalex.com/demos/duel/",
+    "title": "Blood vs JavaScript"
+  }
+}

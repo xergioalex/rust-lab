@@ -25,4 +25,6 @@ export interface ModuleInfo {
   gzip: number;
   sha256: string;
   toolchain: string;
+  /** Too big for one file of most hosts, so it is stored as `.wasm.gz`. */
+  packed?: boolean;
 }
