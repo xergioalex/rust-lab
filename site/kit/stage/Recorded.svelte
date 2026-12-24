@@ -22,7 +22,7 @@ const accepted = $derived(step?.expect === 'accepted');
 const marked = $derived.by(() => {
   const lines = new Set<number>();
   if (!step || accepted) return lines;
-  const name = step.file.replace(/[.]/g, '\\.');
+  const name = (step.file.split('/').at(-1) ?? '').replace(/[.]/g, '\\.');
   for (const [, line] of step.output.matchAll(new RegExp(`${name}:(\\d+)`, 'g')))
     lines.add(Number(line));
   return lines;
