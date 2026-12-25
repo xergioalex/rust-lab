@@ -44,7 +44,9 @@ for (let part = 0; part < PARTS; part += 1) {
       await page.goto(path);
       for (const demo of await page.locator('section[aria-label^="Demo:"]').all()) {
         await demo.scrollIntoViewIfNeeded();
-        await expect(demo.locator('[data-state="done"]').first(), path).toBeVisible();
+        await expect(demo.locator('[data-state="done"]').first(), path).toBeVisible({
+          timeout: 15_000,
+        });
       }
       // The other controls answer when the page has woken up.
       await expect(page.locator('astro-island[ssr]:not([client="visible"])')).toHaveCount(0);

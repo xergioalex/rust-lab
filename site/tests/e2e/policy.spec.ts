@@ -31,6 +31,8 @@ async function naked(page: Page): Promise<string[]> {
 
 for (let part = 0; part < 6; part += 1) {
   test(`every page works with the real security policy, part ${part + 1}`, async ({ page }) => {
+    // It looks at the policy and not at the speed: a browser that paints without a card is slow.
+    test.setTimeout(60_000);
     if (!policy) throw new Error('There is no policy');
     const refused: string[] = [];
     page.on('console', (message) => {
@@ -51,7 +53,9 @@ for (let part = 0; part < 6; part += 1) {
       const demo = page.locator('section[aria-label^="Demo:"]').first();
       if ((await demo.count()) > 0) {
         await demo.scrollIntoViewIfNeeded();
-        await expect(demo.locator('[data-state="done"]').first(), path).toBeVisible();
+        await expect(demo.locator('[data-state="done"]').first(), path).toBeVisible({
+          timeout: 15_000,
+        });
       }
       expect(await naked(page), path).toEqual([]);
     }

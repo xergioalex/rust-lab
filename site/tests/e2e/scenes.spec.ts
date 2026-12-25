@@ -122,3 +122,23 @@ test('nobody is left out: names, contrast and keyboard', async ({ page }) => {
   }
   await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();
 });
+
+test('a lost graphics card is explained', async ({ page }) => {
+  await page.goto('/scenes/memory/');
+  await expect(page.locator('canvas.ready')).toBeVisible({ timeout: 30_000 });
+  await page.locator('canvas').evaluate((canvas: HTMLCanvasElement) => {
+    canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext();
+  });
+  await expect(page.locator('.problem')).toContainText('Reload the page');
+});
+
+test('below the scene, the keys belong to the reader', async ({ page }) => {
+  await page.goto('/scenes/memory/');
+  await expect(page.locator('canvas.ready')).toBeVisible({ timeout: 30_000 });
+  await page.locator('#how').scrollIntoViewIfNeeded();
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press(' ');
+  await expect(page.locator('.view').getByRole('button', { name: 'Pause' })).toHaveCount(1);
+  expect(new URL(page.url()).pathname).toBe('/scenes/memory/');
+});

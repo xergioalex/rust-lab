@@ -117,7 +117,7 @@ onMount(() => {
   };
   const draw = (stamp: number) => {
     handle = 0;
-    if (!alive || !scene) return;
+    if (!alive || !scene || problem) return;
     const dt = Math.min(0.05, Math.max(0.001, (stamp - last) / 1000 || 0.016));
     const late = stamp - last;
     last = stamp;
@@ -172,6 +172,8 @@ onMount(() => {
   });
   const key = (event: KeyboardEvent) => {
     if (bare || event.ctrlKey || event.metaKey || event.altKey) return;
+    // Who reads the explanation below wants to scroll with these keys.
+    if (canvas.getBoundingClientRect().bottom < innerHeight / 2) return;
     if ((event.target as HTMLElement).closest('input, button, a, [role="slider"], [role="radio"]'))
       return;
     if (event.key === ' ') {
@@ -185,6 +187,11 @@ onMount(() => {
     else if (event.key === 'ArrowLeft' && previous) location.href = previous;
   };
   addEventListener('keydown', key);
+  // A browser can take the graphics card away, and then the picture would stay black.
+  const lost = () => {
+    if (alive) problem = 'The browser took the graphics card away. Reload the page to start again.';
+  };
+  canvas.addEventListener('webglcontextlost', lost);
 
   (async () => {
     try {
@@ -220,7 +227,7 @@ onMount(() => {
 <div class={['theatre', { bare }]}>
   <canvas bind:this={canvas} class={{ ready }} aria-label={`Interactive scene. ${hint}`}></canvas>
   {#if problem}
-    <div class="problem"><Text weight="semibold">This scene could not start.</Text><Text size="sm" tone="muted">{problem}</Text></div>
+    <div class="problem"><Text weight="semibold">This scene stopped.</Text><Text size="sm" tone="muted">{problem}</Text></div>
   {/if}
   {#if !bare}
     {#if ready && !touched}<p class={['hint', { off: hidden }]}>{hint}</p>{/if}

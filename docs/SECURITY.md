@@ -11,6 +11,9 @@ accounts, no forms that send anything, no analytics and no cookies.
   the page or your files.
 - A worker that does not finish is cut after a few seconds, and after a crash the next run starts
   with clean memory.
+- The big scenes run in the page and not in a worker, because they paint. Their modules have no
+  `imports` either. The page writes your word in their memory, with a limit of letters, and what
+  comes back are numbers for the graphics card, never HTML.
 - One kind of answer enters the page as HTML: the one of “Markdown, live”. The program turns hostile
   text into plain text, and its tests hold the attacks. The second wall is the policy of the site
   (`Content-Security-Policy`), which does not run scripts written inside the page.

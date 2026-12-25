@@ -16,7 +16,11 @@ export default defineConfig({
   workers: process.env.CI ? 2 : '60%',
   reporter: [['list']],
   use: { baseURL: `http://localhost:${port}`, screenshot: 'only-on-failure' },
-  projects: browsers.map((name) => ({ name, use: { browserName: name } })),
+  projects: browsers.map((name) => ({
+    name,
+    // Without a window, Firefox has no WebGL 2. In a machine without a screen, use xvfb-run.
+    use: { browserName: name, headless: name !== 'firefox' },
+  })),
   webServer: {
     // `--ignore-lock` keeps the server in the foreground, also when an agent runs the tests.
     command: `pnpm exec astro preview --port ${port} --ignore-lock`,
