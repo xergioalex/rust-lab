@@ -34,7 +34,11 @@ export function compileBrand(document) {
   }
   const [standard, highContrast] = outputs.map(([, output]) => output);
   return [
-    emitCss(standard, { selector: ':root', dark: 'attribute' }),
+    // A room is always dark, whatever the visitor prefers for the rest of the site.
+    emitCss(standard, { selector: ':root', dark: 'attribute' }).replace(
+      ':root[data-tx-mode="dark"] {',
+      ':root[data-tx-mode="dark"],\n:root.room.room,\n.lab-room {',
+    ),
     emitCss(highContrast, {
       selector: ':root[data-tx-mode="high-contrast"]',
       modes: ['light'],

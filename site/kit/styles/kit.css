@@ -110,3 +110,12 @@ main {
   object-fit: cover;
   object-position: left top;
 }
+
+/* A scene is a dark room: its page has no header, no footer and no light mode. */
+html.room,
+html.room body,
+.lab-room {
+  --room: var(--tx-canvas);
+  color: var(--tx-foreground);
+  background: var(--room);
+}

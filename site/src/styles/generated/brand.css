@@ -312,7 +312,9 @@
   --tx-z-top: 70;
 }
 
-:root[data-tx-mode="dark"] {
+:root[data-tx-mode="dark"],
+:root.room.room,
+.lab-room {
   --tx-accent: #3e1b0f;
   --tx-accent-active: #220500;
   --tx-accent-disabled: #1d1310;

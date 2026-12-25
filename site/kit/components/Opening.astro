@@ -1,0 +1,58 @@
+---
+/** The first screen: a scene that is already moving, and the title over it. */
+import { Button } from 'texuli/button';
+import { scenes } from '@/scenes/index.ts';
+import Theatre from '../theatre/Theatre.svelte';
+
+interface Props {
+  slug: string;
+  title: string;
+}
+const { slug, title } = Astro.props;
+const first = scenes.find((scene) => scene.slug === slug) ?? scenes[0];
+---
+
+<section class="stage lab-room">
+  <Theatre client:load bare slug={slug} hint={first?.hint ?? ''} />
+  <div class="title">
+    <h1>{title}</h1>
+    <p><slot /></p>
+    <div class="doors">
+      <Button size="lg" href={`/scenes/${slug}/`}>Go inside</Button>
+      <Button size="lg" variant="outline" href="#scenes">See the scenes</Button>
+    </div>
+  </div>
+</section>
+<section id="scenes" class="grid lab-room" aria-label="The scenes">
+  <ul data-own>
+    {scenes.map((scene) => (
+      <li>
+        <a href={`/scenes/${scene.slug}/`}>
+          <img src={`/posters/${scene.slug}.jpg`} width="1600" height="900" alt="" loading="lazy" />
+          <span><strong>{scene.title}</strong>{scene.line}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .stage { position: relative; block-size: calc(100svh - 3.6rem); min-block-size: 34rem; color: var(--tx-foreground); }
+  .title { position: absolute; inset-inline: 0; inset-block-end: 0; padding: 8rem 1.5rem 3.5rem; text-align: center; pointer-events: none; background: linear-gradient(transparent, color-mix(in srgb, var(--room) 90%, transparent)); }
+  .title :global(a) { pointer-events: auto; }
+  h1 { font-size: clamp(2.3rem, 6.4vw, 4.8rem); line-height: 1.02; letter-spacing: -0.035em; margin: 0 auto; max-inline-size: 17ch; text-wrap: balance; }
+  .title p { font-size: clamp(1.05rem, 2vw, 1.3rem); margin: 1rem auto 1.5rem; max-inline-size: 44ch; text-wrap: balance; }
+  .doors { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .grid { background: var(--room); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); }
+  li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  li a { color: var(--tx-foreground); position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; text-decoration: none; }
+  li:first-child:nth-last-child(odd) a { aspect-ratio: 21 / 9; }
+  img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; transition: transform 0.6s; }
+  a:hover img { transform: scale(1.03); }
+  a:focus-visible { outline: 3px solid var(--tx-foreground); outline-offset: -6px; }
+  li span { position: absolute; inset-inline: 0; inset-block-end: 0; padding: 5rem 1.5rem 1.3rem; background: linear-gradient(transparent, color-mix(in srgb, var(--room) 90%, transparent)); }
+  li strong { display: block; font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -0.02em; }
+  @media (max-width: 700px) { ul { grid-template-columns: 1fr; } li:first-child:nth-last-child(odd) a { aspect-ratio: 16 / 9; } }
+  @media (prefers-reduced-motion: reduce) { img { transition: none; } }
+</style>

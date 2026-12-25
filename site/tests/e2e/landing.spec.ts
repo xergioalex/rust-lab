@@ -14,6 +14,7 @@ test('the first page answers, and lets you steal a password', async ({ page }) =
   expect(words).toBeGreaterThanOrEqual(40);
   expect(words).toBeLessThanOrEqual(60);
   const scene = page.getByRole('region', { name: 'Demo: Crime scene' });
+  await scene.scrollIntoViewIfNeeded();
   await scene.getByRole('slider').focus();
   await page.keyboard.press('End');
   await expect(page.locator('.answer')).toContainText('password=');
@@ -34,6 +35,7 @@ test('the visits lead to demos that exist', async ({ page, request }) => {
 
 test('the visit of five minutes goes from one demo to the next', async ({ page }) => {
   await page.goto('/');
+  await page.locator('section[aria-label^="Demo:"]').first().scrollIntoViewIfNeeded();
   // The first demo of the page takes its final height when it wakes up.
   await expect(page.locator('[data-state="done"]').first()).toBeVisible();
   await page.locator('#five-minutes ~ ol a').first().press('Enter');

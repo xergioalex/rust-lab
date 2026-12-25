@@ -105,6 +105,8 @@ try {
         picture = await page.screenshot({ type: 'jpeg', quality: 78, clip, fullPage: true });
         writeFileSync(resolve(site, `public/previews/${ogName(path).slice(6)}.jpg`), picture);
       }
+      const poster = path.match(/^\/scenes\/(.+)\/$/)?.[1];
+      if (poster) picture = readFileSync(resolve(site, `public/posters/${poster}.jpg`));
       await canvas.setContent(card(title, idea, picture));
       await canvas.evaluate(() => document.fonts.ready);
       const image = await canvas.screenshot({ type: 'jpeg', quality: 82 });

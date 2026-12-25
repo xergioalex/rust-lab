@@ -3,6 +3,7 @@ import type { APIRoute } from 'astro';
 import { brand } from '@/brand.ts';
 import search from '@/data/search.json';
 import { lessons, projects } from '@/lessons.ts';
+import { scenes } from '@/scenes/index.ts';
 
 const link = (title: string, path: string, idea: string) =>
   `- [${title}](${brand.site}${path.replace(/\/$/, '')}.md): ${idea}`;
@@ -35,6 +36,12 @@ It is not the reference of the language: for that, use https://doc.rust-lang.org
 - [Home](${brand.site}/index.md): ${about('/')}
 ${link('When not to use Rust', '/when-not-to-use-rust/', about('/when-not-to-use-rust/'))}
 ${link('Sources', '/sources/', about('/sources/'))}
+
+## Scenes
+
+Full-screen scenes that a person can touch. Each one makes one idea visible.
+
+${scenes.map((scene) => link(scene.title, `/scenes/${scene.slug}/`, scene.line)).join('\n')}
 
 ${byWing
   .map(

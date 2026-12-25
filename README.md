@@ -3,6 +3,9 @@
 Why is everyone rewriting things in Rust? This lab lets you touch the answer, and then
 teaches you to write it.
 
+- **Six scenes** that fill the screen: a city that rewrites itself, a wall of memory that you can break,
+  a data race with thousands of workers, a flock of starlings, a garbage collector and all of Don Quixote.
+  Their engines are Rust without libraries.
 - **A website** with <!-- count -->60<!-- /count --> small demos in Rust: real modules in your browser, or recordings of the
   real compiler. Each one has one idea, its code and an exercise to break it.
 - **A course** with 15 lessons and three projects, with **zero third-party dependencies**:
@@ -47,6 +50,7 @@ Makefile              run / test / lint / fmt shortcuts
 src/NN_name/          lessons 01–15, one crate each
 projects/             mini-projects that combine the lessons
 demos/                Rust demos for the website, compiled to WebAssembly
+scenes/               the engines of the six scenes, compiled to WebAssembly
 site/                 the website (Astro, Svelte and Texuli)
 ```
 

@@ -1,0 +1,59 @@
+---
+import { Button } from 'texuli/button';
+import { Link } from 'texuli/typography';
+import { brand } from '@/brand.ts';
+import { type SceneInfo, scenes } from '@/scenes/index.ts';
+import { breadcrumbs, resource } from '../agents/schema.ts';
+import Base from '../layouts/Base.astro';
+import Theatre from '../theatre/Theatre.svelte';
+
+interface Props {
+  scene: SceneInfo;
+}
+const { scene } = Astro.props;
+const k = scenes.indexOf(scene);
+const next = scenes[(k + 1) % scenes.length] ?? scene;
+const previous = scenes[(k + scenes.length - 1) % scenes.length] ?? scene;
+const path = `/scenes/${scene.slug}/`;
+const jsonLd = [
+  resource(scene.title, scene.line, path, 'Interactive scene'),
+  breadcrumbs([[scene.title, path]]),
+];
+---
+
+<Base room jsonLd={jsonLd}>
+  <div class="stage">
+    <Theatre client:load slug={scene.slug} hint={scene.hint} music={scene.music} previous={`/scenes/${previous.slug}/`} next={`/scenes/${next.slug}/`} />
+    <div class="top">
+      <Button size="sm" variant="ghost" href="/" aria-label={`${brand.name}, home`}>←</Button>
+      <h1>{scene.title}</h1>
+      <span class="how"><Button size="sm" variant="ghost" href="#how">How it works</Button></span>
+      <Button size="sm" variant="outline" href={`/scenes/${next.slug}/`} aria-label={`Next: ${next.title}`}>Next<span class="how">: {next.title}</span></Button>
+    </div>
+  </div>
+  <section id="how" data-own>
+    <h2>{scene.line}</h2>
+    {scene.how.map((text) => <p>{text}</p>)}
+    <p>
+      <Link href={`${brand.repository}/tree/main/${scene.source}`}>Read the engine, in {brand.language}</Link>.
+      To touch the idea slowly: {scene.demos.map(({ href, title }, i) => <Fragment>{i > 0 && ', '}<Link href={href}>{title}</Link></Fragment>)}.
+    </p>
+    <p class="who">
+      <Link href="/">{brand.name}</Link> is an unofficial project by <Link href={brand.author.url}>{brand.author.name}</Link>. {brand.notice}
+    </p>
+  </section>
+</Base>
+
+<style>
+  .stage { position: relative; block-size: 100svh; min-block-size: 34rem; }
+  .top { position: absolute; z-index: 2; inset-block-start: 0.7rem; inset-inline-start: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; max-inline-size: calc(100% - 19rem); }
+  h1 { font-size: 1.1rem; margin: 0 0.5rem 0 0; color: var(--tx-foreground); text-shadow: 0 0 0.6rem var(--room); }
+  section { max-inline-size: 62ch; margin: 0 auto; padding: 5rem 1.25rem 7rem; font-size: 1.1rem; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.15; text-wrap: balance; }
+  .who { color: var(--tx-muted-foreground); font-size: 0.95rem; }
+  @media (max-width: 700px) {
+    .how { display: none; }
+    .top { flex-wrap: nowrap; max-inline-size: calc(100% - 9.5rem); }
+    h1 { font-size: 0.95rem; margin: 0; line-height: 1.15; }
+  }
+</style>

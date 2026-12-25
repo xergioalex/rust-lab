@@ -330,5 +330,29 @@
   "/learn/projects/chat/": {
     "title": "Rust project: a TCP chat server and client with threads",
     "description": "Build a chat room in Rust without libraries: a server, several clients, threads, channels and a shared list of people. With all its code, ready to run."
+  },
+  "/scenes/fever/": {
+    "title": "A city that rewrites itself in Rust, live in your browser",
+    "description": "Touch one building and watch the rewrite pass from neighbor to neighbor through a night city of thousands of programs. The engine is Rust, in your browser."
+  },
+  "/scenes/memory/": {
+    "title": "Write outside your memory: a buffer overflow you can touch",
+    "description": "Drag out of your box and break the bytes of your neighbors, as in C. Then let Rust check each write and see how the same mistake stops at the wall."
+  },
+  "/scenes/hands/": {
+    "title": "A data race with 20,000 workers who build one word",
+    "description": "Thousands of workers build your word. Without a rule they leave holes and the counter lies. With one owner at a time, the word is complete. A live data race."
+  },
+  "/scenes/flock/": {
+    "title": "24,000 birds without a leader: a murmuration in Rust",
+    "description": "Fly as the hawk through a sunset with 24,000 starlings. Each one looks at seven neighbors, and the rule of many readers or one writer draws the whole sky."
+  },
+  "/scenes/vacuum/": {
+    "title": "Garbage collection against ownership, drawn with real things",
+    "description": "Throw thousands of things and choose who cleans: a vacuum that stops the world, or each owner when they leave. See why Rust does not need a garbage collector."
+  },
+  "/scenes/book/": {
+    "title": "Search all of Don Quixote while you write, in Rust",
+    "description": "Write a word and find it in the two million letters of Don Quixote before you blink. Then get closer, from the whole book to one line that you can read."
   }
 }

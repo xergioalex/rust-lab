@@ -81,6 +81,8 @@ Run them from `site/`. Docker is needed: every committed `.wasm` file comes from
 ```bash
 node scripts/build-demos.mjs hello-rust     # build one demo, or a whole wing
 node scripts/build-demos.mjs --check        # rebuild all and compare byte for byte
+node scripts/build-scenes.mjs [--check]     # the engines of the full-screen scenes (../scenes)
+node scripts/posters.mjs [scene]            # photograph the scenes; needs `pnpm preview --port 4460`
 node scripts/record.mjs ownership/moves     # record the real tools for a demo without a module
 node scripts/verify-wing.mjs hello 8        # is the wing complete?
 pnpm verify:catalog                         # the 60 demos, and does each module rebuild byte for byte?

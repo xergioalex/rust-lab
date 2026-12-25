@@ -34,6 +34,9 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: test
         run: cargo test --workspace
+      - name: Test the engines of the scenes
+        working-directory: scenes
+        run: cargo test --target x86_64-unknown-linux-gnu
 
   site:
     runs-on: ubuntu-latest

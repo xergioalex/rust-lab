@@ -48,6 +48,9 @@ for (let part = 0; part < PARTS; part += 1) {
       }
       // The other controls answer when the page has woken up.
       await expect(page.locator('astro-island[ssr]:not([client="visible"])')).toHaveCount(0);
+      // A scene brings its controls when its engine is ready.
+      if ((await page.locator('.theatre').count()) > 0)
+        await expect(page.locator('canvas.ready')).toBeVisible({ timeout: 20_000 });
       const hidden: string[] = [];
       for (let stops = 0; stops < 500; stops += 1) {
         await page.keyboard.press('Tab');

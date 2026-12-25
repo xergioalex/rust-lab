@@ -1,0 +1,10 @@
+---
+import ScenePage from '@kit/pages/ScenePage.astro';
+import { scenes } from '@/scenes/index.ts';
+
+export const getStaticPaths = () =>
+  scenes.map((scene) => ({ params: { scene: scene.slug }, props: { scene } }));
+const { scene } = Astro.props;
+---
+
+<ScenePage scene={scene} />

@@ -56,6 +56,10 @@ The interface is made with [Texuli](https://texuli.com), [Astro](https://astro.b
 [Svelte](https://svelte.dev). The letters are [Inter](https://rsms.me/inter/) and
 [JetBrains Mono](https://www.jetbrains.com/lp/mono/), both with the SIL Open Font License 1.1.
 
+The text of *Don Quijote* is in the public domain and comes from
+[Project Gutenberg](https://www.gutenberg.org/ebooks/2000). The sounds of the scenes were made
+with a generative model, and they are part of this repository.
+
 | Library | License | Source |
 |---|---|---|
 ${libraries.map(([name, license, source]) => `| ${name} | ${cell(license)} | ${source} |`).join('\n')}

@@ -3,6 +3,7 @@ import { author, website } from '@kit/agents/schema.ts';
 import DemoCards from '@kit/components/DemoCards.astro';
 import Fact from '@kit/components/Fact.astro';
 import LiveDemo from '@kit/components/LiveDemo.astro';
+import Opening from '@kit/components/Opening.astro';
 import Base from '@kit/layouts/Base.astro';
 import { byWing, demos } from '@kit/registry.ts';
 import { Button } from 'texuli/button';
@@ -26,14 +27,13 @@ const jsonLd = [
 ];
 ---
 
-<Base jsonLd={jsonLd}>
+<Base jsonLd={jsonLd} night>
+  <Opening slug="fever" title="Why is everyone rewriting things in Rust?">
+    Six scenes to feel the answer before you read it. The engines are Rust, and they run in this page.
+  </Opening>
   <div class="lab-wrap">
-    <section class="hero">
-      <Heading level={1} size="display" responsive tracking="tight">Why is everyone rewriting things in Rust?</Heading>
-      <Text size="lg" tone="muted">
-        Steal a password, race your browser, make two galaxies crash. Here are <span data-own>{demos.length}</span> experiments
-        that run in this page, to feel the answer before you read it.
-      </Text>
+    <section class="more">
+      <Text size="lg">Behind each scene there is a real idea. These <span data-own>{demos.length}</span> small experiments let you take it apart, with its code.</Text>
       <div class="actions">
         <Button size="lg" href="#five-minutes">I have five minutes</Button>
         <Button size="lg" variant="outline" href="/demos/">See all the demos</Button>
@@ -237,7 +237,7 @@ const jsonLd = [
   section :global(h2) { margin-block-end: 0.75rem; }
   .lab-read { display: grid; gap: 1rem; }
   .lab-read :global(h2) { margin-block-end: 0; }
-  .hero { padding-block: clamp(2.5rem, 8vw, 5rem) 1.5rem; display: grid; gap: 1.25rem; max-inline-size: 48rem; }
+  .more { display: grid; gap: 1.25rem; max-inline-size: 48rem; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .live { margin-block-start: 1.25rem; }
   .story { display: grid; gap: 1rem; }

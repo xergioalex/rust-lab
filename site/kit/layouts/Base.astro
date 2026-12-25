@@ -17,8 +17,12 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   /** The page for addresses that do not exist: it has no place in a search engine. */
   lost?: boolean;
+  /** A scene takes the whole screen: dark, and without the header and the footer. */
+  room?: boolean;
+  /** The page begins with a scene, so the header is dark too. */
+  night?: boolean;
 }
-const { type = 'website', jsonLd = [], lost = false } = Astro.props;
+const { type = 'website', jsonLd = [], lost = false, room = false, night = false } = Astro.props;
 const path = Astro.url.pathname;
 const found = (search as Record<string, { title: string; description: string }>)[path];
 if (!found && !lost) throw new Error(`${path} has no title for search engines in search.json`);
@@ -29,7 +33,7 @@ const here = (path: string) => (Astro.url.pathname.startsWith(path) ? 'page' : u
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={{ room }}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -63,7 +67,7 @@ const here = (path: string) => (Astro.url.pathname.startsWith(path) ? 'page' : u
   </head>
   <body>
     <a class="lab-skip" href="#content">Skip to content</a>
-    <header>
+    {!room && <header class:list={{ 'lab-room': night }}>
       <div class="lab-wrap bar">
         <a class="name" href="/"><slot name="mark" /><strong>{brand.name}</strong></a>
         <nav aria-label="Main">
@@ -75,9 +79,9 @@ const here = (path: string) => (Astro.url.pathname.startsWith(path) ? 'page' : u
         </nav>
         <AppearanceSwitcher client:idle namespace={brand.namespace} size="sm" />
       </div>
-    </header>
+    </header>}
     <main id="content" tabindex="-1"><slot /></main>
-    <footer>
+    {!room && <footer>
         <div class="lab-wrap foot">
           <Text size="sm" tone="muted">
             {brand.name} is an unofficial project by <Link href={brand.author.url}>{brand.author.name}</Link>. {brand.notice}
@@ -87,7 +91,7 @@ const here = (path: string) => (Astro.url.pathname.startsWith(path) ? 'page' : u
             <Link href="/sources/">Sources</Link> and <Link href="/licenses.txt">licenses</Link>.
           </Text>
         </div>
-    </footer>
+    </footer>}
   </body>
 </html>
 

@@ -9,6 +9,7 @@ const CONTRACT = [
   'wings.ts',
   'visits.ts',
   'lessons.ts',
+  'scenes/index.ts',
   'data/facts.json',
   'data/search.json',
   'data/twins.json',
