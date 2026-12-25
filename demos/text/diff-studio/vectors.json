@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "one word",
+      "input": "the cat\nsleeps\n\u001ethe dog\nsleeps\n",
+      "output": "{\"similarity\":0.5,\"lines\":[{\"sign\":\"-\",\"parts\":[[false,\"the \"],[true,\"cat\"],[false,\"\"]]},{\"sign\":\"+\",\"parts\":[[false,\"the \"],[true,\"dog\"],[false,\"\"]]},{\"sign\":\" \",\"parts\":[[false,\"sleeps\"]]}],\"patch\":\"--- before\\n+++ after\\n@@ -1,2 +1,2 @@\\n-the cat\\n+the dog\\n sleeps\\n\"}"
+    },
+    {
+      "name": "equal",
+      "input": "a\n\u001ea\n",
+      "output": "{\"similarity\":1.0,\"lines\":[{\"sign\":\" \",\"parts\":[[false,\"a\"]]}],\"patch\":\"\"}"
+    },
+    {
+      "name": "new text",
+      "input": "\u001ehello\n",
+      "output": "{\"similarity\":0.0,\"lines\":[{\"sign\":\"+\",\"parts\":[[false,\"hello\"]]}],\"patch\":\"--- before\\n+++ after\\n@@ -0,0 +1 @@\\n+hello\\n\"}"
+    }
+  ]
+}

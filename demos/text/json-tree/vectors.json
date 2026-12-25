@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "good",
+      "input": "{\n  \"name\": \"Arepa\",\n  \"servings\": 4,\n  \"difficulty\": \"easy\",\n  \"ingredients\": [{ \"name\": \"corn\", \"grams\": 250 }]\n}",
+      "output": "{\"value\":\"Recipe {\\n    name: \\\"Arepa\\\",\\n    servings: 4,\\n    difficulty: Easy,\\n    ingredients: [\\n        Ingredient {\\n            name: \\\"corn\\\",\\n            grams: 250.0,\\n            optional: false,\\n        },\\n    ],\\n    notes: None,\\n}\"}"
+    },
+    {
+      "name": "too many",
+      "input": "{\n  \"name\": \"Arepa\",\n  \"servings\": 400,\n  \"difficulty\": \"easy\",\n  \"ingredients\": [{ \"name\": \"corn\", \"grams\": 250 }]\n}",
+      "output": "{\"error\":{\"line\":3,\"column\":17,\"message\":\"invalid value: integer `400`, expected u8 at line 3 column 17\"}}"
+    },
+    {
+      "name": "unknown word",
+      "input": "{\n  \"name\": \"Arepa\",\n  \"servings\": 4,\n  \"difficulty\": \"deadly\",\n  \"ingredients\": [{ \"name\": \"corn\", \"grams\": 250 }]\n}",
+      "output": "{\"error\":{\"line\":4,\"column\":24,\"message\":\"unknown variant `deadly`, expected one of `easy`, `medium`, `hard` at line 4 column 24\"}}"
+    },
+    {
+      "name": "cut",
+      "input": "{\n  \"name\": \"Arepa\",\n  \"servings\": 4,\n  ",
+      "output": "{\"error\":{\"line\":4,\"column\":2,\"message\":\"EOF while parsing a value at line 4 column 2\"}}"
+    }
+  ]
+}

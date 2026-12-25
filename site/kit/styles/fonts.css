@@ -1,0 +1,8 @@
+/* Served from this site: no request to anybody else. Each alphabet loads only if a page uses it. */
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+/* Code shows the characters that you type: `->` has to look like two of them. */
+:root {
+  font-variant-ligatures: common-ligatures no-contextual;
+}

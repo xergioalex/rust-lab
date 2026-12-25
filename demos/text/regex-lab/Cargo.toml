@@ -1,0 +1,15 @@
+[package]
+name = "regex-lab"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+labkit = { path = "../../labkit" }
+regex = "=1.13.2"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"

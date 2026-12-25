@@ -1,0 +1,50 @@
+{
+  "steps": [
+    {
+      "id": "original",
+      "title": "Look, then change",
+      "file": "src/original.rs",
+      "command": "rustc --edition 2024 --color never src/original.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted"
+    },
+    {
+      "id": "late",
+      "title": "Change, then look",
+      "file": "src/use_after_push.rs",
+      "command": "rustc --edition 2024 --color never src/use_after_push.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0502"
+    },
+    {
+      "id": "two",
+      "title": "Two people edit at once",
+      "file": "src/two_editors.rs",
+      "command": "rustc --edition 2024 --color never src/two_editors.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0499"
+    },
+    {
+      "id": "given",
+      "title": "Give the list away",
+      "file": "src/given_away.rs",
+      "command": "rustc --edition 2024 --color never src/given_away.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0382"
+    },
+    {
+      "id": "lent",
+      "title": "Lend the list",
+      "file": "src/lent.rs",
+      "command": "rustc --edition 2024 --color never src/lent.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted"
+    },
+    {
+      "id": "fixed",
+      "title": "Change a fixed list",
+      "file": "src/not_mut.rs",
+      "command": "rustc --edition 2024 --color never src/not_mut.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0596"
+    }
+  ]
+}

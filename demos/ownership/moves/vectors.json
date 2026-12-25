@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "input": "",
+      "output": "guitar empty empty\n1 0"
+    },
+    {
+      "name": "move 0 1",
+      "input": "move 0 1",
+      "output": "empty guitar empty\n1 0"
+    },
+    {
+      "name": "clone 0 2 / move 0 1",
+      "input": "clone 0 2\nmove 0 1",
+      "output": "empty guitar guitar\n2 0"
+    },
+    {
+      "name": "drop 0 / drop 0",
+      "input": "drop 0\ndrop 0",
+      "output": "empty empty empty\n1 1"
+    },
+    {
+      "name": "clone 0 1 / move 0 1",
+      "input": "clone 0 1\nmove 0 1",
+      "output": "empty guitar empty\n2 1"
+    }
+  ]
+}

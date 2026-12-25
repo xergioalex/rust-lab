@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "check",
+      "input": "check\nimport os\ndef f(x=[]):\n    return x == None\n",
+      "output": "1\t1\tI001\tfix\tImport block is un-sorted or un-formatted\n1\t8\tF401\tfix\t`os` imported but unused\n2\t9\tB006\t\tDo not use mutable data structures for parameter defaults"
+    },
+    {
+      "name": "fix",
+      "input": "fix\nimport os\nprint('ñ')\n",
+      "output": "print('ñ')\n"
+    },
+    {
+      "name": "broken",
+      "input": "check\ndef (:",
+      "output": "1\t5\tinvalid-syntax\t\tExpected an identifier\n1\t6\tinvalid-syntax\t\tExpected a parameter or the end of the parameter list\n1\t7\tinvalid-syntax\t\tunexpected EOF while parsing"
+    }
+  ]
+}

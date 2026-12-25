@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "name": "spots",
+      "config": [
+        1,
+        0
+      ],
+      "steps": 50,
+      "input": [
+        0.037,
+        0.06,
+        20,
+        0,
+        0,
+        0
+      ],
+      "sha256": "0a526cca9bbd45e332d0fe42f234018f5dfb750775139b9062661c65053f22d7"
+    },
+    {
+      "name": "painting",
+      "config": [
+        2,
+        1
+      ],
+      "steps": 30,
+      "input": [
+        0.055,
+        0.062,
+        10,
+        1,
+        0.5,
+        0.5
+      ],
+      "sha256": "6b9fbeb03fd4ef3fde2cac6b43cb8da7cb765bda24643c414e93efbe2d72ebcc"
+    }
+  ]
+}

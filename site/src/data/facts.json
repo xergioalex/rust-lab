@@ -1,0 +1,194 @@
+{
+  "R1": {
+    "date": "2006",
+    "fact": "Graydon Hoare, 29, at Mozilla, climbs to a 21st floor in Vancouver because the elevator software crashed, and starts a language.",
+    "source": "MIT Technology Review",
+    "href": "https://www.technologyreview.com/2023/02/14/1067869/rust-worlds-fastest-growing-programming-language/"
+  },
+  "R4": {
+    "date": "2010s",
+    "fact": "Many Rust ideas are \"mostly decades-old research\" (Manish Goregaokar): the merit is making them usable.",
+    "source": "MIT Technology Review",
+    "href": "https://www.technologyreview.com/2023/02/14/1067869/rust-worlds-fastest-growing-programming-language/"
+  },
+  "R13": {
+    "date": "checked 2026-12",
+    "fact": "Around 70% of serious Chromium security bugs are memory-safety problems.",
+    "source": "Chromium",
+    "href": "https://www.chromium.org/Home/chromium-security/memory-safety/"
+  },
+  "R14": {
+    "date": "2024-09",
+    "fact": "Android: memory-safety share of vulnerabilities falls from 76% (2019) to 24% (2024), as new code moves to safe languages.",
+    "source": "Google",
+    "href": "https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html"
+  },
+  "R16": {
+    "date": "2025-11",
+    "fact": "Android: about 5 million lines of Rust and one potential memory vulnerability, fixed before release: 0.2 per million lines, against about 1,000 in historic C and C++. Google's own estimate.",
+    "source": "Google",
+    "href": "https://blog.google/security/rust-in-android-move-fast-fix-things/"
+  },
+  "R17": {
+    "date": "2025-11",
+    "fact": "Android: about 4% of that Rust is inside `unsafe` blocks.",
+    "source": "Google",
+    "href": "https://blog.google/security/rust-in-android-move-fast-fix-things/"
+  },
+  "R18": {
+    "date": "2025-11",
+    "fact": "Android: medium and large Rust changes are rolled back about 4 times less than C++ ones.",
+    "source": "Google",
+    "href": "https://blog.google/security/rust-in-android-move-fast-fix-things/"
+  },
+  "R22": {
+    "date": "2020-02",
+    "fact": "Discord: Go service had latency spikes about every 2 minutes, from forced garbage collection; the Rust version had none.",
+    "source": "Discord",
+    "href": "https://discord.com/blog/why-discord-is-switching-from-go-to-rust"
+  },
+  "R24": {
+    "date": "2022",
+    "fact": "Cloudflare Pingora: over 1 trillion requests a day, with about 70% less CPU and 67% less memory than the previous service.",
+    "source": "Cloudflare",
+    "href": "https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/"
+  },
+  "R25": {
+    "date": "2022",
+    "fact": "Cloudflare itself attributes part of that to architecture, such as shared connections and threads, not only to Rust.",
+    "source": "Cloudflare",
+    "href": "https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/"
+  },
+  "R27": {
+    "date": "2025",
+    "fact": "Stack Overflow: most admired language, 72%.",
+    "source": "Stack Overflow",
+    "href": "https://survey.stackoverflow.co/2025/technology/"
+  },
+  "R37": {
+    "date": "2025-12",
+    "fact": "Linux: \"Rust in the kernel is no longer experimental — it is now a core part of the kernel and is here to stay.\"",
+    "source": "LWN",
+    "href": "https://lwn.net/Articles/1049831/"
+  },
+  "R41": {
+    "date": "2024-12",
+    "fact": "The fish shell moves from C++ to Rust in about two years; its pull request was titled \"Rewrite it in Rust\".",
+    "source": "fish",
+    "href": "https://fishshell.com/blog/rustport/"
+  },
+  "R48": {
+    "date": "2025-12",
+    "fact": "\"It's written in Rust\" does not explain uv: standards, dropped legacy and parallel downloads weigh more.",
+    "source": "Andrew Nesbitt",
+    "href": "https://nesbitt.io/2025/12/26/how-uv-got-so-fast"
+  },
+  "R54": {
+    "date": "2026",
+    "fact": "Vite 8 replaces esbuild and Rollup with Rolldown; Vite has 65 million weekly downloads.",
+    "source": "Vite",
+    "href": "https://vite.dev/blog/announcing-vite8"
+  },
+  "R63": {
+    "date": "2025-03",
+    "fact": "TypeScript announces a native port with builds about 10 times faster. In Go.",
+    "source": "Microsoft",
+    "href": "https://devblogs.microsoft.com/typescript/typescript-native-port/"
+  },
+  "R66": {
+    "date": "2026-10",
+    "fact": "Cloudflare and VoidZero back tsrs, a port of that compiler to Rust, together with the TypeScript team: up to 8 times faster than 7.0 by their own measure.",
+    "source": "Cloudflare",
+    "href": "https://blog.cloudflare.com/typescript-rust-port"
+  },
+  "R69": {
+    "date": "2026-07",
+    "fact": "Bun: 535,496 lines of Zig ported to Rust, in about 11 days of continuous agent work. Its author works at Anthropic and used Claude.",
+    "source": "Bun",
+    "href": "https://bun.com/blog/bun-in-rust"
+  },
+  "R70": {
+    "date": "2026-07",
+    "fact": "Its reason: use-after-free and forgotten frees become compiler errors. \"Compiler errors are a better feedback loop than a style guide.\"",
+    "source": "Bun",
+    "href": "https://bun.com/blog/bun-in-rust"
+  },
+  "R74": {
+    "date": "2026-07",
+    "fact": "The creator of Zig rejects that Zig caused Bun's problems and criticizes the result as unreviewed.",
+    "source": "The Register",
+    "href": "https://www.theregister.com/devops/2026/07/14/zig-creator-calls-buns-claude-rust-rewrite-unreviewed-slop/5270743"
+  },
+  "R76": {
+    "date": "2026-07",
+    "fact": "Same study: strictness gives better guarantees and makes generation harder.",
+    "source": "arXiv",
+    "href": "https://arxiv.org/abs/2607.13921"
+  },
+  "R77": {
+    "date": "2026-12",
+    "fact": "Armin Ronacher: a strong recent move to Rust because it lets an agent verify more; its slow builds now hurt many more people.",
+    "source": "Armin Ronacher",
+    "href": "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/"
+  },
+  "R78": {
+    "date": "2025-09",
+    "fact": "45% of those who left Rust name long compile times as one reason.",
+    "source": "Rust blog",
+    "href": "https://blog.rust-lang.org/2025/09/10/rust-compiler-performance-survey-2025-results"
+  },
+  "R79": {
+    "date": "2025-09",
+    "fact": "55% wait more than ten seconds for a rebuild, in the project that troubles them most.",
+    "source": "Rust blog",
+    "href": "https://blog.rust-lang.org/2025/09/10/rust-compiler-performance-survey-2025-results"
+  },
+  "R80": {
+    "date": "2026-03",
+    "fact": "Interviews: every beginner struggles with ownership; experts mostly stop complaining.",
+    "source": "Rust blog",
+    "href": "https://blog.rust-lang.org/2026/03/20/rust-challenges"
+  },
+  "R82": {
+    "date": "2025-11-18",
+    "fact": "Cloudflare: its worst outage since 2019. A file grew past a limit and Rust code called `unwrap()` on the error. The cause was a database change; Rust did what it was told.",
+    "source": "Cloudflare",
+    "href": "https://blog.cloudflare.com/18-november-2025-outage/"
+  },
+  "R86": {
+    "date": "2026",
+    "fact": "Independent audit of the Rust core utilities for Ubuntu: 113 issues; most are fixed.",
+    "source": "Ubuntu",
+    "href": "https://discourse.ubuntu.com/t/an-update-on-rust-coreutils/80773"
+  },
+  "R87": {
+    "date": "2026-08-20",
+    "fact": "Attack on `arrayref`, a very popular crate: the malicious version was online 86 minutes and ran at build time.",
+    "source": "Rust blog",
+    "href": "https://blog.rust-lang.org/2026/08/20/supply-chain-attack-on-arrayref/"
+  },
+  "R88": {
+    "date": "2025",
+    "fact": "Prisma goes back from Rust to TypeScript: bundle from about 14 MB to 1.6 MB and queries up to 3.4 times faster, by removing the border between languages.",
+    "source": "Prisma",
+    "href": "https://www.prisma.io/blog/from-rust-to-typescript-a-new-chapter-for-prisma-orm"
+  },
+  "R89": {
+    "date": "2024-04",
+    "fact": "A studio of two leaves Rust after three years of games: they need quick experiments and the language asks for order.",
+    "source": "LogLog Games",
+    "href": "https://loglog.games/blog/leaving-rust-gamedev/"
+  },
+  "R90": {
+    "date": "2024-12",
+    "fact": "curl removes its Rust HTTP backend: almost no users asked for it and few people knew both languages.",
+    "source": "Daniel Stenberg",
+    "href": "https://daniel.haxx.se/blog/2024/12/21/dropping-hyper/"
+  },
+  "R91": {
+    "date": "checked 2026-12",
+    "fact": "SQLite explains why it stays in C.",
+    "source": "SQLite",
+    "href": "https://www.sqlite.org/whyc.html"
+  }
+}

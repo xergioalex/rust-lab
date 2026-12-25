@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "id": "ask",
+      "title": "Ask it something",
+      "file": "src/main.rs",
+      "command": "cd /work/demos/data/sqlite-in-rust && CARGO_TARGET_DIR=/cache/native cargo build -q --release --locked && /cache/native/release/sqlite-in-rust ask",
+      "expect": "accepted"
+    },
+    {
+      "id": "share",
+      "title": "Give the file to the original",
+      "file": "src/main.rs",
+      "command": "cd /work/demos/data/sqlite-in-rust && CARGO_TARGET_DIR=/cache/native cargo build -q --release --locked && /cache/native/release/sqlite-in-rust share",
+      "expect": "accepted"
+    },
+    {
+      "id": "limits",
+      "title": "Look for the limits",
+      "file": "src/main.rs",
+      "command": "cd /work/demos/data/sqlite-in-rust && CARGO_TARGET_DIR=/cache/native cargo build -q --release --locked && /cache/native/release/sqlite-in-rust limits",
+      "expect": "accepted"
+    }
+  ]
+}

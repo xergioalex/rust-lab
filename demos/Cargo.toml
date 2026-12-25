@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = ["labkit", "probe", "probe-world", "hello/*", "ownership/moves", "ownership/longer-view", "ownership/drop-order", "ownership/smart-pointers", "design/typed-failures", "design/trait-objects", "design/closures", "design/refinement-types", "proof/shrinking-bug", "proof/river-crossing", "proof/elevator-model", "time/async-executor", "time/race-timeline", "time/parallel-scaling", "text/*", "data/*", "worlds/*", "spectacle/*", "fever/fever-map", "fever/memory-crime-scene", "fever/duel", "fever/rewrite-calculator"]
+exclude = ["data/sqlite-in-rust", "fever/python-linter", "fever/js-linter", "fever/css-compiler"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+# The comparison with the sibling lab depends on these settings. See the twin
+# contract before changing them.
+[profile.test]
+opt-level = 1
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# This demo shows what the ordinary operators do when they are checked.
+[profile.release.package.checked-math]
+overflow-checks = true

@@ -1,0 +1,30 @@
+namespace sp
+
+type Percent = u64 where self <= 100
+fn half(p: Percent) -> u64 { p / 2 }
+
+/// The same probe as demos/probe, for the parts both languages share.
+@export("lab_run") pub fn run(src: [u8], mut out: [u8]) -> u32 {
+    let text = std.text.from_utf8_lossy(src)
+    let answer = if text == "panic" { "never ${half(Percent(src.len * 30))}" } else { "echo: $text" }
+    let n = std.num.min(answer.len, out.len)
+    let bytes = std.bytes.of_str(answer)
+    for i: u64 in 0..n { out[i] = bytes[i] }
+    answer.len.to_u32()
+}
+@export("lab_root") pub fn root() -> u32 { 1u32 }
+
+/// The smallest world: the first four numbers of the caller's buffer.
+@export("lab_state_size") pub fn state_size() -> u32 { 4u32 }
+@export("lab_start") pub fn start(mut world: [f32], config: [f32]) -> u32 {
+    for i: u64 in 0..std.num.min(world.len, config.len) { world[i] = config[i] }
+    0u32
+}
+@export("lab_step") pub fn step(mut world: [f32], input: [f32]) -> u32 {
+    for i: u64 in 0..world.len { world[i] = world[i] + input[0] }
+    0u32
+}
+@export("lab_draw") pub fn draw(world: [f32], mut out: [u8]) -> u32 {
+    for i: u64 in 0..std.num.min(world.len, out.len) { out[i] = world[i].to_u8() }
+    world.len.to_u32()
+}

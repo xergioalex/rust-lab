@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "id": "one",
+      "title": "1 place on the belt",
+      "file": "src/factory.rs",
+      "command": "rustc --edition 2024 --color never -O src/factory.rs -o /tmp/demo && /tmp/demo 1",
+      "expect": "accepted"
+    },
+    {
+      "id": "three",
+      "title": "3 places",
+      "file": "src/factory.rs",
+      "command": "rustc --edition 2024 --color never -O src/factory.rs -o /tmp/demo && /tmp/demo 3",
+      "expect": "accepted"
+    },
+    {
+      "id": "many",
+      "title": "20 places",
+      "file": "src/factory.rs",
+      "command": "rustc --edition 2024 --color never -O src/factory.rs -o /tmp/demo && /tmp/demo 20",
+      "expect": "accepted"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+---
+import { getEntry, render } from 'astro:content';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { Badge } from 'texuli/badge';
+import { Button } from 'texuli/button';
+import { Heading, Link, Text } from 'texuli/typography';
+import { brand } from '@/brand.ts';
+import twins from '@/data/twins.json';
+import { lesson } from '@/lessons.ts';
+import { visits } from '@/visits.ts';
+import { wings } from '@/wings.ts';
+import { breadcrumbs, resource } from '../agents/schema.ts';
+import Source from '../components/Source.astro';
+import Base from '../layouts/Base.astro';
+import { address, demos, moduleInfo, neighbors } from '../registry.ts';
+import Stage from '../stage/Stage.svelte';
+import type { Recording } from '../stage/types.ts';
+import Visit from '../stage/Visit.svelte';
+import type { DemoMeta } from '../types.ts';
+
+interface Props {
+  demo: DemoMeta;
+}
+const { demo } = Astro.props;
+const id = `${demo.wing}/${demo.slug}`;
+const wing = wings.find((w) => w.slug === demo.wing);
+const { previous, next } = neighbors(demo.slug);
+const info = moduleInfo(demo.slug);
+const live = demo.kind === 'live';
+const wasm =
+  live && info ? `/wasm/${id}.wasm${info.packed ? '.gz' : ''}?v=${info.sha256.slice(0, 12)}` : '';
+
+const note = await getEntry('notes', id);
+if (!note) throw new Error(`${id} has no explanation`);
+const { Content } = await render(note);
+
+const folder = resolve(process.cwd(), brand.code.folder, id);
+const file = resolve(folder, brand.code.file);
+const [code, tests] = existsSync(file)
+  ? readFileSync(file, 'utf8').split(brand.code.tests)
+  : [undefined, undefined];
+
+const recorded = resolve(process.cwd(), 'recordings', `${id}.json`);
+const recording: Recording | undefined = existsSync(recorded)
+  ? JSON.parse(readFileSync(recorded, 'utf8'))
+  : undefined;
+const files = [...new Map(recording?.steps.map((step) => [step.file, step])).values()];
+const twin = (twins as Record<string, { href: string; title: string }>)[demo.slug];
+const size =
+  info &&
+  (info.gzip < 1e6 ? `${(info.gzip / 1000).toFixed(0)} KB` : `${(info.gzip / 1e6).toFixed(1)} MB`);
+const provenance = live
+  ? `${info?.toolchain} in WebAssembly, ${size} compressed`
+  : `${recording?.toolchain}, ${recording?.date}`;
+const steps = Object.fromEntries(
+  Object.entries(visits)
+    .filter(([, { slugs }]) => (slugs as readonly string[]).includes(demo.slug))
+    .map(([key, { name, slugs }]) => {
+      const place = (slugs as readonly string[]).indexOf(demo.slug) + 1;
+      const after = demos.find((each) => each.slug === slugs[place]);
+      const next = after && { href: `${address(after)}?visit=${key}`, title: after.title };
+      return [key, { name, place, total: slugs.length, next }];
+    }),
+);
+const jsonLd = [
+  resource(demo.title, demo.idea, address(demo), 'Interactive demo'),
+  breadcrumbs([
+    ['Demos', '/demos/'],
+    [demo.title, address(demo)],
+  ]),
+];
+---
+
+<Base type="article" jsonLd={jsonLd}>
+  <article class="lab-wrap lab-page">
+    <Text size="sm" tone="muted"><Link href="/demos/">Demos</Link> / {wing?.title}</Text>
+    <Heading level={1} size="3xl">{demo.title}</Heading>
+    <Text size="lg" tone="muted">{demo.idea}</Text>
+    <p class="provenance"><Badge variant={live ? 'default' : 'outline'}>{live ? 'Live' : 'Recorded'}</Badge> <Text as="span" size="sm" tone="muted">{provenance}</Text></p>
+
+    <Stage
+      client:load
+      path={`/src/demos/${id}/Demo.svelte`}
+      title={demo.title}
+      wasm={wasm}
+      recording={recording}
+      previous={previous && address(previous)}
+      next={next && address(next)}
+    />
+    {Object.keys(steps).length > 0 && <Visit client:load steps={steps} />}
+    <noscript>This demo needs JavaScript. The explanation and the code below do not.</noscript>
+
+    <div class="columns">
+      <div class="prose">
+        <section class="challenge" aria-labelledby="break-it">
+          <Heading level={2} id="break-it">Break it</Heading>
+          <Text>{demo.challenge}</Text>
+        </section>
+        <Content />
+        {twin && (
+          <section aria-labelledby="twin">
+            <Heading level={2} id="twin">The same demo, in the other lab</Heading>
+            <Text><Link href={twin.href}>{twin.title}</Link></Text>
+          </section>
+        )}
+        <Heading level={2}>Go deeper</Heading>
+        <ul>
+          {demo.lessons.map(lesson).map(({ title, href }) => <li><Link href={href}>{title}</Link></li>)}
+          {demo.sources?.map(({ label, href }) => <li><Link href={href}>{label}</Link></li>)}
+        </ul>
+      </div>
+      <div class="code">
+        {code && (
+          <>
+            <Heading level={2}>The code</Heading>
+            <Text size="sm" tone="muted">
+              This is the file that runs above. <Link href={`${brand.repository}/tree/main/demos/${id}`}>See it on GitHub</Link>
+            </Text>
+            <Source code={code} lang={brand.code.lang} label={`Source code of ${demo.title}`} />
+          </>
+        )}
+        {recording && (
+          <>
+            <Heading level={2}>The programs</Heading>
+            <Text size="sm" tone="muted">
+              The real files that were compiled. <Link href={`${brand.repository}/tree/main/demos/${id}`}>See them on GitHub</Link>
+            </Text>
+            {files.map(({ file, source }) => (
+              <details>
+                <summary><code>{file}</code></summary>
+                <Source code={source} file={file} label={file} />
+              </details>
+            ))}
+          </>
+        )}
+        {tests && (
+          <details>
+            <summary>Its tests</summary>
+            <Source code={brand.code.tests + tests} lang={brand.code.lang} label="Tests" />
+          </details>
+        )}
+      </div>
+    </div>
+
+    <nav class="neighbors" aria-label="More demos">
+      {previous && <Button variant="outline" href={address(previous)} rel="prev">← {previous.title}</Button>}
+      {next && <Button class="next" href={address(next)} rel="next">{next.title} →</Button>}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .provenance { margin-block: 0.75rem 1.5rem; }
+  .columns { display: grid; gap: 2rem 3rem; margin-block-start: 2.5rem; }
+  .columns > * { min-inline-size: 0; }
+  .code { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-content: start; }
+  .challenge { padding: 1rem 1.25rem; border-inline-start: 4px solid var(--tx-primary); background: var(--tx-muted); }
+  summary { cursor: pointer; padding-block: 0.5rem; }
+  .neighbors { display: flex; flex-wrap: wrap; gap: 1rem; margin-block-start: 3rem; }
+  .neighbors :global([rel='next']) { margin-inline-start: auto; }
+  @media (min-width: 64rem) { .columns { grid-template-columns: 1fr 1fr; } }
+</style>

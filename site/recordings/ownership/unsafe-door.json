@@ -1,0 +1,47 @@
+{
+  "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "date": "2026-12-23",
+  "steps": [
+    {
+      "id": "closed",
+      "title": "Without the word",
+      "file": "src/closed.rs",
+      "command": "rustc --edition 2024 --color never src/closed.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0133",
+      "source": "fn main() {\n    let numbers = [10, 20, 30];\n    let first = numbers.as_ptr();\n    println!(\"{}\", *first.add(2));\n}\n",
+      "exit": 1,
+      "output": "error[E0133]: dereference of raw pointer is unsafe and requires unsafe block\n --> src/closed.rs:4:20\n  |\n4 |     println!(\"{}\", *first.add(2));\n  |                    ^^^^^^^^^^^^^ dereference of raw pointer\n  |\n  = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior\n\nerror[E0133]: call to unsafe function `std::ptr::const_ptr::<impl *const T>::add` is unsafe and requires unsafe block\n --> src/closed.rs:4:21\n  |\n4 |     println!(\"{}\", *first.add(2));\n  |                     ^^^^^^^^^^^^ call to unsafe function\n  |\n  = note: consult the function's documentation for information on how to avoid undefined behavior\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0133`."
+    },
+    {
+      "id": "open",
+      "title": "With the word, and care",
+      "file": "src/open.rs",
+      "command": "rustc --edition 2024 --color never src/open.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted",
+      "source": "fn main() {\n    let numbers = [10, 20, 30];\n    let first = numbers.as_ptr();\n    // SAFETY: the array has three numbers, so position 2 is inside.\n    println!(\"{}\", unsafe { *first.add(2) });\n}\n",
+      "exit": 0,
+      "output": "30"
+    },
+    {
+      "id": "far",
+      "title": "With the word, and a lie",
+      "file": "src/too_far.rs",
+      "command": "rustc --edition 2024 --color never src/too_far.rs -o /tmp/demo && /tmp/demo > /dev/null && echo \"It compiled, ran and printed a number that is not ours\"",
+      "expect": "accepted",
+      "source": "fn main() {\n    let numbers = [10, 20, 30];\n    let first = numbers.as_ptr();\n    // This comment promises something false: there is no position 3.\n    println!(\"{}\", unsafe { *first.add(3) });\n}\n",
+      "exit": 0,
+      "output": "It compiled, ran and printed a number that is not ours"
+    },
+    {
+      "id": "miri",
+      "title": "Miri checks the promise",
+      "file": "src/too_far.rs",
+      "command": "rustup run nightly-2026-12-18 miri --sysroot /opt/miri --edition 2024 --color never src/too_far.rs",
+      "expect": "refused",
+      "source": "fn main() {\n    let numbers = [10, 20, 30];\n    let first = numbers.as_ptr();\n    // This comment promises something false: there is no position 3.\n    println!(\"{}\", unsafe { *first.add(3) });\n}\n",
+      "exit": 1,
+      "output": "error: Undefined Behavior: memory access failed: attempting to access 4 bytes, but got alloc212+0xc which is at or beyond the end of the allocation of size 12 bytes\n --> src/too_far.rs:5:29\n  |\n5 |     println!(\"{}\", unsafe { *first.add(3) });\n  |                             ^^^^^^^^^^^^^ Undefined Behavior occurred here\n  |\n  = help: this indicates a bug in the program: it performed an invalid operation, and caused Undefined Behavior\n  = help: see https://doc.rust-lang.org/nightly/reference/behavior-considered-undefined.html for further information\nhelp: alloc212 was allocated here:\n --> src/too_far.rs:2:9\n  |\n2 |     let numbers = [10, 20, 30];\n  |         ^^^^^^^\n\nnote: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a verbose backtrace\n\nerror: aborting due to 1 previous error"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+---
+import { author, website } from '@kit/agents/schema.ts';
+import DemoCards from '@kit/components/DemoCards.astro';
+import Fact from '@kit/components/Fact.astro';
+import LiveDemo from '@kit/components/LiveDemo.astro';
+import Opening from '@kit/components/Opening.astro';
+import Base from '@kit/layouts/Base.astro';
+import { byWing, demos } from '@kit/registry.ts';
+import { Button } from 'texuli/button';
+import { Card, CardDescription, CardHeader, CardTitle } from 'texuli/card';
+import { Heading, Link, Text } from 'texuli/typography';
+import { brand } from '@/brand.ts';
+import { questions } from '@/data/questions.ts';
+import { lessons, projects } from '@/lessons.ts';
+import { visits } from '@/visits.ts';
+
+const jsonLd = [
+  { ...website, description: brand.description, inLanguage: 'en', author },
+  {
+    '@type': 'FAQPage',
+    mainEntity: questions.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  },
+];
+---
+
+<Base jsonLd={jsonLd} night>
+  <Opening slug="fever" title="Why is everyone rewriting things in Rust?">
+    Six scenes to feel the answer before you read it. The engines are Rust, and they run in this page.
+  </Opening>
+  <div class="lab-wrap">
+    <section class="more">
+      <Text size="lg">Behind each scene there is a real idea. These <span data-own>{demos.length}</span> small experiments let you take it apart, with its code.</Text>
+      <div class="actions">
+        <Button size="lg" href="#five-minutes">I have five minutes</Button>
+        <Button size="lg" variant="outline" href="/demos/">See all the demos</Button>
+      </div>
+    </section>
+
+    <section aria-labelledby="try">
+      <Heading level={2} id="try" size="xl">First, steal a password</Heading>
+      <div class="lab-read">
+        <Text>
+          This little server repeats what you say. Tell it that your word is longer than it really is, and look at
+          what comes back. Then change the server to Rust and lie again.
+        </Text>
+      </div>
+      <div class="live"><LiveDemo slug="memory-crime-scene" /></div>
+    </section>
+
+    <section class="lab-read" aria-labelledby="answer">
+      <Heading level={2} id="answer" size="2xl">The short answer</Heading>
+      <Text size="lg" id="short-answer">
+        Rust is a programming language that finds memory mistakes while it compiles, before the program runs. It does
+        this without a garbage collector, so programs stay small and fast. People rewrite in Rust to have safety and
+        speed together. The price is a strict compiler, slow builds and more time to learn.
+      </Text>
+    </section>
+  </div>
+
+  <div class="story">
+    <section class="lab-wrap chapter" aria-labelledby="hurt">
+      <div class="lab-read">
+        <Heading level={2} id="hurt" size="2xl">What hurt</Heading>
+        <Text>
+          In C and C++, the memory is in the hands of whoever writes the program. With one mistake, it reads what
+          belongs to others, or writes over it. And as you saw above, sometimes nothing warns you.
+          <Fact id="R13">Around 70% of the serious security bugs of Chromium are problems of this kind</Fact>.
+        </Text>
+        <Text>
+          Many languages solved it with a garbage collector, which cleans the memory while the program works. For most
+          programs that is a great deal. But the cleaner chooses when to come in.
+          <Fact id="R22">At Discord, a service written in Go became slow about every 2 minutes for that reason</Fact>.
+        </Text>
+      </div>
+      <DemoCards slugs={['iterator-invalidation', 'data-race', 'race-timeline']} />
+    </section>
+
+    <section class="lab-wrap chapter" aria-labelledby="changed">
+      <div class="lab-read">
+        <Heading level={2} id="changed" size="2xl">What Rust changed</Heading>
+        <Text>
+          <Fact id="R1">In 2006 the software of an elevator crashed, and Graydon Hoare had to climb to a 21st floor</Fact>.
+          At home, a new language began. It has one rule: every value has one owner. When the owner goes away, the memory is free. You can lend the
+          value to many who only look, or to one who changes it, and never both at the same time. The compiler
+          checks each loan. If something does not fit, there is no program.
+        </Text>
+        <Text>
+          Its author did not invent most of this.
+          <Fact id="R4">Many ideas of Rust are “mostly decades-old research”, as one of its former developers says</Fact>.
+          The merit was to make them useful on a normal Tuesday. And there is an emergency door, called
+          <code>unsafe</code>, for what the compiler cannot check.
+          <Fact id="R17">In Android, about 4% of the Rust code is behind that door</Fact>.
+        </Text>
+      </div>
+      <DemoCards slugs={['moves', 'borrow-playground', 'unsafe-door']} />
+    </section>
+
+    <section class="lab-wrap" aria-labelledby="evidence">
+      <div class="lab-read">
+        <Heading level={2} id="evidence" size="2xl">Does it work?</Heading>
+        <Text>The best evidence comes from Android, which writes its new code in safe languages and leaves the old code where it was.</Text>
+      </div>
+      <ul class="evidence">
+        <li>
+          <Text size="figure" as="div"><span data-fact="R14">76% → 24%</span></Text>
+          <Text><Fact id="R14">The part of its security bugs that came from memory, between 2019 and 2024</Fact></Text>
+        </li>
+        <li>
+          <Text size="figure" as="div"><span data-fact="R16">1,000 → 0.2</span></Text>
+          <Text><Fact id="R16">Memory bugs per million lines, from the old C and C++ to Rust. It is Google's own estimate</Fact></Text>
+        </li>
+        <li>
+          <Text size="figure" as="div"><span data-fact="R18">4 times</span></Text>
+          <Text><Fact id="R18">Medium and large changes in Rust are taken back about 4 times less than those in C++</Fact></Text>
+        </li>
+      </ul>
+      <DemoCards slugs={['typestate', 'refinement-types', 'shrinking-bug']} />
+    </section>
+
+    <section class="lab-wrap chapter" aria-labelledby="price">
+      <div class="lab-read">
+        <Heading level={2} id="price" size="2xl">The price</Heading>
+        <Text>
+          <Fact id="R27">Rust is the most admired language of the Stack Overflow survey, with 72%</Fact>. Love is also blind.
+          <Fact id="R78">Of the people who left Rust, 45% name the long compile times as a reason</Fact>.
+          <Fact id="R80">Every beginner fights with ownership, and those with experience mostly stop complaining</Fact>.
+          The road between the two is not free.
+        </Text>
+        <Text>
+          Also, “written in Rust” does not explain why something is fast.
+          <Fact id="R24">Cloudflare replaced its proxy and used about 70% less CPU</Fact>, and
+          <Fact id="R25">it says itself that part of that comes from the new design</Fact>. When you write something for the
+          second time, you know more, in any language.
+        </Text>
+        <Text><Link href="/when-not-to-use-rust/">When not to use Rust</Link> is a page that we take as seriously as this one.</Text>
+      </div>
+      <DemoCards slugs={['rewrite-calculator', 'duel', 'ripgrep-race']} />
+    </section>
+
+    <section class="lab-wrap chapter" aria-labelledby="fever">
+      <div class="lab-read">
+        <Heading level={2} id="fever" size="2xl">And then, the fever</Heading>
+        <Text>
+          First people came. <Fact id="R41">The fish shell took about two years to go from C++ to Rust</Fact>.
+          <Fact id="R37">Linux declared that Rust “is here to stay” in its kernel</Fact>.
+          <Fact id="R54">Vite changed its engine for one in Rust</Fact>, so if you make websites, you probably use Rust today.
+        </Text>
+        <Text>
+          Later the machines came. <Fact id="R69">Agents took Bun, 535,496 lines of Zig, to Rust in about 11 days</Fact>.
+          The reason of its author: <Fact id="R70">“Compiler errors are a better feedback loop than a style guide”</Fact>.
+          The same strictness that tires a person guides a machine.
+          <Fact id="R76">A study adds that it also makes it harder for a model to write the code</Fact>, and
+          <Fact id="R77">the slow builds now hurt many more people</Fact>.
+          <Fact id="R74">The creator of Zig answered that nobody had reviewed the result</Fact>.
+        </Text>
+        <Text>
+          The best turn is that of TypeScript. <Fact id="R63">In 2025 its team chose Go to make its compiler about 10 times faster</Fact>,
+          and not Rust. <Fact id="R66">In 2026 that compiler was taken to Rust</Fact>.
+        </Text>
+        <Text size="sm" tone="muted">
+          For transparency: Bun belongs to Anthropic, and its rewrite used Claude, which also helped to make this lab.
+        </Text>
+      </div>
+      <DemoCards slugs={['fever-map', 'js-linter', 'python-linter']} />
+    </section>
+  </div>
+
+  <div class="lab-wrap">
+    <section aria-labelledby="play">
+      <Heading level={2} id="play" size="2xl">It also knows how to play</Heading>
+      <div class="lab-read">
+        <Text>
+          Two galaxies, and every star pulls on all the others. Rust computes it on your computer, picture by
+          picture. Press Play, and turn up the haste when nobody is looking.
+        </Text>
+      </div>
+      <div class="live"><LiveDemo slug="galaxy" /></div>
+    </section>
+
+    <section aria-labelledby="five-minutes">
+      <Heading level={2} id="five-minutes" size="2xl">If you have five minutes</Heading>
+      <Text tone="muted">You leave with the idea, and with a good argument for lunch.</Text>
+      <DemoCards slugs={visits.short.slugs} visit="short" />
+    </section>
+
+    <section aria-labelledby="one-hour">
+      <Heading level={2} id="one-hour" size="2xl">If you have one hour</Heading>
+      <Text tone="muted">From the first hello to a galaxy, in the order that we would show it to a friend.</Text>
+      <DemoCards slugs={visits.long.slugs} visit="long" />
+    </section>
+
+    <section aria-labelledby="themes">
+      <Heading level={2} id="themes" size="2xl">Or follow what you like</Heading>
+      <ul class="themes" data-own>
+        {byWing.map((wing) => (
+          <li>
+            <Card href={`/demos/#wing-${wing.slug}`}>
+              <CardHeader>
+                <CardTitle level={3}>{wing.title}</CardTitle>
+                <CardDescription>{`${wing.idea} ${wing.demos.length} demos.`}</CardDescription>
+              </CardHeader>
+            </Card>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="lab-read" aria-labelledby="learn">
+      <Heading level={2} id="learn" size="2xl">Now you want to write it</Heading>
+      <Text>
+        The lab also has a course: <span data-own>{lessons.length}</span> short lessons and <span data-own>{projects.length}</span> projects,
+        without libraries. Each one is a program that you can run, change and break.
+      </Text>
+      <div class="actions"><Button href="/learn/">Start the course</Button></div>
+    </section>
+
+    <section aria-labelledby="questions">
+      <Heading level={2} id="questions" size="2xl">Questions before you start</Heading>
+      <div class="questions">
+        {questions.map(({ question, answer }) => (
+          <div>
+            <Heading level={3} size="md">{question}</Heading>
+            <Text>{answer}</Text>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  section { padding-block: 2rem; }
+  section :global(h2) { margin-block-end: 0.75rem; }
+  .lab-read { display: grid; gap: 1rem; }
+  .lab-read :global(h2) { margin-block-end: 0; }
+  .more { display: grid; gap: 1.25rem; max-inline-size: 48rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .live { margin-block-start: 1.25rem; }
+  .story { display: grid; gap: 1rem; }
+  .chapter > :global(*) { min-inline-size: 0; }
+  .chapter :global(li:not(:first-child) .picture) { display: none; }
+  @media (min-width: 64rem) {
+    .chapter { display: grid; grid-template-columns: minmax(0, 68ch) minmax(16rem, 1fr); gap: 3rem; align-items: center; }
+    .chapter > :global(.cards) {  grid-template-columns: minmax(0, 1fr); margin-block-start: 0; }
+  }
+  .questions { display: grid; gap: 1.5rem 3rem; margin-block-start: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+  .questions :global(h3) { margin-block-end: 0.35rem; }
+  .evidence, .themes { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+  .evidence li { padding-inline-start: 1rem; border-inline-start: 4px solid var(--tx-primary); }
+  .themes { gap: 1rem; }
+  .themes li { display: grid; }
+</style>

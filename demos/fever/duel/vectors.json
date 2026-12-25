@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "name": "planets",
+      "input": "planets 20000",
+      "output": "-2.761964"
+    },
+    {
+      "name": "primes",
+      "input": "primes 100000",
+      "output": "9592"
+    },
+    {
+      "name": "sort",
+      "input": "sort 50000",
+      "output": "1082497999 2156593867 3226525324"
+    },
+    {
+      "name": "capitals",
+      "input": "capitals una arepa, señor",
+      "output": "UNA AREPA, SEÑOR"
+    },
+    {
+      "name": "primes that need more than 32 bits on the way",
+      "input": "primes 4000000",
+      "output": "283146"
+    }
+  ]
+}

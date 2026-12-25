@@ -1,0 +1,105 @@
+---
+import '@texuli/astro/styles.css';
+import '../../src/styles/generated/brand.css';
+import '../styles/fonts.css';
+import '../styles/kit.css';
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import { AppearanceSwitcher } from '@texuli/astro/appearance';
+import { Button } from 'texuli/button';
+import { Link, Text } from 'texuli/typography';
+import { brand } from '@/brand.ts';
+import search from '@/data/search.json';
+import { twinOf } from '../agents/markdown.mjs';
+import { ogName } from '../agents/og.mjs';
+
+interface Props {
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  /** The page for addresses that do not exist: it has no place in a search engine. */
+  lost?: boolean;
+  /** A scene takes the whole screen: dark, and without the header and the footer. */
+  room?: boolean;
+  /** The page begins with a scene, so the header is dark too. */
+  night?: boolean;
+}
+const { type = 'website', jsonLd = [], lost = false, room = false, night = false } = Astro.props;
+const path = Astro.url.pathname;
+const found = (search as Record<string, { title: string; description: string }>)[path];
+if (!found && !lost) throw new Error(`${path} has no title for search engines in search.json`);
+const { title, description } = found ?? { title: `Not found · ${brand.name}`, description: '' };
+const canonical = new URL(path, brand.site).href;
+const image = new URL(`/og/${ogName(path)}.jpg`, brand.site).href;
+const here = (path: string) => (Astro.url.pathname.startsWith(path) ? 'page' : undefined);
+---
+
+<!doctype html>
+<html lang="en" class:list={{ room }}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {lost ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" type="text/markdown" href={twinOf(path)} title="This page in Markdown" />
+        <meta property="og:type" content={type} />
+        <meta property="og:site_name" content={brand.name} />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={title} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="author" content={brand.author.name} />
+      </Fragment>
+    )}
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {jsonLd.map((each) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...each }).replaceAll('<', '\\u003c')} />
+    ))}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="lab-skip" href="#content">Skip to content</a>
+    {!room && <header class:list={{ 'lab-room': night }}>
+      <div class="lab-wrap bar">
+        <a class="name" href="/"><slot name="mark" /><strong>{brand.name}</strong></a>
+        <nav aria-label="Main">
+          <Button variant="ghost" size="sm" href="/demos/" aria-current={here('/demos/')}>Demos</Button>
+          {brand.menu.map(({ label, href }) => (
+            <Button variant="ghost" size="sm" href={href} aria-current={here(href)}>{label}</Button>
+          ))}
+          <Button variant="ghost" size="sm" href={brand.repository}>GitHub</Button>
+        </nav>
+        <AppearanceSwitcher client:idle namespace={brand.namespace} size="sm" />
+      </div>
+    </header>}
+    <main id="content" tabindex="-1"><slot /></main>
+    {!room && <footer>
+        <div class="lab-wrap foot">
+          <Text size="sm" tone="muted">
+            {brand.name} is an unofficial project by <Link href={brand.author.url}>{brand.author.name}</Link>. {brand.notice}
+          </Text>
+          <Text size="sm" tone="muted">
+            Interface made with <Link href="https://texuli.com">Texuli</Link>, a library by the author's company, Dailybot.
+            <Link href="/sources/">Sources</Link> and <Link href="/licenses.txt">licenses</Link>.
+          </Text>
+        </div>
+    </footer>}
+  </body>
+</html>
+
+<style>
+  header { border-block-end: 1px solid var(--tx-border); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding-block: 0.6rem; }
+  .name { display: inline-flex; align-items: center; gap: 0.5rem; color: inherit; text-decoration: none; margin-inline-end: auto; }
+  nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  footer { border-block-start: 1px solid var(--tx-border); margin-block-start: 4rem; }
+  .foot { display: grid; gap: 0.5rem; padding-block: 2rem; }
+</style>

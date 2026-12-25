@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "nesting for 2017",
+      "input": "2017 pretty\n.a { color: red; &:hover { inset: 0 } }",
+      "output": "ok\n.a {\n  color: red;\n}\n\n.a:hover {\n  top: 0;\n  bottom: 0;\n  left: 0;\n  right: 0;\n}\n"
+    },
+    {
+      "name": "small",
+      "input": "2025 small\na { color: #ff0000; margin: 0px }",
+      "output": "ok\na{color:red;margin:0}"
+    },
+    {
+      "name": "a mistake",
+      "input": "2025 pretty\na { color: red }\n} b {}",
+      "output": "no\n2\t1\tInvalid empty selector"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "steps": [
+    {
+      "id": "good",
+      "title": "Open, then close",
+      "file": "src/good.rs",
+      "command": "rustc --edition 2024 --color never src/good.rs -o /tmp/demo && /tmp/demo",
+      "expect": "accepted"
+    },
+    {
+      "id": "twice",
+      "title": "Open it twice",
+      "file": "src/twice.rs",
+      "command": "rustc --edition 2024 --color never src/twice.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0599"
+    },
+    {
+      "id": "old",
+      "title": "Use the old door",
+      "file": "src/old.rs",
+      "command": "rustc --edition 2024 --color never src/old.rs -o /tmp/demo",
+      "expect": "refused",
+      "code": "E0382"
+    }
+  ]
+}

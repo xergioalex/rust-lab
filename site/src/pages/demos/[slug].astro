@@ -1,0 +1,10 @@
+---
+import DemoPage from '@kit/pages/DemoPage.astro';
+import { demos } from '@kit/registry.ts';
+
+export const getStaticPaths = () =>
+  demos.map((demo) => ({ params: { slug: demo.slug }, props: { demo } }));
+const { demo } = Astro.props;
+---
+
+<DemoPage demo={demo} />

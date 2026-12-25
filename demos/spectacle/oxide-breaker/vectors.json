@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "autopilot",
+      "config": [
+        7,
+        0
+      ],
+      "steps": 3000,
+      "input": [
+        0.5,
+        1,
+        1
+      ],
+      "sha256": "fdbef577d10482e490f52ae315dd3f73d8f4872a6821eb5bbc355e0333549327"
+    },
+    {
+      "name": "nobody plays",
+      "config": [
+        1,
+        2
+      ],
+      "steps": 900,
+      "input": [
+        0,
+        1,
+        0
+      ],
+      "sha256": "baffd0fe3f5d9ab47fc3cce448652c1ba132aa06ca538501192e8ab9c798bce4"
+    }
+  ]
+}

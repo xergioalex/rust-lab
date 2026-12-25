@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "name": "año",
+      "input": "año",
+      "output": "a\tU+0061:61\nñ\tU+00F1:c3-b1\no\tU+006F:6f"
+    },
+    {
+      "name": "👨‍👩‍👧",
+      "input": "👨‍👩‍👧",
+      "output": "👨\\u{200d}👩\\u{200d}👧\tU+1F468:f0-9f-91-a8 U+200D:e2-80-8d U+1F469:f0-9f-91-a9 U+200D:e2-80-8d U+1F467:f0-9f-91-a7"
+    },
+    {
+      "name": "é",
+      "input": "é",
+      "output": "é\tU+00E9:c3-a9"
+    },
+    {
+      "name": "é",
+      "input": "é",
+      "output": "e\\u{301}\tU+0065:65 U+0301:cc-81"
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "output": ""
+    }
+  ]
+}

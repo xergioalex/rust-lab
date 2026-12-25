@@ -1,0 +1,16 @@
+{
+  "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "date": "2026-12-23",
+  "steps": [
+    {
+      "id": "scale",
+      "title": "1, 2, 4 and 8 threads",
+      "file": "src/main.rs",
+      "command": "cd /work/demos && CARGO_TARGET_DIR=/cache/native cargo build -q --release --locked -p parallel-scaling && /cache/native/release/parallel-scaling",
+      "expect": "accepted",
+      "source": "//! Measures the same two jobs with 1, 2, 4 and 8 threads.\n\nuse rayon::prelude::*;\nuse std::hint::black_box;\nuse std::time::Instant;\n\nconst RUNS: usize = 15;\n\n/// How long a number takes to reach 1, in the Collatz game. Pure arithmetic.\nfn steps(mut n: u64) -> u64 {\n    let mut count = 0;\n    while n != 1 {\n        n = if n.is_multiple_of(2) {\n            n / 2\n        } else {\n            3 * n + 1\n        };\n        count += 1;\n    }\n    count\n}\n\nfn arithmetic() -> u64 {\n    (1..1_500_000u64).into_par_iter().map(steps).max().unwrap()\n}\n\n/// Adds a list that does not fit in the processor: here memory is the limit.\nfn memory(list: &[u64]) -> u64 {\n    list.par_iter()\n        .fold(|| 0, |a, b| a ^ b)\n        .reduce(|| 0, |a, b| a ^ b)\n}\n\nfn measure(name: &str, threads: usize, job: impl Fn() -> u64 + Sync) {\n    let pool = rayon::ThreadPoolBuilder::new()\n        .num_threads(threads)\n        .build()\n        .unwrap();\n    let mut times: Vec<f64> = (0..RUNS)\n        .map(|_| {\n            let start = Instant::now();\n            pool.install(|| black_box(job()));\n            start.elapsed().as_secs_f64() * 1000.0\n        })\n        .collect();\n    times.sort_by(f64::total_cmp);\n    println!(\n        \"{name} {threads} {:.2} {:.2} {:.2}\",\n        times[RUNS / 2],\n        times[0],\n        times[RUNS - 1]\n    );\n}\n\nfn main() {\n    let list: Vec<u64> = (0..64_000_000).collect();\n    for threads in [1, 2, 4, 8] {\n        measure(\"arithmetic\", threads, arithmetic);\n        measure(\"memory\", threads, || memory(&list));\n    }\n}\n",
+      "exit": 0,
+      "output": "arithmetic 1 177.09 176.27 177.89\nmemory 1 29.98 29.68 30.93\narithmetic 2 93.75 93.28 94.45\nmemory 2 23.27 22.74 24.36\narithmetic 4 46.43 45.34 48.17\nmemory 4 18.70 18.43 20.27\narithmetic 8 28.81 28.27 36.70\nmemory 8 19.00 18.86 19.20"
+    }
+  ]
+}

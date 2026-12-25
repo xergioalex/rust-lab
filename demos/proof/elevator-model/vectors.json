@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "close stop",
+      "input": "close stop",
+      "output": "safe 188 552"
+    },
+    {
+      "name": "close",
+      "input": "close",
+      "output": "unsafe 70 148\n0 closed still 0|The day begins\n0 closed still 2|Someone calls floor 1\n0 closed moving 2|The motor starts\n0 closed moving 3|Someone calls floor 0\n0 open moving 2|The door opens"
+    },
+    {
+      "name": "stop",
+      "input": "stop",
+      "output": "unsafe 60 124\n0 closed still 0|The day begins\n0 closed still 1|Someone calls floor 0\n0 closed still 3|Someone calls floor 1\n0 open still 2|The door opens\n0 open moving 2|The motor starts"
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "output": "unsafe 61 128\n0 closed still 0|The day begins\n0 closed still 1|Someone calls floor 0\n0 closed still 3|Someone calls floor 1\n0 open still 2|The door opens\n0 open moving 2|The motor starts"
+    }
+  ]
+}

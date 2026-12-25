@@ -32,12 +32,12 @@ fn main() {
     // types to implement the `Debug` trait; most std types do.
     let name = "Ada";
     let year = 1843_u32;
-    println!("{name} was born in {year:?} (Debug of u32 == Display here)");
+    println!("{name} published her famous notes in {year:?} (Debug of u32 == Display here)");
 
     // Positional and named arguments, plus width/precision specifiers.
     let subject = "computers";
     let object = "biology";
-    println!("{0} loves {1}", subject, object);
+    println!("{0} love {1}", subject, object);
     println!("{:>8.2}", 25.467_f64); // right-aligned in width 8, two decimals
 
     // Constants: must have an explicit type, can't be shadowed, live forever.

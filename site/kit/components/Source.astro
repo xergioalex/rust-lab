@@ -1,0 +1,30 @@
+---
+/** Highlighted source code, colored at build time. Blood has its own grammar. */
+import { Code } from 'astro:components';
+import blood from '../grammars/blood.tmLanguage.json';
+
+interface Props {
+  code: string;
+  lang?: 'rust' | 'blood' | 'c' | 'cpp' | 'ts' | 'toml' | 'ansi' | 'sh' | 'json';
+  /** The language, when only the name of the file is known. */
+  file?: string;
+  label?: string;
+}
+const BY_NAME = {
+  rs: 'rust',
+  blood: 'blood',
+  cpp: 'cpp',
+  c: 'c',
+  toml: 'toml',
+  sh: 'sh',
+  json: 'json',
+} as const;
+const { code, file, label } = Astro.props;
+const extension = file?.split('.').pop() as keyof typeof BY_NAME;
+const lang = Astro.props.lang ?? BY_NAME[extension] ?? 'sh';
+const language = lang === 'blood' ? ({ ...blood, name: 'blood' } as never) : lang;
+---
+
+<div class="source" role="region" aria-label={label ?? 'Source code'}>
+  <Code code={code.trimEnd()} lang={language} theme="css-variables" />
+</div>

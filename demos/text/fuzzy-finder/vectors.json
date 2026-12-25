@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "name": "short query",
+      "input": "goldrag",
+      "output": "{\"searched\":10000,\"matching\":1,\"best\":[{\"name\":\"golden-dragon\",\"score\":178,\"letters\":[0,1,2,7,8,9,10]}]}"
+    },
+    {
+      "name": "no match",
+      "input": "zzzz",
+      "output": "{\"searched\":10000,\"matching\":0,\"best\":[]}"
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "output": "{\"searched\":10000,\"matching\":10000,\"best\":[{\"name\":\"icy-fox\",\"score\":0,\"letters\":[]},{\"name\":\"icy-owl\",\"score\":0,\"letters\":[]},{\"name\":\"odd-fox\",\"score\":0,\"letters\":[]},{\"name\":\"odd-owl\",\"score\":0,\"letters\":[]},{\"name\":\"old-fox\",\"score\":0,\"letters\":[]},{\"name\":\"old-owl\",\"score\":0,\"letters\":[]},{\"name\":\"bold-fox\",\"score\":0,\"letters\":[]},{\"name\":\"bold-owl\",\"score\":0,\"letters\":[]},{\"name\":\"calm-fox\",\"score\":0,\"letters\":[]},{\"name\":\"calm-owl\",\"score\":0,\"letters\":[]}]}"
+    }
+  ]
+}

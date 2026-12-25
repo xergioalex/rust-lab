@@ -1,0 +1,118 @@
+---
+import { author, breadcrumbs } from '@kit/agents/schema.ts';
+import DemoCards from '@kit/components/DemoCards.astro';
+import Fact from '@kit/components/Fact.astro';
+import LiveDemo from '@kit/components/LiveDemo.astro';
+import Base from '@kit/layouts/Base.astro';
+import { Heading, Link, Text } from 'texuli/typography';
+import search from '@/data/search.json';
+
+const path = '/when-not-to-use-rust/';
+const jsonLd = [
+  {
+    '@type': 'Article',
+    headline: 'When not to use Rust',
+    description: search[path].description,
+    inLanguage: 'en',
+    author,
+  },
+  breadcrumbs([['When not to use Rust', path]]),
+];
+---
+
+<Base type="article" jsonLd={jsonLd}>
+  <article class="lab-wrap lab-page">
+    <Heading level={1} size="4xl" responsive>When not to use Rust</Heading>
+    <div class="lab-read">
+      <Text size="lg">
+        Do not use Rust when your program spends its time waiting for others, when you are still discovering what to
+        build, or when nobody will maintain it. If a slow design is the problem, a new language will not fix it. First
+        measure. Then change the smallest piece that can solve it.
+      </Text>
+    </div>
+
+    <div class="lab-read reasons">
+      <section>
+        <Heading level={2} size="xl">Your program waits more than it thinks</Heading>
+        <Text>
+          Many applications ask a database for something and wait. If a page needs almost all its time for that, Rust can
+          only improve the little that is left. Look for the slow query first. It is less epic, and it is done before lunch.
+        </Text>
+      </section>
+      <section>
+        <Heading level={2} size="xl">You still do not know what you are building</Heading>
+        <Text>
+          Rust asks you to decide early who owns each thing. When you are trying ideas, that is what changes every day.
+          <Fact id="R89">A studio of two people left Rust after three years of making games, because they needed quick experiments</Fact>.
+        </Text>
+      </section>
+      <section>
+        <Heading level={2} size="xl">The design is what is slow</Heading>
+        <Text>
+          <Fact id="R48">An analysis of uv, the Python installer, says that Rust is not the main reason for its speed: modern standards and parallel downloads weigh more</Fact>.
+          It can also go the other way. <Fact id="R88">Prisma went back from Rust to TypeScript, and some queries became up to 3.4 times faster, because it removed a border between two languages</Fact>.
+        </Text>
+      </section>
+      <section>
+        <Heading level={2} size="xl">Nobody will be able to maintain it</Heading>
+        <Text>
+          <Fact id="R90">curl removed a part written in Rust because almost nobody asked for it, and few people knew both languages</Fact>.
+          <Fact id="R80">All beginners fight with ownership</Fact>. Count that time, and count it for the whole team.
+        </Text>
+      </section>
+      <section>
+        <Heading level={2} size="xl">You need to see each change at once</Heading>
+        <Text>
+          <Fact id="R79">In a survey of the project, 55% wait more than ten seconds to build again, in the project that bothers them most</Fact>.
+          <Fact id="R78">And 45% of those who left Rust name the long builds as a reason</Fact>. If your work is moving a button until
+          it looks right, that is a lot of waiting.
+        </Text>
+      </section>
+      <section>
+        <Heading level={2} size="xl">What you have works, and has worked for years</Heading>
+        <Text>
+          An old program knows things that nobody wrote down. <Fact id="R91">SQLite explains why it stays in C</Fact>, and it is
+          difficult to argue with it. And a new version brings new bugs:
+          <Fact id="R86">an independent audit of the basic commands of Ubuntu, rewritten in Rust, found 113 problems, and most are fixed now</Fact>.
+        </Text>
+      </section>
+      <section>
+        <Heading level={2} size="xl">You expect that it will save you from everything</Heading>
+        <Text>
+          Rust prevents a family of mistakes, and not all of them. It does not know if your sum is wrong, if a password is in
+          a log or if a limit is too low. <Fact id="R82">In the great outage of Cloudflare in 2025, a file grew too much and code in Rust stopped, just as it was written</Fact>.
+          Nor does it know who writes your libraries: <Fact id="R87">a poisoned version of a very popular one was online for 86 minutes</Fact>.
+        </Text>
+      </section>
+    </div>
+
+    <section class="lab-read" aria-labelledby="yes">
+      <Heading level={2} id="yes" size="2xl">And when, then?</Heading>
+      <Text>
+        When a mistake with the memory would be serious. When the program computes a lot, and you measured it. When it
+        has to be small, start fast or never pause. When it is a new piece, with a clear border and its own tests.
+        Or when you want to learn, which is an excellent reason if you do not hide it in the budget.
+      </Text>
+    </section>
+
+    <section aria-labelledby="your-case">
+      <Heading level={2} id="your-case" size="2xl">Your case</Heading>
+      <div class="lab-read"><Text>Six questions. The calculator says no more often than yes, and it is not broken.</Text></div>
+      <div class="live"><LiveDemo slug="rewrite-calculator" /></div>
+    </section>
+
+    <section aria-labelledby="see-it">
+      <Heading level={2} id="see-it" size="2xl">See it with your eyes</Heading>
+      <DemoCards slugs={['duel', 'ripgrep-race', 'parallel-scaling', 'fever-map']} />
+    </section>
+    <Text><Link href="/">Back to the reasons to use it</Link></Text>
+  </article>
+</Base>
+
+<style>
+  article { display: grid; gap: 2rem; }
+  article > * { min-inline-size: 0; }
+  .lab-read, section { display: grid; gap: 0.75rem; }
+  .reasons { gap: 2rem; }
+  .live { margin-block-start: 0.5rem; min-inline-size: 0; }
+</style>

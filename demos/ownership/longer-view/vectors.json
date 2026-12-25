@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "sun / moon",
+      "input": "sun\nmoon",
+      "output": "4 4"
+    },
+    {
+      "name": "planet / moon",
+      "input": "planet\nmoon",
+      "output": "0 6"
+    },
+    {
+      "name": "ñññ / abc",
+      "input": "ñññ\nabc",
+      "output": "0 6"
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "output": "0 0"
+    }
+  ]
+}

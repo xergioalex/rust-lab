@@ -1,0 +1,15 @@
+[package]
+name = "csv-explorer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+labkit = { path = "../../labkit" }
+csv = "=1.4.0"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"

@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "ordinary",
+      "input": "# Title\n\nHello **Rust** and [a link](https://rust-lang.org).\n\n| a | b |\n|---|---|\n| 1 | 2 |",
+      "output": "<h2>Title</h2>\n<p>Hello <strong>Rust</strong> and <a href=\"https://rust-lang.org\">a link</a>.</p>\n<table><thead><tr><th>a</th><th>b</th></tr></thead><tbody>\n<tr><td>1</td><td>2</td></tr>\n</tbody></table>\n"
+    },
+    {
+      "name": "script",
+      "input": "<script>alert(1)</script>",
+      "output": "&lt;script&gt;alert(1)&lt;/script&gt;"
+    },
+    {
+      "name": "event handler",
+      "input": "hi <img src=x onerror=alert(1)>",
+      "output": "<p>hi &lt;img src=x onerror=alert(1)&gt;</p>\n"
+    },
+    {
+      "name": "hidden javascript link",
+      "input": "[x](java&#9;script:alert(1))",
+      "output": "<p><a href=\"#refused\">x</a></p>\n"
+    }
+  ]
+}

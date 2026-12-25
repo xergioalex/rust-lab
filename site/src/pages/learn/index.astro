@@ -1,0 +1,68 @@
+---
+import { breadcrumbs, list } from '@kit/agents/schema.ts';
+import Source from '@kit/components/Source.astro';
+import Base from '@kit/layouts/Base.astro';
+import { Card, CardDescription, CardHeader, CardTitle } from 'texuli/card';
+import { Heading, Link, Text } from 'texuli/typography';
+import { brand } from '@/brand.ts';
+import { lessons, projects } from '@/lessons.ts';
+
+const description = `Learn Rust with ${lessons.length} short lessons and ${projects.length} projects without libraries. Each one is a program to run, change and break.`;
+const start = `git clone ${brand.repository}.git\ncd rust-lab\ncargo run --bin 01_hello_basics`;
+const jsonLd = [
+  list(
+    'Lessons',
+    [...lessons, ...projects].map(({ title, href }) => ({ title, path: href })),
+  ),
+  breadcrumbs([['Learn', '/learn/']]),
+];
+---
+
+<Base jsonLd={jsonLd}>
+  <div class="lab-wrap lab-page">
+    <Heading level={1} size="4xl" responsive>Learn Rust, one small program at a time</Heading>
+    <div class="lab-read intro">
+      <Text size="lg" tone="muted" data-own>{description}</Text>
+      <Text>
+        You need <Link href="https://www.rust-lang.org/tools/install">Rust</Link> and a terminal. Follow the order if you are
+        new: ownership, in the fourth lesson, holds up all the rest. If you only want to look, each page has the code and what it prints.
+      </Text>
+      <Source code={start} lang="sh" label="How to start" />
+    </div>
+
+    <Heading level={2} size="2xl">Lessons</Heading>
+    <ol>
+      {lessons.map((lesson) => (
+        <li>
+          <Card href={lesson.href}>
+            <CardHeader>
+              <Text size="sm" tone="muted" data-own>Lesson {lesson.number}</Text>
+              <CardTitle level={3}>{lesson.title}</CardTitle>
+              <CardDescription>{lesson.idea}</CardDescription>
+            </CardHeader>
+          </Card>
+        </li>
+      ))}
+    </ol>
+
+    <Heading level={2} size="2xl">Projects</Heading>
+    <ol>
+      {projects.map((project) => (
+        <li>
+          <Card href={project.href}>
+            <CardHeader>
+              <CardTitle level={3}>{project.title}</CardTitle>
+              <CardDescription>{project.idea}</CardDescription>
+            </CardHeader>
+          </Card>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>
+
+<style>
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-block-end: 2.5rem; }
+  ol { list-style: none; margin: 1rem 0 2.5rem; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+  li { display: grid; }
+</style>

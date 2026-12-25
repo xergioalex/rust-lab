@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "runs",
+      "input": "runs\nthe rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. ",
+      "output": "{\"before\":900,\"after\":1800,\"returned\":true}"
+    },
+    {
+      "name": "lz4",
+      "input": "lz4\nthe rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. ",
+      "output": "{\"before\":900,\"after\":62,\"returned\":true}"
+    },
+    {
+      "name": "deflate",
+      "input": "deflate\nthe rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. ",
+      "output": "{\"before\":900,\"after\":55,\"returned\":true}"
+    },
+    {
+      "name": "zstd",
+      "input": "zstd\nthe rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. ",
+      "output": "{\"before\":900,\"after\":99,\"returned\":true}"
+    },
+    {
+      "name": "brotli",
+      "input": "brotli\nthe rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. the rain in spain stays mainly in the plain. ",
+      "output": "{\"before\":900,\"after\":53,\"returned\":true}"
+    },
+    {
+      "name": "nothing to compress",
+      "input": "deflate\n",
+      "output": "{\"before\":0,\"after\":2,\"returned\":true}"
+    }
+  ]
+}
