@@ -17,6 +17,8 @@ Each lesson is its own crate in `src/NN_name/` with a README that explains what
 the code does and how to run it. Work through them in order; each one assumes
 the previous.
 
+Live at [rust.xergioalex.com](https://rust.xergioalex.com). The article: [Rust Fever](https://xergioalex.com/blog/the-rust-fever/) ([español](https://xergioalex.com/es/blog/the-rust-fever/)).
+
 ## Quick start
 
 ```sh

@@ -26,7 +26,7 @@ It is not the reference of the language: for that, use https://doc.rust-lang.org
 
 ## How to read it
 
-- Each page has a Markdown version: change the last \`/\` for \`.md\`, or send \`Accept: text/markdown\`.
+- Each page has a Markdown version: change the last \`/\` for \`.md\`.
 - Everything in one file: ${brand.site}/llms-full.txt
 - The list of demos in JSON: ${brand.site}/demos.json
 - The code is MIT: ${brand.repository}

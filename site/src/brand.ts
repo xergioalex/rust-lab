@@ -2,7 +2,6 @@
 export const brand = {
   name: 'Rust Lab',
   language: 'Rust',
-  // Not final: the address waits for a check of the Rust trademark policy.
   site: 'https://rust.xergioalex.com',
   namespace: 'rust-lab',
   designSystem: 'oxide',
