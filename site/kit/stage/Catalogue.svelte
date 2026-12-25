@@ -67,8 +67,13 @@ const count = $derived(shown.reduce((sum, wing) => sum + wing.demos.length, 0));
 
 {#each shown as wing (wing.slug)}
   <section aria-labelledby={`wing-${wing.slug}`}>
-    <Heading level={2} id={`wing-${wing.slug}`}>{wing.title}</Heading>
-    <Text tone="muted">{wing.idea}</Text>
+    <header class="lab-room">
+      <img src={`/art/${wing.slug}.webp`} width="1100" height="619" alt="" loading="lazy" />
+      <div>
+        <Heading level={2} size="2xl" id={`wing-${wing.slug}`}>{wing.title}</Heading>
+        <Text>{wing.idea}</Text>
+      </div>
+    </header>
     <ul>
       {#each wing.demos as demo (demo.slug)}
         <li>
@@ -91,7 +96,15 @@ const count = $derived(shown.reduce((sum, wing) => sum + wing.demos.length, 0));
 <style>
   .search { display: grid; gap: 1rem; margin-block: 1.5rem 0.5rem; }
   .search > :global(:first-child) { max-inline-size: 28rem; }
-  section { margin-block-start: 2.5rem; }
+  section { margin-block-start: 3rem; }
+  header { position: relative; display: grid; align-items: end; overflow: hidden; min-block-size: 21rem; border-radius: 1rem; background: var(--room); color: var(--tx-foreground); }
+  header img { position: absolute; inset-block: 0; inset-inline-end: 0; block-size: 100%; inline-size: auto; max-inline-size: none; mask-image: linear-gradient(90deg, transparent, var(--room) 35%); }
+  header div { position: relative; display: grid; gap: 0.4rem; max-inline-size: 26rem; padding: 1.75rem; text-shadow: 0 0 1rem var(--room), 0 0 0.35rem var(--room); }
+  @media (max-width: 700px) {
+    header { min-block-size: 0; }
+    header img { position: static; inline-size: 100%; block-size: auto; mask-image: linear-gradient(var(--room) 70%, transparent); }
+    header div { padding: 0 1.25rem 1.25rem; }
+  }
   ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
   li { display: grid; }
 </style>
